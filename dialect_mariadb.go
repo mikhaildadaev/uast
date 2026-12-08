@@ -21,7 +21,7 @@ import (
 	"time"
 )
 
-// Публичные переменные
+// Public variables
 var DialectMariaDB = &SupportDialect{
 	config: &config{
 		lengthMaxIdent:       64,
@@ -118,55 +118,55 @@ var DialectMariaDB = &SupportDialect{
 	strateger: &mariadbStrateger{},
 }
 
-// Приватные константы
+// Private константы
 const (
-	// Функции агрегатные
+	// Aggregate
 	uastMariadbFunctionGroupConcat functionService = "GROUP_CONCAT"
-	// Функции условий
+	// Condition
 	uastMariadbFunctionCase functionService = "CASE"
-	// Функции конвертации
+	// Conversion
 	uastMariadbFunctionCast functionService = "CAST"
-	// Функции даты и времени
+	// Datetime
 	uastMariadbFunctionDateAdd functionService = "DATE_ADD"
 	uastMariadbFunctionDateSub functionService = "DATE_SUB"
 	uastMariadbFunctionTimeAdd functionService = "TIME_ADD"
 	uastMariadbFunctionTimeSub functionService = "TIME_SUB"
-	// Функции обмена данными
+	// Exchange
 	uastMariadbFunctionJsonExtract     functionService = ""
 	uastMariadbFunctionJsonExtractCast functionService = "CAST"
 	uastMariadbFunctionJsonRemove      functionService = "JSON_REMOVE"
 	uastMariadbFunctionJsonSet         functionService = "JSON_SET"
-	// Функции математические
+	// Mathematical
 	uastMariadbFunctionCeil  functionService = "CEILING"
 	uastMariadbFunctionTrunc functionService = "TRUNCATE"
-	// Функции строковые
+	// String
 )
 
-// Приватные переменные
+// Private variables
 var listComparisonsMariadb = map[comparisonOperator]comparisonTransform{
 	uastComparisonILike:    mariadbComparisonILike,
 	uastComparisonNotILike: mariadbComparisonNotILike,
 }
 var listFunctionsMariadb = map[functionService]functionTransform{
-	// Функции агрегатные
+	// Aggregate
 	uastFunctionGroupConcat: mariadbFunctionGroupConcat,
-	// Функции условий
+	// Condition
 	uastFunctionCase: mariadbFunctionCase,
-	// Функции конвертации
+	// Conversion
 	uastFunctionCast: mariadbFunctionCast,
-	// Функции даты и времени
+	// Datetime
 	uastFunctionDateAdd: mariadbFunctionDateAdd,
 	uastFunctionDateSub: mariadbFunctionDateSub,
 	uastFunctionTimeAdd: mariadbFunctionTimeAdd,
 	uastFunctionTimeSub: mariadbFunctionTimeSub,
-	// Функции обмена данными
+	// Exchange
 	uastFunctionJsonExtract: mariadbFunctionJsonExtract,
 	uastFunctionJsonRemove:  mariadbFunctionJsonRemove,
 	uastFunctionJsonSet:     mariadbFunctionJsonSet,
-	// Функции математические
+	// Mathematical
 	uastFunctionCeil:  mariadbFunctionCeil,
 	uastFunctionTrunc: mariadbFunctionTrunc,
-	// Функции строковые
+	// String
 }
 var listModifiersMariadb = map[modifierService]modifierService{
 	uastModifierAutoIncrement: "AUTO_INCREMENT",
@@ -179,27 +179,27 @@ var listModifiersMariadb = map[modifierService]modifierService{
 	uastModifierUpsert:        "ON DUPLICATE KEY UPDATE",
 }
 var listTypesMariadb = map[ValueType]typeService{
-	// Типы бинарные
+	// Binary
 	TypeBinary:    "BINARY",
 	TypeVarBinary: "VARBINARY",
-	// Типы даты и времени
+	// Datetime
 	TypeDate:      "DATE",
 	TypeDateTime:  "DATETIME",
 	TypeTime:      "TIME",
 	TypeTimestamp: "DATETIME",
-	// Типы числовые
+	// Numerical
 	TypeBigInt:   "SIGNED",
 	TypeDecimal:  "DECIMAL",
 	TypeDouble:   "DECIMAL",
 	TypeFloat:    "DECIMAL",
 	TypeInt:      "SIGNED",
 	TypeSmallInt: "SIGNED",
-	// Типы строковые
+	// String
 	TypeChar:    "CHAR",
 	TypeString:  "VARCHAR",
 	TypeText:    "TEXT",
 	TypeVarChar: "VARCHAR",
-	// Типы специальные
+	// Special
 	TypeArray:   "JSON",
 	TypeBoolean: "TINYINT(1)",
 	TypeJSON:    "JSON",
@@ -207,10 +207,10 @@ var listTypesMariadb = map[ValueType]typeService{
 	TypeXML:     "TEXT",
 }
 
-// Приватные структуры
+// Private structures
 type mariadbStrateger struct{}
 
-// Приватные функции
+// Private functions
 func mariadbComparisonILike(baseTransformer *baseTransformer, expr transformComparison) error {
 	if comparison, ok := expr.(*exprComparison[string]); ok {
 		comparison.left = &exprFunction[string, string, string]{
@@ -487,7 +487,7 @@ func mariadbFunctionTrunc(baseTransformer *baseTransformer, expr transformFuncti
 	return nil
 }
 
-// Приватные методы
+// Private methods
 func (strateger *mariadbStrateger) renderAlter(baseRenderer *baseRenderer, stmtAlter *stmtAlter) error {
 	if err := baseRenderer.renderCommand(stmtAlter.command); err != nil {
 		return err

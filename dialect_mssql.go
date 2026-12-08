@@ -22,7 +22,7 @@ import (
 	"time"
 )
 
-// Публичные переменные
+// Public variables
 var DialectMsSQL = &SupportDialect{
 	config: &config{
 		lengthMaxIdent:       128,
@@ -119,18 +119,18 @@ var DialectMsSQL = &SupportDialect{
 	strateger: &mssqlStrateger{},
 }
 
-// Приватные константы
+// Private константы
 const (
-	// Функции агрегатные
+	// Aggregate
 	uastMssqlFunctionGroupConcat functionService = "STRING_AGG"
 	uastMssqlFunctionStdDev      functionService = "STDEV"
 	uastMssqlFunctionVariance    functionService = "VAR"
-	// Функции условий
+	// Condition
 	uastMssqlFunctionCase functionService = "CASE"
-	// Функции конвертации
+	// Conversion
 	uastMssqlFunctionCast       functionService = "CAST"
 	uastMssqlFunctionDateFormat functionService = "FORMAT"
-	// Функции даты и времени
+	// Datetime
 	uastMssqlFunctionCurDate     functionService = "GETDATE()"
 	uastMssqlFunctionCurDateCast functionService = "CAST"
 	uastMssqlFunctionCurTime     functionService = "GETDATE()"
@@ -147,36 +147,36 @@ const (
 	uastMssqlFunctionTimeAdd     functionService = "DATEADD"
 	uastMssqlFunctionTimeSub     functionService = "DATEADD"
 	uastMssqlFunctionWeek        functionService = "DATEPART"
-	// Функции обмена данными
+	// Exchange
 	uastMssqlFunctionJsonExtract      functionService = ""
 	uastMssqlFunctionJsonExtractQuery functionService = "JSON_QUERY"
 	uastMssqlFunctionJsonExtractValue functionService = "JSON_VALUE"
 	uastMssqlFunctionJsonRemove       functionService = "JSON_MODIFY"
 	uastMssqlFunctionJsonSet          functionService = "JSON_MODIFY"
-	// Функции математические
+	// Mathematical
 	uastMssqlFunctionCeil  functionService = "CEILING"
 	uastMssqlFunctionTrunc functionService = "ROUND"
-	// Функции строковые
+	// String
 	uastMssqlFunctionLength   functionService = "LEN"
 	uastMssqlFunctionPosition functionService = "CHARINDEX"
 )
 
-// Приватные переменные
+// Private variables
 var listComparisonsMssql = map[comparisonOperator]comparisonTransform{
 	uastComparisonILike:    mssqlComparisonILike,
 	uastComparisonNotILike: mssqlComparisonNotILike,
 }
 var listFunctionsMssql = map[functionService]functionTransform{
-	// Функции агрегатные
+	// Aggregate
 	uastFunctionGroupConcat: mssqlFunctionGroupConcat,
 	uastFunctionStdDev:      mssqlFunctionStdDev,
 	uastFunctionVariance:    mssqlFunctionVariance,
-	// Функции условий
+	// Condition
 	uastFunctionCase: mssqlFunctionCase,
-	// Функции конвертации
+	// Conversion
 	uastFunctionCast:       mssqlFunctionCast,
 	uastFunctionDateFormat: mssqlFunctionDateFormat,
-	// Функции даты и времени
+	// Datetime
 	uastFunctionCurDate:   mssqlFunctionCurDate,
 	uastFunctionCurTime:   mssqlFunctionCurTime,
 	uastFunctionDateAdd:   mssqlFunctionDateAdd,
@@ -191,14 +191,14 @@ var listFunctionsMssql = map[functionService]functionTransform{
 	uastFunctionTimeAdd:   mssqlFunctionTimeAdd,
 	uastFunctionTimeSub:   mssqlFunctionTimeSub,
 	uastFunctionWeek:      mssqlFunctionWeek,
-	// Функции обмена данными
+	// Exchange
 	uastFunctionJsonExtract: mssqlFunctionJsonExtract,
 	uastFunctionJsonRemove:  mssqlFunctionJsonRemove,
 	uastFunctionJsonSet:     mssqlFunctionJsonSet,
-	// Функции математические
+	// Mathematical
 	uastFunctionCeil:  mssqlFunctionCeil,
 	uastFunctionTrunc: mssqlFunctionTrunc,
-	// Функции строковые
+	// String
 	uastFunctionLength:   mssqlFunctionLength,
 	uastFunctionPosition: mssqlFunctionPosition,
 }
@@ -213,27 +213,27 @@ var listModifiersMssql = map[modifierService]modifierService{
 	uastModifierUpsert:        "",
 }
 var listTypesMssql = map[ValueType]typeService{
-	// Типы бинарные
+	// Binary
 	TypeBinary:    "BINARY",
 	TypeVarBinary: "VARBINARY",
-	// Типы даты и времени
+	// Datetime
 	TypeDate:      "DATE",
 	TypeDateTime:  "DATETIME2",
 	TypeTime:      "TIME",
 	TypeTimestamp: "DATETIME2",
-	// Типы числовые
+	// Numerical
 	TypeBigInt:   "BIGINT",
 	TypeDecimal:  "DECIMAL",
 	TypeDouble:   "FLOAT",
 	TypeFloat:    "REAL",
 	TypeInt:      "INT",
 	TypeSmallInt: "SMALLINT",
-	// Типы строковые
+	// String
 	TypeChar:    "CHAR",
 	TypeString:  "NVARCHAR",
 	TypeText:    "NVARCHAR(MAX)",
 	TypeVarChar: "NVARCHAR",
-	// Типы специальные
+	// Special
 	TypeArray:   "NVARCHAR(MAX)",
 	TypeBoolean: "BIT",
 	TypeJSON:    "NVARCHAR(MAX)",
@@ -241,10 +241,10 @@ var listTypesMssql = map[ValueType]typeService{
 	TypeXML:     "XML",
 }
 
-// Приватные структуры
+// Private structures
 type mssqlStrateger struct{}
 
-// Приватные функции
+// Private functions
 func mssqlComparisonILike(baseTransformer *baseTransformer, expr transformComparison) error {
 	if comparison, ok := expr.(*exprComparison[string]); ok {
 		comparison.left = &exprFunction[string, string, string]{
@@ -697,7 +697,7 @@ func mssqlFunctionPosition(baseTransformer *baseTransformer, expr transformFunct
 	return nil
 }
 
-// Приватные методы
+// Private methods
 func (strateger *mssqlStrateger) renderAlter(baseRenderer *baseRenderer, stmtAlter *stmtAlter) error {
 	if err := baseRenderer.renderCommand(stmtAlter.command); err != nil {
 		return err

@@ -21,7 +21,7 @@ import (
 	"time"
 )
 
-// Публичные переменные
+// Public variables
 var DialectSQLite = &SupportDialect{
 	config: &config{
 		lengthMaxIdent:       64,
@@ -118,16 +118,16 @@ var DialectSQLite = &SupportDialect{
 	strateger: &sqliteStrateger{},
 }
 
-// Приватные константы
+// Private константы
 const (
-	// Функции агрегатные
+	// Aggregate
 	uastSQLiteFunctionGroupConcat functionService = "GROUP_CONCAT"
 	uastSQLiteFunctionStdDev      functionService = "STDEV"
-	// Функции условий
+	// Condition
 	uastSQLiteFunctionCast functionService = "CAST"
-	// Функции конвертации
+	// Conversion
 	uastSQLiteFunctionDateFormat functionService = "STRFTIME"
-	// Функции даты и времени
+	// Datetime
 	uastSQLiteFunctionCurDate   functionService = "DATE"
 	uastSQLiteFunctionCurTime   functionService = "TIME"
 	uastSQLiteFunctionDateAdd   functionService = "DATETIME"
@@ -137,7 +137,7 @@ const (
 	uastSQLiteFunctionMonthName functionService = "STRFTIME"
 	uastSQLiteFunctionTimeAdd   functionService = "TIME"
 	uastSQLiteFunctionTimeSub   functionService = "TIME"
-	// Функции обмена данными
+	// Exchange
 	uastSQLiteFunctionJsonArrayAgg    functionService = "JSON_GROUP_ARRAY"
 	uastSQLiteFunctionJsonExtract     functionService = ""
 	uastSQLiteFunctionJsonExtractCast functionService = "CAST"
@@ -145,25 +145,25 @@ const (
 	uastSQLiteFunctionJsonObjectAgg   functionService = "JSON_GROUP_OBJECT"
 	uastSQLiteFunctionJsonRemove      functionService = "JSON_REMOVE"
 	uastSQLiteFunctionJsonSet         functionService = "JSON_SET"
-	// Функции математические
+	// Mathematical
 	uastSQLiteFunctionRand functionService = "RANDOM"
-	// Функции строковые
+	// String
 )
 
-// Приватные переменные
+// Private variables
 var listComparisonsSQLite = map[comparisonOperator]comparisonTransform{
 	uastComparisonILike:    sqliteComparisonILike,
 	uastComparisonNotILike: sqliteComparisonNotILike,
 }
 var listFunctionsSQLite = map[functionService]functionTransform{
-	// Функции агрегатные
+	// Aggregate
 	uastFunctionGroupConcat: sqliteFunctionGroupConcat,
 	uastFunctionStdDev:      sqliteFunctionStdDev,
-	// Функции условий
+	// Condition
 	uastFunctionCast: sqliteFunctionCast,
-	// Функции конвертации
+	// Conversion
 	uastFunctionDateFormat: sqliteFunctionDateFormat,
-	// Функции даты и времени
+	// Datetime
 	uastFunctionCurDate:   sqliteFunctionCurDate,
 	uastFunctionCurTime:   sqliteFunctionCurTime,
 	uastFunctionDateAdd:   sqliteFunctionDateAdd,
@@ -173,16 +173,16 @@ var listFunctionsSQLite = map[functionService]functionTransform{
 	uastFunctionMonthName: sqliteFunctionMonthName,
 	uastFunctionTimeAdd:   sqliteFunctionTimeAdd,
 	uastFunctionTimeSub:   sqliteFunctionTimeSub,
-	// Функции обмена данными
+	// Exchange
 	uastFunctionJsonArrayAgg:  sqliteFunctionJsonArrayAgg,
 	uastFunctionJsonExtract:   sqliteFunctionJsonExtract,
 	uastFunctionJsonObject:    sqliteFunctionJsonObject,
 	uastFunctionJsonObjectAgg: sqliteFunctionJsonObjectAgg,
 	uastFunctionJsonRemove:    sqliteFunctionJsonRemove,
 	uastFunctionJsonSet:       sqliteFunctionJsonSet,
-	// Функции математические
+	// Mathematical
 	uastFunctionRand: sqliteFunctionRand,
-	// Функции строковые
+	// String
 }
 var listModifiersSQLite = map[modifierService]modifierService{
 	uastModifierAutoIncrement: "AUTOINCREMENT",
@@ -195,27 +195,27 @@ var listModifiersSQLite = map[modifierService]modifierService{
 	uastModifierUpsert:        "ON CONFLICT DO UPDATE SET",
 }
 var listTypesSQLite = map[ValueType]typeService{
-	// Типы бинарные
+	// Binary
 	TypeBinary:    "BLOB",
 	TypeVarBinary: "BLOB",
-	// Типы даты и времени
+	// Datetime
 	TypeDate:      "TEXT",
 	TypeDateTime:  "TEXT",
 	TypeTime:      "TEXT",
 	TypeTimestamp: "TEXT",
-	// Типы числовые
+	// Numerical
 	TypeBigInt:   "INTEGER",
 	TypeDecimal:  "REAL",
 	TypeDouble:   "REAL",
 	TypeFloat:    "REAL",
 	TypeInt:      "INTEGER",
 	TypeSmallInt: "INTEGER",
-	// Типы строковые
+	// String
 	TypeChar:    "TEXT",
 	TypeString:  "TEXT",
 	TypeText:    "TEXT",
 	TypeVarChar: "TEXT",
-	// Типы специальные
+	// Special
 	TypeArray:   "TEXT",
 	TypeBoolean: "INTEGER",
 	TypeJSON:    "TEXT",
@@ -223,10 +223,10 @@ var listTypesSQLite = map[ValueType]typeService{
 	TypeXML:     "TEXT",
 }
 
-// Приватные структуры
+// Private structures
 type sqliteStrateger struct{}
 
-// Приватные функции
+// Private functions
 func sqliteComparisonILike(baseTransformer *baseTransformer, expr transformComparison) error {
 	if comparison, ok := expr.(*exprComparison[string]); ok {
 		comparison.left = &exprFunction[string, string, string]{
@@ -542,7 +542,7 @@ func sqliteFunctionRand(baseTransformer *baseTransformer, expr transformFunction
 	return nil
 }
 
-// Приватные методы
+// Private methods
 func (strateger *sqliteStrateger) renderAlter(baseRenderer *baseRenderer, stmtAlter *stmtAlter) error {
 	if err := baseRenderer.renderCommand(stmtAlter.command); err != nil {
 		return err

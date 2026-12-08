@@ -16,18 +16,18 @@
 
 package uast
 
-// Публичные переменные
+// Public variables
 var (
-	// Диалект по умолчанию
+	// Default
 	DialectDefault = DialectPostgreSQL
-	// Cовместимые с MariaDB
+	// Compatible with MariaDB
 	DialectDoltDB      = DialectMariaDB
 	DialectSingleStore = DialectMariaDB
-	// Cовместимые с MsSQL
+	// Compatible with MsSQL
 	DialectAmazonRDS = DialectMsSQL
 	DialectAzureSQL  = DialectMsSQL
 	DialectSynapse   = DialectMsSQL
-	// Cовместимые с MySQL
+	// Compatible with MySQL
 	DialectAuroraMySQL = DialectMySQL
 	DialectAzureMySQL  = DialectMySQL
 	DialectGoogleMySQL = DialectMySQL
@@ -35,7 +35,7 @@ var (
 	DialectPlanetScale = DialectMySQL
 	DialectTDSQL       = DialectMySQL
 	DialectTiDB        = DialectMySQL
-	// Cовместимые с PostgreSQL
+	// Compatible with PostgreSQL
 	DialectAlloyDB          = DialectPostgreSQL
 	DialectArenadataDB      = DialectPostgreSQL
 	DialectAuroraPostgreSQL = DialectPostgreSQL
@@ -51,13 +51,13 @@ var (
 	DialectTimescaleDB      = DialectPostgreSQL
 	DialectYandexDB         = DialectPostgreSQL
 	DialectYugabyteDB       = DialectPostgreSQL
-	// Cовместимые с SQLite
+	// Compatible with SQLite
 	DialectCloudflareD1 = DialectSQLite
 	DialectLiteFS       = DialectSQLite
 	DialectTurso        = DialectSQLite
 )
 
-// Публичные структуры
+// Public structures
 type SupportDialect struct {
 	config    *config
 	name      string

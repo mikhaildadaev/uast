@@ -21,7 +21,7 @@ import (
 	"time"
 )
 
-// Публичные переменные
+// Public variables
 var DialectMySQL = &SupportDialect{
 	config: &config{
 		lengthMaxIdent:       64,
@@ -118,55 +118,55 @@ var DialectMySQL = &SupportDialect{
 	strateger: &mysqlStrateger{},
 }
 
-// Приватные константы
+// Private константы
 const (
-	// Функции агрегатные
+	// Aggregate
 	uastMysqlFunctionGroupConcat functionService = "GROUP_CONCAT"
-	// Функции условий
+	// Condition
 	uastMysqlFunctionCase functionService = "CASE"
-	// Функции конвертации
+	// Conversion
 	uastMysqlFunctionCast functionService = "CAST"
-	// Функции даты и времени
+	// Datetime
 	uastMysqlFunctionDateAdd functionService = "DATE_ADD"
 	uastMysqlFunctionDateSub functionService = "DATE_SUB"
 	uastMysqlFunctionTimeAdd functionService = "TIME_ADD"
 	uastMysqlFunctionTimeSub functionService = "TIME_SUB"
-	// Функции обмена данными
+	// Exchange
 	uastMysqlFunctionJsonExtract     functionService = ""
 	uastMysqlFunctionJsonExtractCast functionService = "CAST"
 	uastMysqlFunctionJsonRemove      functionService = "JSON_REMOVE"
 	uastMysqlFunctionJsonSet         functionService = "JSON_SET"
-	// Функции математические
+	// Mathematical
 	uastMysqlFunctionCeil  functionService = "CEILING"
 	uastMysqlFunctionTrunc functionService = "TRUNCATE"
-	// Функции строковые
+	// String
 )
 
-// Приватные переменные
+// Private variables
 var listComparisonsMysql = map[comparisonOperator]comparisonTransform{
 	uastComparisonILike:    mysqlComparisonILike,
 	uastComparisonNotILike: mysqlComparisonNotILike,
 }
 var listFunctionsMysql = map[functionService]functionTransform{
-	// Функции агрегатные
+	// Aggregate
 	uastFunctionGroupConcat: mysqlFunctionGroupConcat,
-	// Функции условий
+	// Condition
 	uastFunctionCase: mysqlFunctionCase,
-	// Функции конвертации
+	// Conversion
 	uastFunctionCast: mysqlFunctionCast,
-	// Функции даты и времени
+	// Datetime
 	uastFunctionDateAdd: mysqlFunctionDateAdd,
 	uastFunctionDateSub: mysqlFunctionDateSub,
 	uastFunctionTimeAdd: mysqlFunctionTimeAdd,
 	uastFunctionTimeSub: mysqlFunctionTimeSub,
-	// Функции обмена данными
+	// Exchange
 	uastFunctionJsonExtract: mysqlFunctionJsonExtract,
 	uastFunctionJsonRemove:  mysqlFunctionJsonRemove,
 	uastFunctionJsonSet:     mysqlFunctionJsonSet,
-	// Функции математические
+	// Mathematical
 	uastFunctionCeil:  mysqlFunctionCeil,
 	uastFunctionTrunc: mysqlFunctionTrunc,
-	// Функции строковые
+	// String
 }
 var listModifiersMysql = map[modifierService]modifierService{
 	uastModifierAutoIncrement: "AUTO_INCREMENT",
@@ -179,27 +179,27 @@ var listModifiersMysql = map[modifierService]modifierService{
 	uastModifierUpsert:        "ON DUPLICATE KEY UPDATE",
 }
 var listTypesMysql = map[ValueType]typeService{
-	// Типы бинарные
+	// Binary
 	TypeBinary:    "BINARY",
 	TypeVarBinary: "VARBINARY",
-	// Типы даты и времени
+	// Datetime
 	TypeDate:      "DATE",
 	TypeDateTime:  "DATETIME",
 	TypeTime:      "TIME",
 	TypeTimestamp: "DATETIME",
-	// Типы числовые
+	// Numerical
 	TypeBigInt:   "SIGNED",
 	TypeDecimal:  "DECIMAL",
 	TypeDouble:   "DECIMAL",
 	TypeFloat:    "DECIMAL",
 	TypeInt:      "SIGNED",
 	TypeSmallInt: "SIGNED",
-	// Типы строковые
+	// String
 	TypeChar:    "CHAR",
 	TypeString:  "VARCHAR",
 	TypeText:    "TEXT",
 	TypeVarChar: "VARCHAR",
-	// Типы специальные
+	// Special
 	TypeArray:   "JSON",
 	TypeBoolean: "TINYINT(1)",
 	TypeJSON:    "JSON",
@@ -207,10 +207,10 @@ var listTypesMysql = map[ValueType]typeService{
 	TypeXML:     "TEXT",
 }
 
-// Приватные структуры
+// Private structures
 type mysqlStrateger struct{}
 
-// Приватные функции
+// Private functions
 func mysqlComparisonILike(baseTransformer *baseTransformer, expr transformComparison) error {
 	if comparison, ok := expr.(*exprComparison[string]); ok {
 		comparison.left = &exprFunction[string, string, string]{
@@ -487,7 +487,7 @@ func mysqlFunctionTrunc(baseTransformer *baseTransformer, expr transformFunction
 	return nil
 }
 
-// Приватные методы
+// Private methods
 func (strateger *mysqlStrateger) renderAlter(baseRenderer *baseRenderer, stmtAlter *stmtAlter) error {
 	if err := baseRenderer.renderCommand(stmtAlter.command); err != nil {
 		return err

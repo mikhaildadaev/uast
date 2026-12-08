@@ -16,7 +16,7 @@
 
 package uast
 
-// Приватные структуры
+// Private structures
 type clausePagination struct {
 	reverse       bool
 	serviceLimit  modifierService
@@ -27,7 +27,7 @@ type clausePagination struct {
 	valueOffset   int
 }
 
-// Приватные методы
+// Private methods
 func (clause *clausePagination) clone() *clausePagination {
 	copy := *clause
 	return &copy

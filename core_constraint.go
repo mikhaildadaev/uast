@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные интерфейсы
+// Public interfaces
 type ConstraintBase interface {
 	clone() ConstraintBase
 	isConstraint()
@@ -25,7 +25,7 @@ type ConstraintBase interface {
 	validate(baseValidator *baseValidator) error
 }
 
-// Публичные структуры
+// Public structures
 type CheckConstraint = constraintCheck
 type ForeignConstraint = constraintForeign
 type ForeignRelation struct {
@@ -35,7 +35,7 @@ type ForeignRelation struct {
 type PrimaryConstraint = constraintPrimary
 type UniqueConstraint = constraintUnique
 
-// Публичные конструкторы
+// Public constructors
 func NewCheck(name string, expression ExpressionBase) *CheckConstraint {
 	return &CheckConstraint{
 		expression: expression,
@@ -71,7 +71,7 @@ func NewUnique(name string, columns ...SourceBase) *UniqueConstraint {
 	}
 }
 
-// Публичные функции
+// Public functions
 func Cascade() ReferenceAction {
 	return ActionCascade
 }
@@ -94,7 +94,7 @@ func SetNull() ReferenceAction {
 	return ActionSetNull
 }
 
-// Приватные структуры
+// Private structures
 type constraintCheck struct {
 	expression ExpressionBase
 	name       string
@@ -120,7 +120,7 @@ type constraintUnique struct {
 	name    string
 }
 
-// Приватные методы
+// Private methods
 func (constraint *constraintCheck) clone() ConstraintBase {
 	return &constraintCheck{
 		expression: constraint.expression,

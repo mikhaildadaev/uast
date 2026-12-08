@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные интерфейсы
+// Public interfaces
 type ExpressionBase interface {
 	isExpressionBase()
 	clone() ExpressionBase
@@ -29,11 +29,11 @@ type ExpressionSafe[T typeScalar] interface {
 	isExpressionSafe(T)
 }
 
-// Публичные структуры
+// Public structures
 type AliasExpr[T typeScalar] = exprAlias[T]
 type FieldExpr[T typeScalar] = exprField[T]
 
-// Приватные интерфейсы
+// Private interfaces
 type markExpressable interface {
 	ExpressionBase
 	isFieldable()
@@ -70,7 +70,7 @@ type transformFunction interface {
 	setValueArray(valueArray []ExpressionBase)
 }
 
-// Приватные структуры
+// Private structures
 type exprAlias[T typeScalar] struct {
 	aliasName  string
 	expression ExpressionSafe[T]
@@ -144,7 +144,7 @@ type exprValue[T typeScalar] struct {
 	value T
 }
 
-// Приватные функции
+// Private functions
 func cloneExpressionSafe[T typeScalar](expr ExpressionSafe[T]) ExpressionSafe[T] {
 	return expr.clone().(ExpressionSafe[T])
 }
@@ -176,7 +176,7 @@ func cloneJsonSlice(slice []*exprJson) []*exprJson {
 	return result
 }
 
-// Приватные методы
+// Private methods
 func (expr *exprAlias[T]) clone() ExpressionBase {
 	copy := *expr
 	copy.expression = cloneExpressionSafe(expr.expression)

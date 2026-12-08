@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные структуры
+// Public structures
 type WindowFrame struct {
 	Type  string
 	Start string
@@ -29,7 +29,7 @@ type WindowSpec struct {
 }
 type WindowOption func(*WindowSpec)
 
-// Публичные методы
+// Public methods
 func GroupsBetween(start, end string) WindowOption {
 	return func(windowSpec *WindowSpec) {
 		windowSpec.frame = &WindowFrame{

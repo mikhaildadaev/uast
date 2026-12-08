@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные функции
+// Public functions
 func Pair[T typeScalar](field *exprField[T], value ExpressionSafe[T]) *clausePair {
 	return &clausePair{
 		field: &exprPair[T]{
@@ -26,7 +26,7 @@ func Pair[T typeScalar](field *exprField[T], value ExpressionSafe[T]) *clausePai
 	}
 }
 
-// Приватные структуры
+// Private structures
 type clausePair struct {
 	field markExpressable
 	value ExpressionBase
@@ -40,7 +40,7 @@ type clauseValues struct {
 	upsert *clauseUpsert
 }
 
-// Приватные методы
+// Private methods
 func (clause *clauseUpsert) clone() *clauseUpsert {
 	copy := *clause
 	copy.pairs = append([]*clausePair{}, clause.pairs...)

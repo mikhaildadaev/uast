@@ -16,18 +16,18 @@
 
 package uast
 
-// Приватные интерфейсы
+// Private interfaces
 type markGroupable interface {
 	ExpressionBase
 	isGroupable()
 }
 
-// Приватные структуры
+// Private structures
 type clauseGroupBy struct {
 	expression ExpressionBase
 }
 
-// Приватные методы
+// Private methods
 func (clause *clauseGroupBy) clone() ExpressionBase {
 	copy := *clause
 	return &copy

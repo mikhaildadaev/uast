@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные функции
+// Public functions
 func Union(statement statement) *clauseUnions {
 	return &clauseUnions{
 		operator:  uastUnion,
@@ -42,13 +42,13 @@ func UnionIntersect(statement statement) *clauseUnions {
 	}
 }
 
-// Приватные структуры
+// Private structures
 type clauseUnions struct {
 	operator  unionOperator
 	statement statement
 }
 
-// Приватные методы
+// Private methods
 func (clause *clauseUnions) clone() *clauseUnions {
 	copy := *clause
 	copy.statement = clause.statement.clone()

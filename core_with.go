@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные функции
+// Public functions
 func WithN(alias string, statement statement, columns ...string) *clauseWith {
 	return &clauseWith{
 		alias:     alias,
@@ -33,7 +33,7 @@ func WithR(alias string, statement statement, columns ...string) *clauseWith {
 	}
 }
 
-// Приватные структуры
+// Private structures
 type clauseWith struct {
 	alias     string
 	columns   []string
@@ -41,7 +41,7 @@ type clauseWith struct {
 	recursive bool
 }
 
-// Приватные методы
+// Private methods
 func (clause *clauseWith) clone() *clauseWith {
 	copy := *clause
 	copy.statement = clause.statement.clone()

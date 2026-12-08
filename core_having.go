@@ -16,12 +16,12 @@
 
 package uast
 
-// Приватные структуры
+// Private structures
 type clauseHaving struct {
 	expression ExpressionBase
 }
 
-// Приватные методы
+// Private methods
 func (clause *clauseHaving) clone() *clauseHaving {
 	copy := *clause
 	return &copy

@@ -21,13 +21,13 @@ import (
 	"time"
 )
 
-// Публичные типы
+// Public types
 type (
 	ReferenceAction string
 	ValueType       string
 )
 
-// Публичные константы
+// Public constants
 const (
 	Author  = "Mikhail Dadaev"
 	Version = "1.26.11"
@@ -40,27 +40,27 @@ const (
 	ActionSetNull    ReferenceAction = "SET NULL"
 )
 const (
-	// Типы бинарные
+	// Binary
 	TypeBinary    ValueType = "BINARY"
 	TypeVarBinary ValueType = "VARBINARY"
-	// Типы даты и времени
+	// Datetime
 	TypeDate      ValueType = "DATE"
 	TypeDateTime  ValueType = "DATETIME"
 	TypeTime      ValueType = "TIME"
 	TypeTimestamp ValueType = "TIMESTAMP"
-	// Типы числовые
+	// Numerical
 	TypeBigInt   ValueType = "BIGINT"
 	TypeDecimal  ValueType = "DECIMAL"
 	TypeDouble   ValueType = "DOUBLE"
 	TypeFloat    ValueType = "FLOAT"
 	TypeInt      ValueType = "INT"
 	TypeSmallInt ValueType = "SMALLINT"
-	// Типы строковые
+	// String
 	TypeChar    ValueType = "CHAR"
 	TypeString  ValueType = "STRING"
 	TypeText    ValueType = "TEXT"
 	TypeVarChar ValueType = "VARCHAR"
-	// Типы специальные
+	// Special
 	TypeArray   ValueType = "ARRAY"
 	TypeBoolean ValueType = "BOOLEAN"
 	TypeJSON    ValueType = "JSON"
@@ -68,7 +68,7 @@ const (
 	TypeXML     ValueType = "XML"
 )
 
-// Публичные переменные
+// Public variables
 var (
 	ErrDuplicateCTE                       = errors.New("duplicate cte")
 	ErrExcessLenghtArray                  = errors.New("excess lenght array")
@@ -167,7 +167,7 @@ var (
 	ErrUntransformType                    = errors.New("untransform type")
 )
 
-// Публичные функции
+// Public functions
 func CaseIf[OutT typeScalar](pairs ...casePair[OutT]) []casePair[OutT] {
 	return pairs
 }
@@ -1417,7 +1417,7 @@ func Value[T typeScalar](value T) *exprValue[T] {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (exprField *exprField[T]) As(aliasName string) *exprAlias[T] {
 	return &exprAlias[T]{
 		aliasName:  aliasName,

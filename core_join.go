@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные функции
+// Public functions
 func Cross(source SourceBase) *clauseJoin {
 	return &clauseJoin{
 		operator: uastJoinCross,
@@ -73,14 +73,14 @@ func RightOuter(source SourceBase, expression markPredicable) *clauseJoin {
 	}
 }
 
-// Приватные структуры
+// Private structures
 type clauseJoin struct {
 	expression markPredicable
 	operator   joinOperator
 	source     SourceBase
 }
 
-// Приватные методы
+// Private methods
 func (clause *clauseJoin) clone() *clauseJoin {
 	copy := *clause
 	if clause.expression != nil {

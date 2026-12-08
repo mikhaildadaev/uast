@@ -21,7 +21,7 @@ import (
 	"sync/atomic"
 )
 
-// Публичные интерфейсы
+// Public interfaces
 type SourceBase interface {
 	clone() SourceBase
 	getAlias() string
@@ -36,7 +36,7 @@ type SourceSafe[T typeScalar] interface {
 	isSourceSafe(T)
 }
 
-// Публичные структуры
+// Public structures
 type ColumnSource[T typeScalar] = sourceColumn[T]
 type CteSource = sourceCte
 type IndexSource = sourceIndex
@@ -45,7 +45,7 @@ type SchemaSource = sourceSchema
 type TableSource = sourceTable
 type ViewSource = sourceView
 
-// Публичные конструкторы
+// Public constructors
 func NewColumn[T typeScalar](columnName string, table *TableSource, valueType ValueType) *ColumnSource[T] {
 	return &ColumnSource[T]{
 		field:     Field[T](table.aliasName, columnName),
@@ -106,7 +106,7 @@ func NewView(name, alias string, table *TableSource) *ViewSource {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (source *sourceColumn[T]) AutoIncrement() *sourceColumn[T] {
 	source.isAutoIncrement = true
 	return source
@@ -147,7 +147,10 @@ func (source *sourceIndex) Unique() *sourceIndex {
 	return source
 }
 
-// Приватные интерфейсы
+// Private variables
+var queryCounter atomic.Int64
+
+// Private interfaces
 type markSourceable interface {
 	SourceBase
 	isColumnable()
@@ -156,10 +159,7 @@ type registerStatement interface {
 	register(statement)
 }
 
-// Приватные переменные
-var queryCounter atomic.Int64
-
-// Приватные структуры
+// Private structures
 type columnRename struct {
 	column SourceBase
 	name   string
@@ -209,7 +209,7 @@ type sourceView struct {
 	withAlias bool
 }
 
-// Приватные методы
+// Private methods
 func (source *sourceColumn[T]) clone() SourceBase {
 	copy := *source
 	return &copy

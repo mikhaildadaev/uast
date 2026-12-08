@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные функции
+// Public functions
 func Assign[T typeScalar](field *exprField[T], value ExpressionSafe[T]) *clauseSet {
 	return &clauseSet{
 		field: field,
@@ -24,13 +24,13 @@ func Assign[T typeScalar](field *exprField[T], value ExpressionSafe[T]) *clauseS
 	}
 }
 
-// Приватные структуры
+// Private structures
 type clauseSet struct {
 	field markExpressable
 	value ExpressionBase
 }
 
-// Приватные методы
+// Private methods
 func (clause *clauseSet) clone() *clauseSet {
 	copy := *clause
 	return &copy

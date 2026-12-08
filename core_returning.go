@@ -16,19 +16,19 @@
 
 package uast
 
-// Приватные интерфейсы
+// Private interfaces
 type markReturnable interface {
 	ExpressionBase
 	isReturnable()
 }
 
-// Приватные структуры
+// Private structures
 type clauseReturning struct {
 	expressions      []markReturnable
 	serviceReturning modifierService
 }
 
-// Приватные методы
+// Private methods
 func (clause *clauseReturning) clone() *clauseReturning {
 	copy := *clause
 	copy.expressions = make([]markReturnable, len(clause.expressions))

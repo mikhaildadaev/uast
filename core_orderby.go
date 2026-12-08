@@ -16,19 +16,19 @@
 
 package uast
 
-// Приватные интерфейсы
+// Private interfaces
 type markOrderable interface {
 	ExpressionBase
 	isOrderable()
 }
 
-// Приватные структуры
+// Private structures
 type clauseOrderBy struct {
 	direction  bool
 	expression ExpressionBase
 }
 
-// Приватные методы
+// Private methods
 func (clause *clauseOrderBy) clone() ExpressionBase {
 	copy := *clause
 	return &copy

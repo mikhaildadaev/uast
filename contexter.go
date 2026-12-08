@@ -20,7 +20,7 @@ import (
 	"strings"
 )
 
-// Приватные структуры
+// Private structures
 type contexter struct {
 	bufferByte             []byte
 	bufferExpr             []ExpressionBase
@@ -37,7 +37,7 @@ type contexter struct {
 	currentCountWith       int
 }
 
-// Приватные конструкторы
+// Private constructors
 func newContext() *contexter {
 	contexter := &contexter{
 		bufferByte:           make([]byte, uastSizeInitByte),
@@ -51,7 +51,7 @@ func newContext() *contexter {
 	return contexter
 }
 
-// Приватные методы
+// Private methods
 func (contexter *contexter) countComparisonPlus() error {
 	contexter.currentCountComparison++
 	if contexter.currentCountComparison > uastCountMaxComparison {

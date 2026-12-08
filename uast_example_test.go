@@ -23,7 +23,6 @@ import (
 	"github.com/mikhaildadaev/uast"
 )
 
-// Примеры использования публичных конструкторов
 func ExampleNewSQL() {
 	builder := uast.NewSQL(
 		uast.WithDialect(uast.DialectMySQL),

@@ -18,7 +18,7 @@ package uast
 
 import "time"
 
-// Приватные типы
+// Private types
 type (
 	binaryOperator     string
 	comparisonOperator string
@@ -35,7 +35,7 @@ type (
 	processingStage    string
 )
 
-// Приватные константы
+// Private constants
 const (
 	uastConstFloat32One    float32 = 1.0
 	uastConstFloat64One    float64 = 1.000000
@@ -74,7 +74,7 @@ const (
 	uastSizeInitValue      = 16
 )
 const (
-	// Бинарные операторы
+	// Binary
 	uastBinaryBitwiseAnd binaryOperator = "&"
 	uastBinaryBitwiseOr  binaryOperator = "|"
 	uastBinaryBitwiseXor binaryOperator = "^"
@@ -87,7 +87,7 @@ const (
 	uastBinaryShiftRight binaryOperator = ">>"
 )
 const (
-	// Сравнительные операторы
+	// Comparison
 	uastComparisonBetween      comparisonOperator = "BETWEEN"
 	uastComparisonEqual        comparisonOperator = "="
 	uastComparisonExists       comparisonOperator = "EXISTS"
@@ -108,7 +108,7 @@ const (
 	uastComparisonNotLike      comparisonOperator = "NOT LIKE"
 )
 const (
-	// Разделительные операторы
+	// Composite
 	uastCompositeBraceLeft                    compositeOperator = "{"
 	uastCompositeBraceRight                   compositeOperator = "}"
 	uastCompositeBrackLeft                    compositeOperator = "["
@@ -129,7 +129,7 @@ const (
 	uastCompositeSingleSpace                  compositeOperator = " "
 )
 const (
-	// Функции агрегатные
+	// Aggregate
 	uastFunctionAvg         functionService = "AVG"
 	uastFunctionBitAnd      functionService = "BIT_AND"
 	uastFunctionBitOr       functionService = "BIT_OR"
@@ -141,19 +141,19 @@ const (
 	uastFunctionStdDev      functionService = "STDDEV"
 	uastFunctionSum         functionService = "SUM"
 	uastFunctionVariance    functionService = "VARIANCE"
-	// Функции аналитические
+	// Analytical
 	uastFunctionFirstValue functionService = "FIRST_VALUE"
 	uastFunctionLag        functionService = "LAG"
 	uastFunctionLastValue  functionService = "LAST_VALUE"
 	uastFunctionLead       functionService = "LEAD"
 	uastFunctionNthValue   functionService = "NTH_VALUE"
-	// Функции условий
+	// Condition
 	uastFunctionCase     functionService = "CASE"
 	uastFunctionCoalesce functionService = "COALESCE"
 	uastFunctionGreatest functionService = "GREATEST"
 	uastFunctionLeast    functionService = "LEAST"
 	uastFunctionNullIf   functionService = "NULLIF"
-	// Функции конвертации
+	// Conversion
 	uastFunctionCast       functionService = "CAST"
 	uastFunctionCharLength functionService = "CHAR_LENGTH"
 	uastFunctionDateFormat functionService = "DATE_FORMAT"
@@ -161,7 +161,7 @@ const (
 	uastFunctionLength     functionService = "LENGTH"
 	uastFunctionPosition   functionService = "POSITION"
 	uastFunctionRadians    functionService = "RADIANS"
-	// Функции даты и времени
+	// Datetime
 	uastFunctionCurDate   functionService = "CURDATE"
 	uastFunctionCurTime   functionService = "CURTIME"
 	uastFunctionDateAdd   functionService = "DATE_ADD"
@@ -181,7 +181,7 @@ const (
 	uastFunctionTimeSub   functionService = "TIME_SUB"
 	uastFunctionWeek      functionService = "WEEK"
 	uastFunctionYear      functionService = "YEAR"
-	// Функции обмена данными
+	// Exchange
 	uastFunctionJsonArray     functionService = "JSON_ARRAY"
 	uastFunctionJsonArrayAgg  functionService = "JSON_ARRAYAGG"
 	uastFunctionJsonContains  functionService = "JSON_CONTAINS"
@@ -191,7 +191,7 @@ const (
 	uastFunctionJsonRemove    functionService = "JSON_REMOVE"
 	uastFunctionJsonSet       functionService = "JSON_SET"
 	uastFunctionJsonType      functionService = "JSON_TYPE"
-	// Функции математические
+	// Mathematical
 	uastFunctionAbs   functionService = "ABS"
 	uastFunctionACos  functionService = "ACOS"
 	uastFunctionASin  functionService = "ASIN"
@@ -213,7 +213,14 @@ const (
 	uastFunctionSqrt  functionService = "SQRT"
 	uastFunctionTan   functionService = "TAN"
 	uastFunctionTrunc functionService = "TRUNC"
-	// Функции строковые
+	// Ranking
+	uastFunctionCumeDist    functionService = "CUME_DIST"
+	uastFunctionDenseRank   functionService = "DENSE_RANK"
+	uastFunctionNTile       functionService = "NTILE"
+	uastFunctionPercentRank functionService = "PERCENT_RANK"
+	uastFunctionRank        functionService = "RANK"
+	uastFunctionRowNumber   functionService = "ROW_NUMBER"
+	// String
 	uastFunctionConcat      functionService = "CONCAT"
 	uastFunctionConcatWs    functionService = "CONCAT_WS"
 	uastFunctionLeftString  functionService = "LEFT"
@@ -229,16 +236,9 @@ const (
 	uastFunctionSubString   functionService = "SUBSTRING"
 	uastFunctionTrim        functionService = "TRIM"
 	uastFunctionUpper       functionService = "UPPER"
-	// Функции ранжирующие
-	uastFunctionCumeDist    functionService = "CUME_DIST"
-	uastFunctionDenseRank   functionService = "DENSE_RANK"
-	uastFunctionNTile       functionService = "NTILE"
-	uastFunctionPercentRank functionService = "PERCENT_RANK"
-	uastFunctionRank        functionService = "RANK"
-	uastFunctionRowNumber   functionService = "ROW_NUMBER"
 )
 const (
-	// Обьединяющие операторы
+	// Join
 	uastJoinCross      joinOperator = "CROSS JOIN"
 	uastJoinFull       joinOperator = "FULL JOIN"
 	uastJoinFullOuter  joinOperator = "FULL OUTER JOIN"
@@ -249,37 +249,37 @@ const (
 	uastJoinRightOuter joinOperator = "RIGHT OUTER JOIN"
 )
 const (
-	// Соединительные операторы
+	// Logical
 	uastLogicalAnd logicalOperator = "AND"
 	uastLogicalOr  logicalOperator = "OR"
 )
 const (
-	// Сортировочные операторы
+	// Order
 	uastOrderAsc  orderOperator = "ASC"
 	uastOrderDesc orderOperator = "DESC"
 )
 const (
-	// Комбинирующие операторы
+	// Union
 	uastUnion          unionOperator = "UNION"
 	uastUnionAll       unionOperator = "UNION ALL"
 	uastUnionExcept    unionOperator = "EXCEPT"
 	uastUnionIntersect unionOperator = "INTERSECT"
 )
 const (
-	// Конструкции информации
+	// Information
 	uastManagementDatabase    managementService = "DATABASE"
 	uastManagementCurrentUser managementService = "CURRENT_USER"
 	uastManagementSessionUser managementService = "SESSION_USER"
 	uastManagementSystemUser  managementService = "SYSTEM_USER"
 	uastManagementUser        managementService = "USER"
 	uastManagementVersion     managementService = "VERSION"
-	// Конструкции времени
+	// Time
 	uastManagementBenchmark managementService = "BENCHMARK"
 	uastManagementSleep     managementService = "SLEEP"
 	uastManagementWaitFor   managementService = "WAITFOR"
 	uastManagementDelay     managementService = "DELAY"
 	uastManagementTimeout   managementService = "TIMEOUT"
-	// Конструкции стейтментов
+	// Statement
 	uastManagementAlter    managementService = "ALTER"
 	uastManagementComment  managementService = "COMMENT"
 	uastManagementCreate   managementService = "CREATE"
@@ -291,7 +291,7 @@ const (
 	uastManagementUpdate   managementService = "UPDATE"
 )
 const (
-	// Конструкции модификаторов
+	// Modifier
 	uastModifierAdd             modifierService = "ADD"
 	uastModifierAlter           modifierService = "ALTER"
 	uastModifierAnd             modifierService = "AND"
@@ -365,11 +365,11 @@ const (
 	uastModifierWith            modifierService = "WITH"
 )
 const (
-	// Уровень форматирования
+	// Format
 	uastFormatAlias   formattingStage = "ALIAS"
 	uastFormatName    formattingStage = "NAME"
 	uastFormatLiteral formattingStage = "LITERAL"
-	// Уровень обработки
+	// Process
 	uastProcessСross         processingStage = "CROSS"
 	uastProcessDirect        processingStage = "DIRECT"
 	uastProcessEmpty         processingStage = "EMPTY"
@@ -379,7 +379,7 @@ const (
 	uastProcessWindow        processingStage = "WINDOW"
 )
 
-// Приватные переменные
+// Private variables
 var (
 	constFunctionServices   map[functionService]string
 	constFunctionParameters map[functionService]struct {
@@ -405,24 +405,24 @@ var listLogicalOperators = []logicalOperator{uastLogicalAnd, uastLogicalOr}
 var listOrderOperators = []orderOperator{uastOrderAsc, uastOrderDesc}
 var listUnionOperators = []unionOperator{uastUnion, uastUnionAll, uastUnionExcept, uastUnionIntersect}
 var listFunctionServices = []functionService{
-	// Функции агрегатные
+	// Aggregate
 	uastFunctionAvg, uastFunctionBitAnd, uastFunctionBitOr, uastFunctionBitXor, uastFunctionCount, uastFunctionGroupConcat, uastFunctionMax, uastFunctionMin, uastFunctionStdDev, uastFunctionSum, uastFunctionVariance,
-	// Функции аналитические
+	// Analytical
 	uastFunctionFirstValue, uastFunctionLag, uastFunctionLastValue, uastFunctionLead, uastFunctionNthValue,
-	// Функции условий
+	// Condition
 	uastFunctionCase, uastFunctionCoalesce, uastFunctionGreatest, uastFunctionLeast, uastFunctionNullIf,
-	// Функции конвертации
+	// Conversion
 	uastFunctionCast, uastFunctionCharLength, uastFunctionDateFormat, uastFunctionDegrees, uastFunctionLength, uastFunctionPosition, uastFunctionRadians,
-	// Функции даты и времени
+	// Datetime
 	uastFunctionCurDate, uastFunctionCurTime, uastFunctionDateAdd, uastFunctionDateDiff, uastFunctionDateSub, uastFunctionDay, uastFunctionDayName, uastFunctionHour, uastFunctionMinute, uastFunctionMonth, uastFunctionMonthName, uastFunctionNow, uastFunctionQuarter, uastFunctionSecond, uastFunctionTimeAdd, uastFunctionTimeDiff, uastFunctionTimeSub, uastFunctionWeek, uastFunctionYear,
-	// Функции обмена данными
+	// Exchange
 	uastFunctionJsonArray, uastFunctionJsonArrayAgg, uastFunctionJsonContains, uastFunctionJsonExtract, uastFunctionJsonObject, uastFunctionJsonObjectAgg, uastFunctionJsonRemove, uastFunctionJsonSet, uastFunctionJsonType,
-	// Функции математические
+	// Mathematical
 	uastFunctionAbs, uastFunctionACos, uastFunctionASin, uastFunctionATan, uastFunctionATan2, uastFunctionCbrt, uastFunctionCeil, uastFunctionCos, uastFunctionExp, uastFunctionFloor, uastFunctionLn, uastFunctionLog, uastFunctionMod, uastFunctionPi, uastFunctionPower, uastFunctionRand, uastFunctionRound, uastFunctionSin, uastFunctionSqrt, uastFunctionTan, uastFunctionTrunc,
-	// Функции строковые
-	uastFunctionConcat, uastFunctionConcatWs, uastFunctionLeftString, uastFunctionLower, uastFunctionLPad, uastFunctionLTrim, uastFunctionRepeat, uastFunctionReplace, uastFunctionReverse, uastFunctionRightString, uastFunctionRPad, uastFunctionRTrim, uastFunctionSubString, uastFunctionTrim, uastFunctionUpper,
-	// Функции ранжирующие
+	// Ranking
 	uastFunctionCumeDist, uastFunctionDenseRank, uastFunctionNTile, uastFunctionPercentRank, uastFunctionRank, uastFunctionRowNumber,
+	// String
+	uastFunctionConcat, uastFunctionConcatWs, uastFunctionLeftString, uastFunctionLower, uastFunctionLPad, uastFunctionLTrim, uastFunctionRepeat, uastFunctionReplace, uastFunctionReverse, uastFunctionRightString, uastFunctionRPad, uastFunctionRTrim, uastFunctionSubString, uastFunctionTrim, uastFunctionUpper,
 }
 var listManagementServices = []managementService{uastManagementDatabase, uastManagementCurrentUser, uastManagementSessionUser, uastManagementSystemUser, uastManagementUser, uastManagementVersion, uastManagementBenchmark, uastManagementDelay, uastManagementSleep, uastManagementTimeout, uastManagementWaitFor, uastManagementAlter, uastManagementComment, uastManagementCreate, uastManagementDelete, uastManagementDrop, uastManagementInsert, uastManagementSelect, uastManagementTruncate, uastManagementUpdate}
 var listModifierServices = []modifierService{uastModifierAdd, uastModifierAlter, uastModifierAnd, uastModifierAs, uastModifierAutoIncrement, uastModifierBetween, uastModifierCascade, uastModifierCheck, uastModifierColumn, uastModifierConstraint, uastModifierCTE, uastModifierDefault, uastModifierDefaultAction, uastModifierDistinct, uastModifierDrop, uastModifierElse, uastModifierEnd, uastModifierFetchNext, uastModifierFor, uastModifierForeignKey, uastModifierFrom, uastModifierGroupBy, uastModifierHaving, uastModifierIfExists, uastModifierIfNotExists, uastModifierIn, uastModifierIndex, uastModifierInterval, uastModifierInto, uastModifierIs, uastModifierJoin, uastModifierLimit, uastModifierModify, uastModifierMonth, uastModifierNotNull, uastModifierNotNullAction, uastModifierOffset, uastModifierOn, uastModifierOnDelete, uastModifierOnUpdate, uastModifierOrderBy, uastModifierOrReplace, uastModifierOutput, uastModifierOver, uastModifierPartitionBy, uastModifierPrimaryKey, uastModifierQuery, uastModifierRecursive, uastModifierReferences, uastModifierReturning, uastModifierRename, uastModifierRestartIdentity, uastModifierRows, uastModifierRowsOnly, uastModifierSchema, uastModifierSeparator, uastModifierSet, uastModifierTable, uastModifierThen, uastModifierTo, uastModifierType, uastModifierTypeAction, uastModifierUnique, uastModifierUpsert, uastModifierUsing, uastModifierValues, uastModifierView, uastModifierWeekday, uastModifierWhen, uastModifierWhere, uastModifierWith}
@@ -446,7 +446,7 @@ var listSymbolSafeLiteral = [256]bool{
 	'a': true, 'b': true, 'c': true, 'd': true, 'e': true, 'f': true, 'g': true, 'h': true, 'i': true, 'j': true, 'k': true, 'l': true, 'm': true, 'n': true, 'o': true, 'p': true, 'q': true, 'r': true, 's': true, 't': true, 'u': true, 'v': true, 'w': true, 'x': true, 'y': true, 'z': true,
 }
 
-// Приватные интерфейсы
+// Private interfaces
 type strateger interface {
 	statementRenderer
 	statementTransformer
@@ -462,7 +462,7 @@ type typeString interface {
 	~string
 }
 
-// Приватные структуры
+// Private structures
 type config struct {
 	lengthMaxIdent       int
 	lengthMaxParam       int
@@ -500,7 +500,7 @@ type casePair[T typeScalar] struct {
 	when ExpressionBase
 }
 
-// Приватные функции
+// Private functions
 func init() {
 	initOperatorMaps()
 	initServiceMaps()
@@ -545,24 +545,24 @@ func initServiceMaps() {
 		distinct bool
 		min, max int
 	}{
-		// Функции агрегатные
+		// Aggregate
 		uastFunctionAvg: {true, 1, 1}, uastFunctionBitAnd: {true, 1, 1}, uastFunctionBitOr: {true, 1, 1}, uastFunctionBitXor: {true, 1, 1}, uastFunctionCount: {true, 0, 1}, uastFunctionGroupConcat: {true, 1, 1}, uastFunctionMax: {true, 1, 1}, uastFunctionMin: {true, 1, 1}, uastFunctionStdDev: {true, 1, 1}, uastFunctionSum: {true, 1, 1}, uastFunctionVariance: {true, 1, 1},
-		// Функции аналитические
+		// Analytical
 		uastFunctionFirstValue: {false, 1, 1}, uastFunctionLag: {false, 1, 3}, uastFunctionLastValue: {false, 1, 1}, uastFunctionLead: {false, 1, 3}, uastFunctionNthValue: {false, 2, 2},
-		// Функции условий
+		// Condition
 		uastFunctionCase: {false, 2, -1}, uastFunctionCoalesce: {false, 1, -1}, uastFunctionGreatest: {false, 1, -1}, uastFunctionLeast: {false, 1, -1}, uastFunctionNullIf: {false, 2, 2},
-		// Функции конвертации
+		// Conversion
 		uastFunctionCast: {false, 2, 2}, uastFunctionCharLength: {false, 1, 1}, uastFunctionDateFormat: {false, 2, 2}, uastFunctionDegrees: {false, 1, 1}, uastFunctionLength: {false, 1, 1}, uastFunctionPosition: {false, 3, 3}, uastFunctionRadians: {false, 1, 1},
-		// Функции даты и времени
+		// Datetime
 		uastFunctionCurDate: {false, 0, 0}, uastFunctionCurTime: {false, 0, 0}, uastFunctionDateAdd: {false, 2, 2}, uastFunctionDateDiff: {false, 2, 2}, uastFunctionDateSub: {false, 2, 2}, uastFunctionDay: {false, 1, 1}, uastFunctionDayName: {false, 1, 1}, uastFunctionHour: {false, 1, 1}, uastFunctionMinute: {false, 1, 1}, uastFunctionMonth: {false, 1, 1}, uastFunctionMonthName: {false, 1, 1}, uastFunctionNow: {false, 0, 0}, uastFunctionQuarter: {false, 1, 1}, uastFunctionSecond: {false, 1, 1}, uastFunctionTimeAdd: {false, 2, 2}, uastFunctionTimeDiff: {false, 2, 2}, uastFunctionTimeSub: {false, 2, 2}, uastFunctionWeek: {false, 1, 1}, uastFunctionYear: {false, 1, 1},
-		// Функции обмена данными
+		// Exchange
 		uastFunctionJsonArray: {false, 1, -1}, uastFunctionJsonArrayAgg: {false, 1, 1}, uastFunctionJsonContains: {false, 2, 2}, uastFunctionJsonExtract: {false, 3, -1}, uastFunctionJsonObject: {false, 1, -1}, uastFunctionJsonObjectAgg: {false, 1, 1}, uastFunctionJsonRemove: {false, 2, -1}, uastFunctionJsonSet: {false, 3, -1}, uastFunctionJsonType: {false, 1, 1},
-		// Функции математические
+		// Mathematical
 		uastFunctionAbs: {false, 1, 1}, uastFunctionACos: {false, 1, 1}, uastFunctionASin: {false, 1, 1}, uastFunctionATan: {false, 1, 1}, uastFunctionATan2: {false, 2, 2}, uastFunctionCbrt: {false, 1, 1}, uastFunctionCeil: {false, 1, 1}, uastFunctionCos: {false, 1, 1}, uastFunctionExp: {false, 1, 1}, uastFunctionFloor: {false, 1, 1}, uastFunctionLn: {false, 1, 1}, uastFunctionLog: {false, 2, 2}, uastFunctionMod: {false, 2, 2}, uastFunctionPi: {false, 0, 0}, uastFunctionPower: {false, 2, 2}, uastFunctionRand: {false, 0, 0}, uastFunctionRound: {false, 2, 2}, uastFunctionSin: {false, 1, 1}, uastFunctionSqrt: {false, 1, 1}, uastFunctionTan: {false, 1, 1}, uastFunctionTrunc: {false, 2, 2},
-		// Функции строковые
-		uastFunctionConcat: {false, 1, -1}, uastFunctionConcatWs: {false, 2, -1}, uastFunctionLeftString: {false, 2, 2}, uastFunctionLower: {false, 1, 1}, uastFunctionLPad: {false, 3, 3}, uastFunctionLTrim: {false, 1, 1}, uastFunctionRepeat: {false, 2, 2}, uastFunctionReplace: {false, 3, 3}, uastFunctionReverse: {false, 1, 1}, uastFunctionRightString: {false, 2, 2}, uastFunctionRPad: {false, 3, 3}, uastFunctionRTrim: {false, 1, 1}, uastFunctionSubString: {false, 3, 3}, uastFunctionTrim: {false, 1, 1}, uastFunctionUpper: {false, 1, 1},
-		// Функции ранжирующие
+		// Ranking
 		uastFunctionCumeDist: {false, 0, 0}, uastFunctionDenseRank: {false, 0, 0}, uastFunctionNTile: {false, 1, 1}, uastFunctionPercentRank: {false, 0, 0}, uastFunctionRank: {false, 0, 0}, uastFunctionRowNumber: {false, 0, 0},
+		// String
+		uastFunctionConcat: {false, 1, -1}, uastFunctionConcatWs: {false, 2, -1}, uastFunctionLeftString: {false, 2, 2}, uastFunctionLower: {false, 1, 1}, uastFunctionLPad: {false, 3, 3}, uastFunctionLTrim: {false, 1, 1}, uastFunctionRepeat: {false, 2, 2}, uastFunctionReplace: {false, 3, 3}, uastFunctionReverse: {false, 1, 1}, uastFunctionRightString: {false, 2, 2}, uastFunctionRPad: {false, 3, 3}, uastFunctionRTrim: {false, 1, 1}, uastFunctionSubString: {false, 3, 3}, uastFunctionTrim: {false, 1, 1}, uastFunctionUpper: {false, 1, 1},
 	}
 	constManagementServices = make(map[managementService]string, len(listManagementServices))
 	for _, keyword := range listManagementServices {
@@ -605,7 +605,7 @@ func initUniversalMaps() {
 }
 func isSecureString(value string, format formattingStage) bool {
 	length := len(value)
-	// Метки символьных инъекций (плейсхолдеры, спецсимволы)
+	// Symbol injection labels (placeholders, special characters)
 	switch format {
 	case uastFormatAlias:
 		for i := 0; i < length; i++ {
@@ -629,7 +629,7 @@ func isSecureString(value string, format formattingStage) bool {
 			}
 		}
 	}
-	// Метки строковых инъекций (комментарии, спецстроки)
+	// String injection labels (comments, special strings)
 	for i := 0; i < length-1; i++ {
 		symbolEven := value[i]
 		symbolOdd := value[i+1]

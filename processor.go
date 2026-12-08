@@ -16,7 +16,7 @@
 
 package uast
 
-// Приватные интерфейсы
+// Private interfaces
 type renderer interface {
 	elementRenderer
 	componentRenderer
@@ -170,14 +170,14 @@ type statementValidator interface {
 	validateUpdate(baseValidator *baseValidator, stmtUpdate *stmtUpdate) error
 }
 
-// Приватные структуры
+// Private structures
 type processor struct {
 	renderer    renderer
 	transformer transformer
 	validator   validator
 }
 
-// Приватные функции
+// Private functions
 func indexOf(slice []modifierService, item modifierService) int {
 	for i, v := range slice {
 		if v == item {
@@ -187,7 +187,7 @@ func indexOf(slice []modifierService, item modifierService) int {
 	return len(slice)
 }
 
-// Приватные методы
+// Private methods
 func (processor processor) createRenderer(config *config, contexter *contexter, strateger strateger) *baseRenderer {
 	return newRenderer(config, contexter, strateger)
 }

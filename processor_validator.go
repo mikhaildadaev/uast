@@ -20,14 +20,14 @@ import (
 	"time"
 )
 
-// Приватные структуры
+// Private structures
 type baseValidator struct {
 	config    *config
 	contexter *contexter
 	strateger strateger
 }
 
-// Приватные конструкторы
+// Private constructors
 func newValidator(config *config, contexter *contexter, strateger strateger) *baseValidator {
 	return &baseValidator{
 		config:    config,
@@ -36,7 +36,7 @@ func newValidator(config *config, contexter *contexter, strateger strateger) *ba
 	}
 }
 
-// Приватные методы
+// Private methods
 func (validator *baseValidator) validateAlias(value string) error {
 	length := len(value)
 	if length > validator.config.lengthMaxIdent || length > uastSizeInitByte {

@@ -16,18 +16,18 @@
 
 package uast
 
-// Приватные структуры
+// Private types
+type comparisonTransform func(*baseTransformer, transformComparison) error
+type functionTransform func(*baseTransformer, transformFunction) error
+
+// Private structures
 type baseTransformer struct {
 	config    *config
 	contexter *contexter
 	strateger strateger
 }
 
-// Приватные типофункции
-type comparisonTransform func(*baseTransformer, transformComparison) error
-type functionTransform func(*baseTransformer, transformFunction) error
-
-// Приватные конструкторы
+// Private constructors
 func newTransformer(config *config, contexter *contexter, strateger strateger) *baseTransformer {
 	return &baseTransformer{
 		config:    config,
@@ -36,7 +36,7 @@ func newTransformer(config *config, contexter *contexter, strateger strateger) *
 	}
 }
 
-// Приватные методы
+// Private methods
 func (transformer *baseTransformer) transformComparison() error {
 	for _, expr := range transformer.contexter.collectionComparison {
 		if dialectComparison, exists := transformer.config.listComparisons[expr.getOperator()]; exists {

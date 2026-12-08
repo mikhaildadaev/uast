@@ -22,14 +22,14 @@ import (
 	"time"
 )
 
-// Приватные структуры
+// Private structures
 type baseRenderer struct {
 	config    *config
 	contexter *contexter
 	strateger strateger
 }
 
-// Приватные конструкторы
+// Private constructors
 func newRenderer(config *config, contexter *contexter, strateger strateger) *baseRenderer {
 	return &baseRenderer{
 		config:    config,
@@ -38,7 +38,7 @@ func newRenderer(config *config, contexter *contexter, strateger strateger) *bas
 	}
 }
 
-// Приватные методы
+// Private methods
 func (renderer *baseRenderer) renderAlias(value string) error {
 	renderer.contexter.bufferQuery.WriteString(renderer.config.symbolQuoteLeft)
 	renderer.contexter.bufferQuery.WriteString(value)

@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-// Публичные переменные
+// Public variables
 var Test struct {
 	// Constraint
 	Check struct {
@@ -81,7 +81,7 @@ var Test struct {
 	}
 }
 
-// Публичные функции
+// Public functions
 func Test_Core_clauseGroupBy(t *testing.T) {
 	testAllDialects(t, func(t *testing.T, supportDialect *SupportDialect) {
 		sql := NewSQL(
@@ -930,7 +930,7 @@ func Test_Core_exprFunction(t *testing.T) {
 		defer sql.Close()
 		stmtSelect := NewSelect(Test.Table.User).
 			Fields(
-				// Функции агрегатные
+				// Aggregate
 				Avg(Test.Table.Users.Number.Expr(), false).As("aggregate_avg"),
 				BitAnd(Test.Table.Users.Number.Expr(), false).As("aggregate_bitand"),
 				BitOr(Test.Table.Users.Number.Expr(), false).As("aggregate_bitor"),
@@ -942,7 +942,7 @@ func Test_Core_exprFunction(t *testing.T) {
 				StdDev(Test.Table.Users.Number.Expr(), false).As("aggregate_stddev"),
 				Sum(Test.Table.Users.Number.Expr(), false).As("aggregate_sum"),
 				Variance(Test.Table.Users.Number.Expr(), false).As("aggregate_variance"),
-				// Функции аналитические
+				// Analytical
 				FirstValue(Test.Table.Users.Name.Expr()).Over(
 					PartitionBy(Test.Table.Users.ID.Expr()),
 					OrderBy(Desc(Test.Table.Users.Number.Expr())),
@@ -965,13 +965,13 @@ func Test_Core_exprFunction(t *testing.T) {
 					OrderBy(Desc(Test.Table.Users.Number.Expr())),
 					RowsBetween("UNBOUNDED PRECEDING", "CURRENT ROW"),
 				).As("analytical_nthvalue"),
-				// Функции условий
+				// Condition
 				Case(CaseIf(CasePair(Less(Test.Table.Users.Number.Expr(), Value(2)), Value("old"))), CaseElse(Value("new"))).As("condition_case"),
 				Coalesce(Test.Table.Users.CreateAt.Expr(), Test.Table.Users.UpdateAt.Expr()).As("condition_coalesce"),
 				Greatest(Test.Table.Users.CreateAt.Expr(), Test.Table.Users.UpdateAt.Expr()).As("condition_greauser"),
 				Least(Test.Table.Users.CreateAt.Expr(), Test.Table.Users.UpdateAt.Expr()).As("condition_least"),
 				NullIf(Test.Table.Users.CreateAt.Expr(), Test.Table.Users.UpdateAt.Expr()).As("condition_if"),
-				// Функции конвертации
+				// Conversion
 				Cast(Test.Table.Users.Number.Expr(), TypeString).As("convert_cast"),
 				CharLength(Test.Table.Users.String.Expr()).As("convert_charlength"),
 				DateFormat(Test.Table.Users.CreateAt.Expr(), Literal("%Y-%m-%d")).As("convert_dateformat"),
@@ -979,7 +979,7 @@ func Test_Core_exprFunction(t *testing.T) {
 				Length(Test.Table.Users.String.Expr()).As("convert_length"),
 				Position(Test.Table.Users.String.Expr(), Value("old")).As("convert_position"),
 				Radians(Test.Table.Users.Number.Expr()).As("convert_radians"),
-				// Функции даты и времени
+				// Datetime
 				CurDate().As("datetime_curdate"),
 				CurTime().As("datetime_curtime"),
 				DateAdd(Test.Table.Users.CreateAt.Expr(), Literal("2 DAY")).As("datetime_dateadd"),
@@ -999,7 +999,7 @@ func Test_Core_exprFunction(t *testing.T) {
 				TimeSub(Test.Table.Users.CreateAt.Expr(), Literal("2 HOUR")).As("datetime_timesub"),
 				Week(Test.Table.Users.CreateAt.Expr()).As("datetime_week"),
 				Year(Test.Table.Users.CreateAt.Expr()).As("datetime_year"),
-				// Функции обмена данными
+				// Exchange
 				JsonArray(Test.Table.Users.Json.Expr(), Value("val1"), Value("val2")).As("json_jsonarray"),
 				JsonArrayAgg(Test.Table.Users.Json.Expr()).As("json_jsonarrayagg"),
 				JsonContains(Test.Table.Users.Json.Expr(), Value(`{"key":"val"}`)).As("json_jsoncontains"),
@@ -1009,7 +1009,7 @@ func Test_Core_exprFunction(t *testing.T) {
 				JsonRemove(Test.Table.Users.Json.Expr(), JsonGroup(JsonPath(JsonKey("key1"))), JsonGroup(JsonPath(JsonKey("key2")))).As("json_jsonremove"),
 				JsonSet(Test.Table.Users.Json.Expr(), JsonGroup(JsonPath(JsonKey("key1")), Value("val1")), JsonGroup(JsonPath(JsonKey("key2")), Value("val2"))).As("json_jsonset"),
 				JsonType(Test.Table.Users.Json.Expr()).As("json_jsontype"),
-				// Функции математические
+				// Mathematical
 				Abs(Test.Table.Users.X.Expr()).As("math_abs"),
 				ACos(Test.Table.Users.X.Expr()).As("math_acos"),
 				ASin(Test.Table.Users.X.Expr()).As("math_asin"),
@@ -1031,7 +1031,7 @@ func Test_Core_exprFunction(t *testing.T) {
 				Sqrt(Test.Table.Users.X.Expr()).As("math_sqrt"),
 				Tan(Test.Table.Users.X.Expr()).As("math_tan"),
 				Trunc(Test.Table.Users.X.Expr(), Value(2)).As("math_trunc"),
-				// Функции ранжирующие
+				// Ranking
 				CumeDist().Over(
 					PartitionBy(Test.Table.Users.ID.Expr()),
 					OrderBy(Desc(Test.Table.Users.Number.Expr())),
@@ -1056,7 +1056,7 @@ func Test_Core_exprFunction(t *testing.T) {
 					PartitionBy(Test.Table.Users.ID.Expr()),
 					OrderBy(Desc(Test.Table.Users.Number.Expr())),
 				).As("ranking_rownumber"),
-				// Функции строковые
+				// String
 				Concat(Test.Table.Users.String.Expr(), Value("old"), Value("new")).As("string_concat"),
 				ConcatWs(Value("_"), Test.Table.Users.String.Expr(), Value("old"), Value("new")).As("string_concatws"),
 				LeftString(Test.Table.Users.String.Expr(), Value(2)).As("string_lstr"),
@@ -1076,7 +1076,7 @@ func Test_Core_exprFunction(t *testing.T) {
 		sqlSelectQuery, sqlSelectArguments, err := sql.Build(stmtSelect)
 		switch supportDialect {
 		case DialectMariaDB:
-			// Функции агрегатные
+			// Aggregate
 			assertContains(t, sqlSelectQuery, "AVG(`u`.`number`)", "FUNCTION AVG")
 			assertContains(t, sqlSelectQuery, "BIT_AND(`u`.`number`)", "FUNCTION BITAND")
 			assertContains(t, sqlSelectQuery, "BIT_OR(`u`.`number`)", "FUNCTION BITOR")
@@ -1088,19 +1088,19 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "STDDEV(`u`.`number`)", "FUNCTION STDDEV")
 			assertContains(t, sqlSelectQuery, "SUM(`u`.`number`)", "FUNCTION SUM")
 			assertContains(t, sqlSelectQuery, "VARIANCE(`u`.`number`)", "FUNCTION VARIANCE")
-			// Функции аналитические
+			// Analytical
 			assertContains(t, sqlSelectQuery, "FIRST_VALUE(`u`.`name`) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC", "FUNCTION FIRSTVALUE")
 			assertContains(t, sqlSelectQuery, "LAG(`u`.`number`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`date` ASC)", "FUNCTION LAG")
 			assertContains(t, sqlSelectQuery, "LAST_VALUE(`u`.`name`) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` ASC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)", "FUNCTION LASTVALUE")
 			assertContains(t, sqlSelectQuery, "LEAD(`u`.`number`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`date` ASC)", "FUNCTION LEAD")
 			assertContains(t, sqlSelectQuery, "NTH_VALUE(`u`.`name`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)", "FUNCTION NTHVALUE")
-			// Функции условий
+			// Condition
 			assertContains(t, sqlSelectQuery, "CASE WHEN `u`.`number` < ? THEN ? ELSE ? END", "FUNCTION CASE")
 			assertContains(t, sqlSelectQuery, "COALESCE(`u`.`createat`, `u`.`updateat`)", "FUNCTION COALESCE")
 			assertContains(t, sqlSelectQuery, "GREATEST(`u`.`createat`, `u`.`updateat`)", "FUNCTION GREATEST")
 			assertContains(t, sqlSelectQuery, "LEAST(`u`.`createat`, `u`.`updateat`)", "FUNCTION LEAST")
 			assertContains(t, sqlSelectQuery, "NULLIF(`u`.`createat`, `u`.`updateat`)", "FUNCTION NULLIF")
-			// Функции конвертации
+			// Conversion
 			assertContains(t, sqlSelectQuery, "CAST(`u`.`number` AS VARCHAR)", "FUNCTION CAST")
 			assertContains(t, sqlSelectQuery, "CHAR_LENGTH(`u`.`string`)", "FUNCTION CHARLENGTH")
 			assertContains(t, sqlSelectQuery, "DATE_FORMAT(`u`.`createat`, '%Y-%m-%d')", "FUNCTION DATEFORMAT")
@@ -1108,7 +1108,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "LENGTH(`u`.`string`)", "FUNCTION LENGTH")
 			assertContains(t, sqlSelectQuery, "POSITION(? IN `u`.`string`)", "FUNCTION POSITION")
 			assertContains(t, sqlSelectQuery, "RADIANS(`u`.`number`)", "FUNCTION RADIANS")
-			// Функции даты и времени
+			// Datetime
 			assertContains(t, sqlSelectQuery, "CURDATE()", "FUNCTION CURDATE")
 			assertContains(t, sqlSelectQuery, "CURTIME()", "FUNCTION CURTIME")
 			assertContains(t, sqlSelectQuery, "DATE_ADD(`u`.`createat`, INTERVAL '2 DAY')", "FUNCTION DATEADD")
@@ -1128,7 +1128,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "TIME_SUB(`u`.`createat`, INTERVAL '2 HOUR')", "FUNCTION TIMESUB")
 			assertContains(t, sqlSelectQuery, "WEEK(`u`.`createat`)", "FUNCTION WEEK")
 			assertContains(t, sqlSelectQuery, "YEAR(`u`.`createat`)", "FUNCTION YEAR")
-			// Функции обмена данными
+			// Exchange
 			assertContains(t, sqlSelectQuery, "JSON_ARRAY(`u`.`json`, ?, ?)", "FUNCTION JSONARRAY")
 			assertContains(t, sqlSelectQuery, "JSON_ARRAYAGG(`u`.`json`)", "FUNCTION JSONARRAYAGG")
 			assertContains(t, sqlSelectQuery, "JSON_CONTAINS(`u`.`json`, ?)", "FUNCTION JSONCONTAINS")
@@ -1138,7 +1138,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "JSON_REMOVE(`u`.`json`, '$.key1', '$.key2')", "FUNCTION JSONREMOVE")
 			assertContains(t, sqlSelectQuery, "JSON_SET(`u`.`json`, '$.key1', ?, '$.key2', ?)", "FUNCTION JSONSET")
 			assertContains(t, sqlSelectQuery, "JSON_TYPE(`u`.`json`)", "FUNCTION JSONTYPE")
-			// Функции математические
+			// Mathematical
 			assertContains(t, sqlSelectQuery, "ABS(`u`.`x`)", "FUNCTION ABS")
 			assertContains(t, sqlSelectQuery, "ACOS(`u`.`x`)", "FUNCTION ACOS")
 			assertContains(t, sqlSelectQuery, "ASIN(`u`.`x`)", "FUNCTION ASIN")
@@ -1160,14 +1160,14 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "SQRT(`u`.`x`)", "FUNCTION SQRT")
 			assertContains(t, sqlSelectQuery, "TAN(`u`.`x`)", "FUNCTION TAN")
 			assertContains(t, sqlSelectQuery, "TRUNCATE(`u`.`x`, ?)", "FUNCTION TRUNC")
-			// Функции ранжирующие
+			// Ranking
 			assertContains(t, sqlSelectQuery, "CUME_DIST() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION CUMEDIST")
 			assertContains(t, sqlSelectQuery, "DENSE_RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION DENSERANK")
 			assertContains(t, sqlSelectQuery, "NTILE(2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION NTILE")
 			assertContains(t, sqlSelectQuery, "PERCENT_RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION PERCENTRANK")
 			assertContains(t, sqlSelectQuery, "RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION RANK")
 			assertContains(t, sqlSelectQuery, "ROW_NUMBER() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION ROWNUMBER")
-			// Функции строковые
+			// String
 			assertContains(t, sqlSelectQuery, "CONCAT(`u`.`string`, ?, ?)", "FUNCTION CONCAT")
 			assertContains(t, sqlSelectQuery, "CONCAT_WS(?, `u`.`string`, ?, ?)", "FUNCTION CONCATWS")
 			assertContains(t, sqlSelectQuery, "LEFT(`u`.`string`, ?)", "FUNCTION LEFTSTRING")
@@ -1184,7 +1184,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "TRIM(`u`.`string`)", "FUNCTION TRIM")
 			assertContains(t, sqlSelectQuery, "UPPER(`u`.`string`)", "FUNCTION UPPER")
 		case DialectMsSQL:
-			// Функции агрегатные
+			// Aggregate
 			assertContains(t, sqlSelectQuery, "AVG([u].[number])", "FUNCTION AVG")
 			assertContains(t, sqlSelectQuery, "BIT_AND([u].[number])", "FUNCTION BITAND")
 			assertContains(t, sqlSelectQuery, "BIT_OR([u].[number])", "FUNCTION BITOR")
@@ -1196,19 +1196,19 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "STDEV([u].[number])", "FUNCTION STDDEV")
 			assertContains(t, sqlSelectQuery, "SUM([u].[number])", "FUNCTION SUM")
 			assertContains(t, sqlSelectQuery, "VAR([u].[number])", "FUNCTION VARIANCE")
-			// Функции аналитические
+			// Analytical
 			assertContains(t, sqlSelectQuery, "FIRST_VALUE([u].[name]) OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC", "FUNCTION FIRSTVALUE")
 			assertContains(t, sqlSelectQuery, "LAG([u].[number], 2) OVER (PARTITION BY [u].[id] ORDER BY [u].[date] ASC)", "FUNCTION LAG")
 			assertContains(t, sqlSelectQuery, "LAST_VALUE([u].[name]) OVER (PARTITION BY [u].[id] ORDER BY [u].[number] ASC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)", "FUNCTION LASTVALUE")
 			assertContains(t, sqlSelectQuery, "LEAD([u].[number], 2) OVER (PARTITION BY [u].[id] ORDER BY [u].[date] ASC)", "FUNCTION LEAD")
 			assertContains(t, sqlSelectQuery, "NTH_VALUE([u].[name], 2) OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)", "FUNCTION NTHVALUE")
-			// Функции условий
+			// Condition
 			assertContains(t, sqlSelectQuery, "CASE WHEN [u].[number] < @p1 THEN @p2 ELSE @p3 END", "FUNCTION CASE")
 			assertContains(t, sqlSelectQuery, "COALESCE([u].[createat], [u].[updateat])", "FUNCTION COALESCE")
 			assertContains(t, sqlSelectQuery, "GREATEST([u].[createat], [u].[updateat])", "FUNCTION GREATEST")
 			assertContains(t, sqlSelectQuery, "LEAST([u].[createat], [u].[updateat])", "FUNCTION LEAST")
 			assertContains(t, sqlSelectQuery, "NULLIF([u].[createat], [u].[updateat])", "FUNCTION NULLIF")
-			// Функции конвертации
+			// Conversion
 			assertContains(t, sqlSelectQuery, "CAST([u].[number] AS NVARCHAR)", "FUNCTION CAST")
 			assertContains(t, sqlSelectQuery, "CHAR_LENGTH([u].[string])", "FUNCTION CHARLENGTH")
 			assertContains(t, sqlSelectQuery, "FORMAT([u].[createat], '%Y-%m-%d')", "FUNCTION DATEFORMAT")
@@ -1216,7 +1216,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "LEN([u].[string])", "FUNCTION LENGTH")
 			assertContains(t, sqlSelectQuery, "CHARINDEX(@p1, [u].[string])", "FUNCTION POSITION")
 			assertContains(t, sqlSelectQuery, "RADIANS([u].[number])", "FUNCTION RADIANS")
-			// Функции даты и времени
+			// Datetime
 			assertContains(t, sqlSelectQuery, "CAST(GETDATE() AS DATE)", "FUNCTION CURDATE")
 			assertContains(t, sqlSelectQuery, "CAST(GETDATE() AS TIME)", "FUNCTION CURTIME")
 			assertContains(t, sqlSelectQuery, "DATEADD(DAY, 2, [u].[createat])", "FUNCTION DATEADD")
@@ -1236,7 +1236,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "DATEADD(HOUR, -2, [u].[createat])", "FUNCTION TIMESUB")
 			assertContains(t, sqlSelectQuery, "DATEPART(WEEK, [u].[createat])", "FUNCTION WEEK")
 			assertContains(t, sqlSelectQuery, "YEAR([u].[createat])", "FUNCTION YEAR")
-			// Функции обмена данными
+			// Exchange
 			assertContains(t, sqlSelectQuery, "JSON_ARRAY([u].[json], @p1, @p2)", "FUNCTION JSONARRAY")
 			assertContains(t, sqlSelectQuery, "JSON_ARRAYAGG([u].[json])", "FUNCTION JSONARRAYAGG")
 			// Not supported - FUNCTION [JSONCONTAINS]
@@ -1246,7 +1246,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "JSON_MODIFY(JSON_MODIFY([u].[json], '$.key1', NULL), '$.key2', NULL)", "FUNCTION JSONREMOVE")
 			assertContains(t, sqlSelectQuery, "JSON_MODIFY(JSON_MODIFY([u].[json], '$.key1', @p1), '$.key2', @p2)", "FUNCTION JSONSET")
 			// Not supported - FUNCTION [JSONTYPE]
-			// Функции математические
+			// Mathematical
 			assertContains(t, sqlSelectQuery, "ABS([u].[x])", "FUNCTION ABS")
 			assertContains(t, sqlSelectQuery, "ACOS([u].[x])", "FUNCTION ACOS")
 			assertContains(t, sqlSelectQuery, "ASIN([u].[x])", "FUNCTION ASIN")
@@ -1268,14 +1268,14 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "SQRT([u].[x])", "FUNCTION SQRT")
 			assertContains(t, sqlSelectQuery, "TAN([u].[x])", "FUNCTION TAN")
 			assertContains(t, sqlSelectQuery, "ROUND([u].[x], @p1, 1)", "FUNCTION TRUNC")
-			// Функции ранжирующие
+			// Ranking
 			assertContains(t, sqlSelectQuery, "CUME_DIST() OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)", "FUNCTION CUMEDIST")
 			assertContains(t, sqlSelectQuery, "DENSE_RANK() OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)", "FUNCTION DENSERANK")
 			assertContains(t, sqlSelectQuery, "NTILE(2) OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)", "FUNCTION NTILE")
 			assertContains(t, sqlSelectQuery, "PERCENT_RANK() OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)", "FUNCTION PERCENTRANK")
 			assertContains(t, sqlSelectQuery, "RANK() OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)", "FUNCTION RANK")
 			assertContains(t, sqlSelectQuery, "ROW_NUMBER() OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)", "FUNCTION ROWNUMBER")
-			// Функции строковые
+			// String
 			assertContains(t, sqlSelectQuery, "CONCAT([u].[string], @p1, @p2)", "FUNCTION CONCAT")
 			assertContains(t, sqlSelectQuery, "CONCAT_WS(@p1, [u].[string], @p2, @p3)", "FUNCTION CONCATWS")
 			assertContains(t, sqlSelectQuery, "LEFT([u].[string], @p1)", "FUNCTION LEFTSTRING")
@@ -1292,7 +1292,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "TRIM([u].[string])", "FUNCTION TRIM")
 			assertContains(t, sqlSelectQuery, "UPPER([u].[string])", "FUNCTION UPPER")
 		case DialectMySQL:
-			// Функции агрегатные
+			// Aggregate
 			assertContains(t, sqlSelectQuery, "AVG(`u`.`number`)", "FUNCTION AVG")
 			assertContains(t, sqlSelectQuery, "BIT_AND(`u`.`number`)", "FUNCTION BITAND")
 			assertContains(t, sqlSelectQuery, "BIT_OR(`u`.`number`)", "FUNCTION BITOR")
@@ -1304,19 +1304,19 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "STDDEV(`u`.`number`)", "FUNCTION STDDEV")
 			assertContains(t, sqlSelectQuery, "SUM(`u`.`number`)", "FUNCTION SUM")
 			assertContains(t, sqlSelectQuery, "VARIANCE(`u`.`number`)", "FUNCTION VARIANCE")
-			// Функции аналитические
+			// Analytical
 			assertContains(t, sqlSelectQuery, "FIRST_VALUE(`u`.`name`) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC", "FUNCTION FIRSTVALUE")
 			assertContains(t, sqlSelectQuery, "LAG(`u`.`number`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`date` ASC)", "FUNCTION LAG")
 			assertContains(t, sqlSelectQuery, "LAST_VALUE(`u`.`name`) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` ASC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)", "FUNCTION LASTVALUE")
 			assertContains(t, sqlSelectQuery, "LEAD(`u`.`number`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`date` ASC)", "FUNCTION LEAD")
 			assertContains(t, sqlSelectQuery, "NTH_VALUE(`u`.`name`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)", "FUNCTION NTHVALUE")
-			// Функции условий
+			// Condition
 			assertContains(t, sqlSelectQuery, "CASE WHEN `u`.`number` < ? THEN ? ELSE ? END", "FUNCTION CASE")
 			assertContains(t, sqlSelectQuery, "COALESCE(`u`.`createat`, `u`.`updateat`)", "FUNCTION COALESCE")
 			assertContains(t, sqlSelectQuery, "GREATEST(`u`.`createat`, `u`.`updateat`)", "FUNCTION GREATEST")
 			assertContains(t, sqlSelectQuery, "LEAST(`u`.`createat`, `u`.`updateat`)", "FUNCTION LEAST")
 			assertContains(t, sqlSelectQuery, "NULLIF(`u`.`createat`, `u`.`updateat`)", "FUNCTION NULLIF")
-			// Функции конвертации
+			// Conversion
 			assertContains(t, sqlSelectQuery, "CAST(`u`.`number` AS VARCHAR)", "FUNCTION CAST")
 			assertContains(t, sqlSelectQuery, "CHAR_LENGTH(`u`.`string`)", "FUNCTION CHARLENGTH")
 			assertContains(t, sqlSelectQuery, "DATE_FORMAT(`u`.`createat`, '%Y-%m-%d')", "FUNCTION DATEFORMAT")
@@ -1324,7 +1324,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "LENGTH(`u`.`string`)", "FUNCTION LENGTH")
 			assertContains(t, sqlSelectQuery, "POSITION(? IN `u`.`string`)", "FUNCTION POSITION")
 			assertContains(t, sqlSelectQuery, "RADIANS(`u`.`number`)", "FUNCTION RADIANS")
-			// Функции даты и времени
+			// Datetime
 			assertContains(t, sqlSelectQuery, "CURDATE()", "FUNCTION CURDATE")
 			assertContains(t, sqlSelectQuery, "CURTIME()", "FUNCTION CURTIME")
 			assertContains(t, sqlSelectQuery, "DATE_ADD(`u`.`createat`, INTERVAL '2 DAY')", "FUNCTION DATEADD")
@@ -1344,7 +1344,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "TIME_SUB(`u`.`createat`, INTERVAL '2 HOUR')", "FUNCTION TIMESUB")
 			assertContains(t, sqlSelectQuery, "WEEK(`u`.`createat`)", "FUNCTION WEEK")
 			assertContains(t, sqlSelectQuery, "YEAR(`u`.`createat`)", "FUNCTION YEAR")
-			// Функции обмена данными
+			// Exchange
 			assertContains(t, sqlSelectQuery, "JSON_ARRAY(`u`.`json`, ?, ?)", "FUNCTION JSONARRAY")
 			assertContains(t, sqlSelectQuery, "JSON_ARRAYAGG(`u`.`json`)", "FUNCTION JSONARRAYAGG")
 			assertContains(t, sqlSelectQuery, "JSON_CONTAINS(`u`.`json`, ?)", "FUNCTION JSONCONTAINS")
@@ -1354,7 +1354,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "JSON_REMOVE(`u`.`json`, '$.key1', '$.key2')", "FUNCTION JSONREMOVE")
 			assertContains(t, sqlSelectQuery, "JSON_SET(`u`.`json`, '$.key1', ?, '$.key2', ?)", "FUNCTION JSONSET")
 			assertContains(t, sqlSelectQuery, "JSON_TYPE(`u`.`json`)", "FUNCTION JSONTYPE")
-			// Функции математические
+			// Mathematical
 			assertContains(t, sqlSelectQuery, "ABS(`u`.`x`)", "FUNCTION ABS")
 			assertContains(t, sqlSelectQuery, "ACOS(`u`.`x`)", "FUNCTION ACOS")
 			assertContains(t, sqlSelectQuery, "ASIN(`u`.`x`)", "FUNCTION ASIN")
@@ -1376,14 +1376,14 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "SQRT(`u`.`x`)", "FUNCTION SQRT")
 			assertContains(t, sqlSelectQuery, "TAN(`u`.`x`)", "FUNCTION TAN")
 			assertContains(t, sqlSelectQuery, "TRUNCATE(`u`.`x`, ?)", "FUNCTION TRUNC")
-			// Функции ранжирующие
+			// Ranking
 			assertContains(t, sqlSelectQuery, "CUME_DIST() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION CUMEDIST")
 			assertContains(t, sqlSelectQuery, "DENSE_RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION DENSERANK")
 			assertContains(t, sqlSelectQuery, "NTILE(2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION NTILE")
 			assertContains(t, sqlSelectQuery, "PERCENT_RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION PERCENTRANK")
 			assertContains(t, sqlSelectQuery, "RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION RANK")
 			assertContains(t, sqlSelectQuery, "ROW_NUMBER() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)", "FUNCTION ROWNUMBER")
-			// Функции строковые
+			// String
 			assertContains(t, sqlSelectQuery, "CONCAT(`u`.`string`, ?, ?)", "FUNCTION CONCAT")
 			assertContains(t, sqlSelectQuery, "CONCAT_WS(?, `u`.`string`, ?, ?)", "FUNCTION CONCATWS")
 			assertContains(t, sqlSelectQuery, "LEFT(`u`.`string`, ?)", "FUNCTION LEFTSTRING")
@@ -1400,7 +1400,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, "TRIM(`u`.`string`)", "FUNCTION TRIM")
 			assertContains(t, sqlSelectQuery, "UPPER(`u`.`string`)", "FUNCTION UPPER")
 		case DialectPostgreSQL:
-			// Функции агрегатные
+			// Aggregate
 			assertContains(t, sqlSelectQuery, `AVG("u"."number")`, "FUNCTION AVG")
 			assertContains(t, sqlSelectQuery, `BIT_AND("u"."number")`, "FUNCTION BITAND")
 			assertContains(t, sqlSelectQuery, `BIT_OR("u"."number")`, "FUNCTION BITOR")
@@ -1412,19 +1412,19 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, `STDDEV_SAMP("u"."number")`, "FUNCTION STDDEV")
 			assertContains(t, sqlSelectQuery, `SUM("u"."number")`, "FUNCTION SUM")
 			assertContains(t, sqlSelectQuery, `VAR_SAMP("u"."number")`, "FUNCTION VARIANCE")
-			// Функции аналитические
+			// Analytical
 			assertContains(t, sqlSelectQuery, `FIRST_VALUE("u"."name") OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION FIRSTVALUE")
 			assertContains(t, sqlSelectQuery, `LAG("u"."number", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."date" ASC)`, "FUNCTION LAG")
 			assertContains(t, sqlSelectQuery, `LAST_VALUE("u"."name") OVER (PARTITION BY "u"."id" ORDER BY "u"."number" ASC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)`, "FUNCTION LASTVALUE")
 			assertContains(t, sqlSelectQuery, `LEAD("u"."number", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."date" ASC)`, "FUNCTION LEAD")
 			assertContains(t, sqlSelectQuery, `NTH_VALUE("u"."name", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)`, "FUNCTION NTHVALUE")
-			// Функции условий
+			// Condition
 			assertContains(t, sqlSelectQuery, `CASE WHEN "u"."number" < $1 THEN $2 ELSE $3 END`, "FUNCTION CASE")
 			assertContains(t, sqlSelectQuery, `COALESCE("u"."createat", "u"."updateat")`, "FUNCTION COALESCE")
 			assertContains(t, sqlSelectQuery, `GREATEST("u"."createat", "u"."updateat")`, "FUNCTION GREATEST")
 			assertContains(t, sqlSelectQuery, `LEAST("u"."createat", "u"."updateat")`, "FUNCTION LEAST")
 			assertContains(t, sqlSelectQuery, `NULLIF("u"."createat", "u"."updateat")`, "FUNCTION NULLIF")
-			// Функции конвертации
+			// Conversion
 			assertContains(t, sqlSelectQuery, `CAST("u"."number" AS VARCHAR) `, "FUNCTION CAST")
 			assertContains(t, sqlSelectQuery, `CHAR_LENGTH("u"."string")`, "FUNCTION CHARLENGTH")
 			assertContains(t, sqlSelectQuery, `TO_CHAR("u"."createat", '%Y-%m-%d')`, "FUNCTION DATEFORMAT")
@@ -1432,7 +1432,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, `LENGTH("u"."string")`, "FUNCTION LENGTH")
 			assertContains(t, sqlSelectQuery, `POSITION($1 IN "u"."string")`, "FUNCTION POSITION")
 			assertContains(t, sqlSelectQuery, `RADIANS("u"."number")`, "FUNCTION RADIANS")
-			// Функции даты и времени
+			// Datetime
 			assertContains(t, sqlSelectQuery, `CURRENT_DATE`, "FUNCTION CURDATE")
 			assertContains(t, sqlSelectQuery, `CURRENT_TIME`, "FUNCTION CURTIME")
 			assertContains(t, sqlSelectQuery, `("u"."createat" + INTERVAL '2 DAY')`, "FUNCTION DATEADD")
@@ -1452,7 +1452,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, `("u"."createat" - INTERVAL '2 HOUR')`, "FUNCTION TIMESUB")
 			assertContains(t, sqlSelectQuery, `EXTRACT(WEEK FROM "u"."createat")`, "FUNCTION WEEK")
 			assertContains(t, sqlSelectQuery, `EXTRACT(YEAR FROM "u"."createat")`, "FUNCTION YEAR")
-			// Функции обмена данными
+			// Exchange
 			assertContains(t, sqlSelectQuery, `JSON_ARRAY("u"."json", $1, $2)`, "FUNCTION JSONARRAY")
 			assertContains(t, sqlSelectQuery, `JSON_AGG("u"."json")`, "FUNCTION JSONARRAYAGG")
 			assertContains(t, sqlSelectQuery, `("u"."json" @> $1)`, "FUNCTION JSONCONTAINS")
@@ -1462,7 +1462,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, `("u"."json" - '{key1}' - '{key2}')`, "FUNCTION JSONREMOVE")
 			assertContains(t, sqlSelectQuery, `jsonb_set(jsonb_set("u"."json", '{key1}', $1), '{key2}', $2)`, "FUNCTION JSONSET")
 			assertContains(t, sqlSelectQuery, `jsonb_typeof("u"."json")`, "FUNCTION JSONTYPE")
-			// Функции математические
+			// Mathematical
 			assertContains(t, sqlSelectQuery, `ABS("u"."x")`, "FUNCTION ABS")
 			assertContains(t, sqlSelectQuery, `ACOS("u"."x")`, "FUNCTION ACOS")
 			assertContains(t, sqlSelectQuery, `ASIN("u"."x")`, "FUNCTION ASIN")
@@ -1484,14 +1484,14 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, `SQRT("u"."x")`, "FUNCTION SQRT")
 			assertContains(t, sqlSelectQuery, `TAN("u"."x")`, "FUNCTION TAN")
 			assertContains(t, sqlSelectQuery, `TRUNC("u"."x", $1)`, "FUNCTION TRUNC")
-			// Функции ранжирующие
+			// Ranking
 			assertContains(t, sqlSelectQuery, `CUME_DIST() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION CUMEDIST")
 			assertContains(t, sqlSelectQuery, `DENSE_RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "DFUNCTION ENSERANK")
 			assertContains(t, sqlSelectQuery, `NTILE(2) OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION NTILE")
 			assertContains(t, sqlSelectQuery, `PERCENT_RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION PERCENTRANK")
 			assertContains(t, sqlSelectQuery, `RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION RANK")
 			assertContains(t, sqlSelectQuery, `ROW_NUMBER() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION ROWNUMBER")
-			// Функции строковые
+			// String
 			assertContains(t, sqlSelectQuery, `CONCAT("u"."string", $1, $2)`, "FUNCTION CONCAT")
 			assertContains(t, sqlSelectQuery, `CONCAT_WS($1, "u"."string", $2, $3)`, "FUNCTION CONCATWS")
 			assertContains(t, sqlSelectQuery, `LEFT("u"."string", $1)`, "FUNCTION LEFTSTRING")
@@ -1508,7 +1508,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, `TRIM("u"."string")`, "FUNCTION TRIM")
 			assertContains(t, sqlSelectQuery, `UPPER("u"."string")`, "FUNCTION UPPER")
 		case DialectSQLite:
-			// Функции агрегатные
+			// Aggregate
 			assertContains(t, sqlSelectQuery, `AVG("u"."number")`, "FUNCTION AVG")
 			assertContains(t, sqlSelectQuery, `BIT_AND("u"."number")`, "FUNCTION BITAND")
 			assertContains(t, sqlSelectQuery, `BIT_OR("u"."number")`, "FUNCTION BITOR")
@@ -1520,19 +1520,19 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, `STDEV("u"."number")`, "FUNCTION STDDEV")
 			assertContains(t, sqlSelectQuery, `SUM("u"."number")`, "FUNCTION SUM")
 			assertContains(t, sqlSelectQuery, `VARIANCE("u"."number")`, "FUNCTION VARIANCE")
-			// Функции аналитические
+			// Analytical
 			assertContains(t, sqlSelectQuery, `FIRST_VALUE("u"."name") OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION FIRSTVALUE")
 			assertContains(t, sqlSelectQuery, `LAG("u"."number", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."date" ASC)`, "FUNCTION LAG")
 			assertContains(t, sqlSelectQuery, `LAST_VALUE("u"."name") OVER (PARTITION BY "u"."id" ORDER BY "u"."number" ASC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)`, "FUNCTION LASTVALUE")
 			assertContains(t, sqlSelectQuery, `LEAD("u"."number", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."date" ASC)`, "FUNCTION LEAD")
 			assertContains(t, sqlSelectQuery, `NTH_VALUE("u"."name", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)`, "FUNCTION NTHVALUE")
-			// Функции условий
+			// Condition
 			assertContains(t, sqlSelectQuery, `CASE WHEN "u"."number" < ? THEN ? ELSE ? END`, "FUNCTION CASE")
 			assertContains(t, sqlSelectQuery, `COALESCE("u"."createat", "u"."updateat")`, "FUNCTION COALESCE")
 			assertContains(t, sqlSelectQuery, `GREATEST("u"."createat", "u"."updateat")`, "FUNCTION GREATEST")
 			assertContains(t, sqlSelectQuery, `LEAST("u"."createat", "u"."updateat")`, "FUNCTION LEAST")
 			assertContains(t, sqlSelectQuery, `NULLIF("u"."createat", "u"."updateat")`, "FUNCTION NULLIF")
-			// Функции конвертации
+			// Conversion
 			assertContains(t, sqlSelectQuery, `CAST("u"."number" AS TEXT) `, "FUNCTION CAST")
 			assertContains(t, sqlSelectQuery, `CHAR_LENGTH("u"."string")`, "FUNCTION CHARLENGTH")
 			assertContains(t, sqlSelectQuery, `STRFTIME("u"."createat", '%Y-%m-%d')`, "FUNCTION DATEFORMAT")
@@ -1540,7 +1540,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, `LENGTH("u"."string")`, "FUNCTION LENGTH")
 			assertContains(t, sqlSelectQuery, `POSITION(? IN "u"."string")`, "FUNCTION POSITION")
 			assertContains(t, sqlSelectQuery, `RADIANS("u"."number")`, "FUNCTION RADIANS")
-			// Функции даты и времени
+			// Datetime
 			assertContains(t, sqlSelectQuery, `DATE('now')`, "FUNCTION CURDATE")
 			assertContains(t, sqlSelectQuery, `TIME('now')`, "FUNCTION CURTIME")
 			assertContains(t, sqlSelectQuery, `DATETIME("u"."createat", '+2 DAY')`, "FUNCTION DATEADD")
@@ -1560,7 +1560,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, `TIME("u"."createat", '-2 HOUR')`, "FUNCTION TIMESUB")
 			assertContains(t, sqlSelectQuery, `WEEK("u"."createat")`, "FUNCTION WEEK")
 			assertContains(t, sqlSelectQuery, `YEAR("u"."createat")`, "FUNCTION YEAR")
-			// Функции обмена данными
+			// Exchange
 			assertContains(t, sqlSelectQuery, `JSON_ARRAY("u"."json", ?, ?)`, "FUNCTION JSONARRAY")
 			assertContains(t, sqlSelectQuery, `JSON_GROUP_ARRAY("u"."json")`, "FUNCTION JSONARRAYAGG")
 			assertContains(t, sqlSelectQuery, `JSON_CONTAINS("u"."json", ?)`, "FUNCTION JSONCONTAINS")
@@ -1570,7 +1570,7 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, `JSON_REMOVE("u"."json", '$.key1', '$.key2')`, "FUNCTION JSONREMOVE")
 			assertContains(t, sqlSelectQuery, `JSON_SET("u"."json", '$.key1', ?, '$.key2', ?)`, "FUNCTION JSONSET")
 			assertContains(t, sqlSelectQuery, `JSON_TYPE("u"."json")`, "FUNCTION JSONTYPE")
-			// Функции математические
+			// Mathematical
 			assertContains(t, sqlSelectQuery, `ABS("u"."x")`, "FUNCTION ABS")
 			assertContains(t, sqlSelectQuery, `ACOS("u"."x")`, "FUNCTION ACOS")
 			assertContains(t, sqlSelectQuery, `ASIN("u"."x")`, "FUNCTION ASIN")
@@ -1592,14 +1592,14 @@ func Test_Core_exprFunction(t *testing.T) {
 			assertContains(t, sqlSelectQuery, `SQRT("u"."x")`, "FUNCTION SQRT")
 			assertContains(t, sqlSelectQuery, `TAN("u"."x")`, "FUNCTION TAN")
 			assertContains(t, sqlSelectQuery, `TRUNC("u"."x", ?)`, "FUNCTION TRUNC")
-			// Функции ранжирующие
+			// Ranking
 			assertContains(t, sqlSelectQuery, `CUME_DIST() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION CUMEDIST")
 			assertContains(t, sqlSelectQuery, `DENSE_RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "DFUNCTION ENSERANK")
 			assertContains(t, sqlSelectQuery, `NTILE(2) OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION NTILE")
 			assertContains(t, sqlSelectQuery, `PERCENT_RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION PERCENTRANK")
 			assertContains(t, sqlSelectQuery, `RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION RANK")
 			assertContains(t, sqlSelectQuery, `ROW_NUMBER() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)`, "FUNCTION ROWNUMBER")
-			// Функции строковые
+			// String
 			assertContains(t, sqlSelectQuery, `CONCAT("u"."string", ?, ?)`, "FUNCTION CONCAT")
 			assertContains(t, sqlSelectQuery, `CONCAT_WS(?, "u"."string", ?, ?)`, "FUNCTION CONCATWS")
 			assertContains(t, sqlSelectQuery, `LEFT("u"."string", ?)`, "FUNCTION LEFTSTRING")
@@ -3260,7 +3260,7 @@ func Test_Transformer_Function(t *testing.T) {
 	})
 }
 
-// Приватные функции
+// Private functions
 func assertContains(t *testing.T, str, substr string, message string) {
 	t.Helper()
 	re := regexp.MustCompile(`@p\d+|\$\d+`)
@@ -3325,7 +3325,6 @@ func init() {
 	Test.Unique.OrdersName = NewUnique("un_orders_name", Test.Table.Orders.Name)
 	Test.Unique.UsersName = NewUnique("un_users_name", Test.Table.Users.Name)
 }
-
 func testAllDialects(t *testing.T, userFunc func(t *testing.T, supportDialect *SupportDialect)) {
 	for _, supportDialect := range listSupportDialects {
 		currentDialect := supportDialect

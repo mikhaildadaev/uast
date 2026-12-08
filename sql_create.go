@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные конструкторы
+// Public constructors
 func NewCreate(entity SourceBase) *stmtCreate {
 	return &stmtCreate{
 		command: uastManagementCreate,
@@ -24,7 +24,7 @@ func NewCreate(entity SourceBase) *stmtCreate {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (stmt *stmtCreate) Columns(columns ...markSourceable) *stmtCreate {
 	stmt.columns = columns
 	for _, column := range columns {
@@ -59,7 +59,7 @@ func (stmt *stmtCreate) On(on SourceBase) *stmtCreate {
 	return stmt
 }
 
-// Приватные структуры
+// Private structures
 type stmtCreate struct {
 	command     managementService
 	columns     []markSourceable
@@ -72,7 +72,7 @@ type stmtCreate struct {
 	source      statement
 }
 
-// Приватные методы
+// Private methods
 func (stmt *stmtCreate) clone() statement {
 	copy := *stmt
 	if stmt.entity != nil {

@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные конструкторы
+// Public constructors
 func NewComment(onTable SourceBase) *stmtComment {
 	return &stmtComment{
 		command: uastManagementComment,
@@ -24,7 +24,7 @@ func NewComment(onTable SourceBase) *stmtComment {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (stmt *stmtComment) OnColumn(onColumn SourceBase) *stmtComment {
 	stmt.onColumn = onColumn
 	return stmt
@@ -34,7 +34,7 @@ func (stmt *stmtComment) Is(comment string) *stmtComment {
 	return stmt
 }
 
-// Приватные структуры
+// Private structures
 type stmtComment struct {
 	command  managementService
 	comment  string
@@ -42,7 +42,7 @@ type stmtComment struct {
 	onTable  SourceBase
 }
 
-// Приватные методы
+// Private methods
 func (stmt *stmtComment) clone() statement {
 	copy := *stmt
 	if stmt.onColumn != nil {

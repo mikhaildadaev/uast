@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные конструкторы
+// Public constructors
 func NewDrop(entity SourceBase) *stmtDrop {
 	return &stmtDrop{
 		command: uastManagementDrop,
@@ -24,7 +24,7 @@ func NewDrop(entity SourceBase) *stmtDrop {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (stmt *stmtDrop) IfExists() *stmtDrop {
 	stmt.ifExists = true
 	return stmt
@@ -34,7 +34,7 @@ func (stmt *stmtDrop) IsCascade() *stmtDrop {
 	return stmt
 }
 
-// Приватные структуры
+// Private structures
 type stmtDrop struct {
 	command   managementService
 	entity    SourceBase
@@ -42,7 +42,7 @@ type stmtDrop struct {
 	isCascade bool
 }
 
-// Приватные методы
+// Private methods
 func (stmt *stmtDrop) clone() statement {
 	copy := *stmt
 	if stmt.entity != nil {

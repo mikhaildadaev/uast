@@ -21,7 +21,7 @@ import (
 	"sync"
 )
 
-// Публичные конструкторы
+// Public constructors
 func NewSQL(options ...SQLOption) *SQLBuilder {
 	sqlBuilder := &SQLBuilder{
 		config: DialectDefault.config,
@@ -40,7 +40,7 @@ func NewSQL(options ...SQLOption) *SQLBuilder {
 	return sqlBuilder
 }
 
-// Публичные функции
+// Public functions
 func WithDialect(dialect *SupportDialect) SQLOption {
 	return func(sqlBuilder *SQLBuilder) {
 		if dialect != nil {
@@ -56,7 +56,7 @@ func WithMutate(mutate bool) SQLOption {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (sqlBuilder *SQLBuilder) Build(statement statement) (string, []any, error) {
 	if statement == nil {
 		return "", nil, ErrInvalidStatement
@@ -120,7 +120,7 @@ func (sqlBuilder *SQLBuilder) QueryRow(stmt statement, db *sql.DB) (*sql.Row, er
 	return db.QueryRow(query, args...), nil
 }
 
-// Приватные интерфейсы
+// Private interfaces
 type statement interface {
 	clone() statement
 	render(baseRenderer *baseRenderer) error
@@ -128,7 +128,7 @@ type statement interface {
 	validate(baseValidator *baseValidator) error
 }
 
-// Приватные структуры
+// Private structures
 type SQLBuilder struct {
 	config    *config
 	mutate    bool

@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные конструкторы
+// Public constructors
 func NewTruncate(table *TableSource) *stmtTruncate {
 	copy := *table
 	copy.withAlias = false
@@ -26,7 +26,7 @@ func NewTruncate(table *TableSource) *stmtTruncate {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (stmt *stmtTruncate) IsCascade() *stmtTruncate {
 	stmt.isCascade = true
 	return stmt
@@ -36,7 +36,7 @@ func (stmt *stmtTruncate) IsRestartIdentity() *stmtTruncate {
 	return stmt
 }
 
-// Приватные структуры
+// Private structures
 type stmtTruncate struct {
 	command           managementService
 	table             *TableSource
@@ -44,7 +44,7 @@ type stmtTruncate struct {
 	isRestartIdentity bool
 }
 
-// Приватные методы
+// Private methods
 func (stmt *stmtTruncate) clone() statement {
 	copy := *stmt
 	if stmt.table != nil {

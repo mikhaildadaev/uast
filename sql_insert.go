@@ -18,7 +18,7 @@ package uast
 
 import "time"
 
-// Публичные конструкторы
+// Public constructors
 func NewInsert(inTo SourceBase) *stmtInsert {
 	return &stmtInsert{
 		command: uastManagementInsert,
@@ -26,7 +26,7 @@ func NewInsert(inTo SourceBase) *stmtInsert {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (stmt *stmtInsert) Into(inTo SourceBase) *stmtInsert {
 	stmt.inTo = inTo
 	return stmt
@@ -98,7 +98,7 @@ func (stmt *stmtInsert) With(with ...*clauseWith) *stmtInsert {
 	return stmt
 }
 
-// Приватные структуры
+// Private structures
 type stmtInsert struct {
 	command   managementService
 	fields    []markExpressable
@@ -109,7 +109,7 @@ type stmtInsert struct {
 	with      []*clauseWith
 }
 
-// Приватные методы
+// Private methods
 func (stmt *stmtInsert) clone() statement {
 	copy := *stmt
 	if stmt.fields != nil {

@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные конструкторы
+// Public constructors
 func NewDelete(from SourceBase) *stmtDelete {
 	return &stmtDelete{
 		command: uastManagementDelete,
@@ -24,7 +24,7 @@ func NewDelete(from SourceBase) *stmtDelete {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (stmt *stmtDelete) From(from SourceBase) *stmtDelete {
 	stmt.from = from
 	return stmt
@@ -49,7 +49,7 @@ func (stmt *stmtDelete) With(with ...*clauseWith) *stmtDelete {
 	return stmt
 }
 
-// Приватные структуры
+// Private structures
 type stmtDelete struct {
 	command   managementService
 	from      SourceBase
@@ -59,7 +59,7 @@ type stmtDelete struct {
 	with      []*clauseWith
 }
 
-// Приватные методы
+// Private methods
 func (stmt *stmtDelete) clone() statement {
 	copy := *stmt
 	if stmt.from != nil {

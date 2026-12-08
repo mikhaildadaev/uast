@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные конструкторы
+// Public constructors
 func NewUpdate(onTo SourceBase) *stmtUpdate {
 	return &stmtUpdate{
 		command: uastManagementUpdate,
@@ -24,7 +24,7 @@ func NewUpdate(onTo SourceBase) *stmtUpdate {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (stmt *stmtUpdate) Join(joins ...*clauseJoin) *stmtUpdate {
 	stmt.join = joins
 	return stmt
@@ -53,7 +53,7 @@ func (stmt *stmtUpdate) With(with ...*clauseWith) *stmtUpdate {
 	return stmt
 }
 
-// Приватные структуры
+// Private structures
 type stmtUpdate struct {
 	command   managementService
 	join      []*clauseJoin
@@ -64,7 +64,7 @@ type stmtUpdate struct {
 	with      []*clauseWith
 }
 
-// Приватные методы
+// Private methods
 func (stmt *stmtUpdate) clone() statement {
 	copy := *stmt
 	if stmt.join != nil {

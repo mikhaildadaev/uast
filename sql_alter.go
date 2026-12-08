@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные конструкторы
+// Public constructors
 func NewAlter(entity SourceBase) *stmtAlter {
 	return &stmtAlter{
 		command: uastManagementAlter,
@@ -24,7 +24,7 @@ func NewAlter(entity SourceBase) *stmtAlter {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (stmt *stmtAlter) AddColumns(columns ...markSourceable) *stmtAlter {
 	stmt.addColumns = columns
 	for _, column := range columns {
@@ -69,7 +69,7 @@ func (stmt *stmtAlter) SetColumns(oprations ...*columnSet) *stmtAlter {
 	return stmt
 }
 
-// Приватные структуры
+// Private structures
 type stmtAlter struct {
 	command          managementService
 	addColumns       []markSourceable
@@ -86,7 +86,7 @@ type stmtAlter struct {
 	setColumns       []*columnSet
 }
 
-// Приватные методы
+// Private methods
 func (stmt *stmtAlter) clone() statement {
 	copy := *stmt
 	if len(stmt.addColumns) > 0 {

@@ -16,7 +16,7 @@
 
 package uast
 
-// Публичные конструкторы
+// Public constructors
 func NewSelect(from SourceBase) *stmtSelect {
 	return &stmtSelect{
 		command: uastManagementSelect,
@@ -24,7 +24,7 @@ func NewSelect(from SourceBase) *stmtSelect {
 	}
 }
 
-// Публичные методы
+// Public methods
 func (stmt *stmtSelect) Distinct() *stmtSelect {
 	stmt.distinct = true
 	return stmt
@@ -75,7 +75,7 @@ func (stmt *stmtSelect) With(withs ...*clauseWith) *stmtSelect {
 	return stmt
 }
 
-// Приватные структуры
+// Private structures
 type stmtSelect struct {
 	command    managementService
 	distinct   bool
@@ -91,7 +91,7 @@ type stmtSelect struct {
 	with       []*clauseWith
 }
 
-// Приватные методы
+// Private methods
 func (stmt *stmtSelect) clone() statement {
 	copy := *stmt
 	if stmt.fields != nil {

@@ -20,7 +20,6 @@ import (
 	"testing"
 )
 
-// Бенчмарки компонентов
 func Benchmark_Immutable_Multi(b *testing.B) {
 	builder := NewSQL()
 	defer builder.Close()
@@ -376,7 +375,7 @@ func Benchmark_Mutable_Single(b *testing.B) {
 	})
 }
 
-// Приватные функции
+// Private functions
 func benchmarkAllDialects(b *testing.B, testFunc func(b *testing.B, supportDialect *SupportDialect)) {
 	for _, supportDialect := range listSupportDialects {
 		currentDialect := supportDialect

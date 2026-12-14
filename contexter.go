@@ -35,6 +35,7 @@ type contexter struct {
 	currentCountSubquery   int
 	currentCountUnions     int
 	currentCountWith       int
+	limits                 SupportLimits
 }
 
 // Private constructors
@@ -54,14 +55,14 @@ func newContext() *contexter {
 // Private methods
 func (contexter *contexter) countComparisonPlus() error {
 	contexter.currentCountComparison++
-	if contexter.currentCountComparison > uastCountMaxComparison {
+	if contexter.currentCountComparison > contexter.limits.MaxComparison {
 		return ErrExcessMaxComparison
 	}
 	return nil
 }
 func (contexter *contexter) countDepthPlus() error {
 	contexter.currentCountDepth++
-	if contexter.currentCountDepth > uastCountMaxDepth {
+	if contexter.currentCountDepth > contexter.limits.MaxDepth {
 		return ErrExcessMaxDepth
 	}
 	return nil
@@ -75,28 +76,28 @@ func (contexter *contexter) countDepthMinus() error {
 }
 func (contexter *contexter) countFieldPlus() error {
 	contexter.currentCountField++
-	if contexter.currentCountField > uastCountMaxField {
+	if contexter.currentCountField > contexter.limits.MaxField {
 		return ErrExcessMaxField
 	}
 	return nil
 }
 func (contexter *contexter) countFunctionPlus() error {
 	contexter.currentCountFunction++
-	if contexter.currentCountFunction > uastCountMaxFunction {
+	if contexter.currentCountFunction > contexter.limits.MaxFunction {
 		return ErrExcessMaxFunction
 	}
 	return nil
 }
 func (contexter *contexter) countSubqueryPlus() error {
 	contexter.currentCountSubquery++
-	if contexter.currentCountSubquery > uastCountMaxSubquery {
+	if contexter.currentCountSubquery > contexter.limits.MaxSubquery {
 		return ErrExcessMaxSubquery
 	}
 	return nil
 }
 func (contexter *contexter) countUnionsPlus(count int) error {
 	contexter.currentCountUnions += count
-	if contexter.currentCountUnions > uastCountMaxUnions {
+	if contexter.currentCountUnions > contexter.limits.MaxUnions {
 		return ErrExcessMaxUnions
 	}
 	return nil
@@ -110,7 +111,7 @@ func (contexter *contexter) countUnionsMinus(count int) error {
 }
 func (contexter *contexter) countWithPlus(count int) error {
 	contexter.currentCountWith += count
-	if contexter.currentCountWith > uastCountMaxWith {
+	if contexter.currentCountWith > contexter.limits.MaxWith {
 		return ErrExcessMaxWith
 	}
 	return nil
@@ -137,6 +138,7 @@ func (contexter *contexter) resetAll() {
 	contexter.resetCollectionFunction()
 	contexter.currentCountComparison = 0
 	contexter.currentCountDepth = 0
+	contexter.currentCountField = 0
 	contexter.currentCountFunction = 0
 	contexter.currentCountSubquery = 0
 	contexter.currentCountUnions = 0

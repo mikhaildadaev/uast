@@ -66,7 +66,6 @@ go test -race ./...
 These benchmarks measure the cost of building SQL queries with an immutable AST, which guarantees zero mutations and allows safe reuse across multiple dialects. 
 
 #### Immutable MultiThread
-
 | Query   | Dialect    | Operations | Time (ns/op) | Memory (B/op) | Allocs |
 |---------|------------|-----------:|-------------:|--------------:|-------:|
 | Simple  | MariaDB    | 2.6M       | 531.9        | 824           | 12     |
@@ -81,7 +80,6 @@ These benchmarks measure the cost of building SQL queries with an immutable AST,
 | Complex | SQLite     | 361K       | 3,479        | 4,518         | 67     |
 
 #### Immutable SingleThread
-
 | Query   | Dialect    | Operations | Time (ns/op) | Memory (B/op) | Allocs |
 |---------|------------|-----------:|-------------:|--------------:|-------:|
 | Simple  | MariaDB    | 991K       | 1,134        | 824           | 12     |

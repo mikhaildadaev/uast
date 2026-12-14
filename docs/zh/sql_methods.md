@@ -22,7 +22,7 @@ stmt := uast.NewSelect(uast.NewTable("users", "u")).
     )
 query, args, err := builder.Build(stmt)
 ```
-**Result for SQL:**
+**Result**
 ```sql
 SELECT "u"."id", "u"."name" FROM "users" AS "u" WHERE "u"."status" = $1
 ```
@@ -47,7 +47,7 @@ if err != nil {
 }
 rowsAffected, _ := result.RowsAffected()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 INSERT INTO "users" AS "u" ("string") VALUES ($1)
 ```
@@ -82,7 +82,7 @@ for rows.Next() {
     fmt.Printf("id: %d, string: %s\n", id, str)
 }
 ```
-**Result for SQL:**
+**Result**
 ```sql
 SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = $1
 ```
@@ -117,7 +117,7 @@ if err != nil {
 }
 fmt.Printf("id: %d, string: %s\n", id, str)
 ```
-**Result for SQL:**
+**Result**
 ```sql
 SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```

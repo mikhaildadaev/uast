@@ -1466,7 +1466,7 @@ comparison := uast.NotLike(uast.Field[string]("u", "string"), uast.Value("%ivan%
 ```go
 constant := uast.ConstBoolFalse()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 FALSE
 ```
@@ -1476,7 +1476,7 @@ FALSE
 ```go
 constant := uast.ConstBoolTrue()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 TRUE
 ```
@@ -1486,7 +1486,7 @@ TRUE
 ```go
 constant := uast.ConstFloat32One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1.0
 ```
@@ -1496,7 +1496,7 @@ constant := uast.ConstFloat32One()
 ```go
 constant := uast.ConstFloat64One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1.000000
 ```
@@ -1506,7 +1506,7 @@ constant := uast.ConstFloat64One()
 ```go
 constant := uast.ConstIntOne()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1516,7 +1516,7 @@ constant := uast.ConstIntOne()
 ```go
 constant := uast.ConstInt8One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1526,7 +1526,7 @@ constant := uast.ConstInt8One()
 ```go
 constant := uast.ConstInt16One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1536,7 +1536,7 @@ constant := uast.ConstInt16One()
 ```go
 constant := uast.ConstInt32One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1546,7 +1546,7 @@ constant := uast.ConstInt32One()
 ```go
 constant := uast.ConstInt64One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1556,7 +1556,7 @@ constant := uast.ConstInt64One()
 ```go
 constant := uast.ConstStringDefault()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 DEFAULT
 ```
@@ -1566,7 +1566,7 @@ DEFAULT
 ```go
 constant := uast.ConstStringNull()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 NULL
 ```
@@ -1576,7 +1576,7 @@ NULL
 ```go
 constant := uast.ConstUintOne()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1586,7 +1586,7 @@ constant := uast.ConstUintOne()
 ```go
 constant := uast.ConstUint8One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1596,7 +1596,7 @@ constant := uast.ConstUint8One()
 ```go
 constant := uast.ConstUint16One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1606,7 +1606,7 @@ constant := uast.ConstUint16One()
 ```go
 constant := uast.ConstUint32One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1616,7 +1616,7 @@ constant := uast.ConstUint32One()
 ```go
 constant := uast.ConstUint64One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -4373,7 +4373,7 @@ UPPER("u"."string")
 ```go
 literal := uast.Literal("%Y-%m-%d")
 ```
-**Result for SQL:**
+**Result**
 ```sql
 '%Y-%m-%d'
 ```

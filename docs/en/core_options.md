@@ -1466,7 +1466,7 @@ Returns a constant boolean `FALSE` expression.
 ```go
 constant := uast.ConstBoolFalse()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 FALSE
 ```
@@ -1476,7 +1476,7 @@ Returns a constant boolean `TRUE` expression.
 ```go
 constant := uast.ConstBoolTrue()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 TRUE
 ```
@@ -1486,7 +1486,7 @@ Returns a constant `float32` value of `1.0`.
 ```go
 constant := uast.ConstFloat32One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1.0
 ```
@@ -1496,7 +1496,7 @@ Returns a constant `float64` value of `1.000000`.
 ```go
 constant := uast.ConstFloat64One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1.000000
 ```
@@ -1506,7 +1506,7 @@ Returns a constant `int` value of `1`.
 ```go
 constant := uast.ConstIntOne()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1516,7 +1516,7 @@ Returns a constant `int8` value of `1`.
 ```go
 constant := uast.ConstInt8One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1526,7 +1526,7 @@ Returns a constant `int16` value of `1`.
 ```go
 constant := uast.ConstInt16One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1536,7 +1536,7 @@ Returns a constant `int32` value of `1`.
 ```go
 constant := uast.ConstInt32One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1546,7 +1546,7 @@ Returns a constant `int64` value of `1`.
 ```go
 constant := uast.ConstInt64One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1556,7 +1556,7 @@ Returns a constant `string` value of `DEFAULT`.
 ```go
 constant := uast.ConstStringDefault()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 DEFAULT
 ```
@@ -1566,7 +1566,7 @@ Returns a constant `string` value of `NULL`.
 ```go
 constant := uast.ConstStringNull()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 NULL
 ```
@@ -1576,7 +1576,7 @@ Returns a constant `uint` value of `1`.
 ```go
 constant := uast.ConstUintOne()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1586,7 +1586,7 @@ Returns a constant `uint8` value of `1`.
 ```go
 constant := uast.ConstUint8One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1596,7 +1596,7 @@ Returns a constant `uint16` value of `1`.
 ```go
 constant := uast.ConstUint16One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1606,7 +1606,7 @@ Returns a constant `uint32` value of `1`.
 ```go
 constant := uast.ConstUint32One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -1616,7 +1616,7 @@ Returns a constant `uint64` value of `1`.
 ```go
 constant := uast.ConstUint64One()
 ```
-**Result for SQL:**
+**Result**
 ```sql
 1
 ```
@@ -4373,7 +4373,7 @@ Embeds a raw literal value directly into the generated SQL string (not parameter
 ```go
 literal := uast.Literal("%Y-%m-%d")
 ```
-**Result for SQL:**
+**Result**
 ```sql
 '%Y-%m-%d'
 ```

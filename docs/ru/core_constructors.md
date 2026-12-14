@@ -52,10 +52,10 @@ stmtAlterView := uast.NewAlter(uast.NewView("users_general", "ug", uast.NewTable
 ```
 **Output MariaDB:**
 ```text
-// Not supported
+Not supported
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```sql
 ALTER TABLE `users` ADD COLUMN `string` VARCHAR, ADD COLUMN `date` DATE, ADD CONSTRAINT `ck_orders_number` CHECK(`o`.`number` > ?), ADD CONSTRAINT `pk_orders_id` PRIMARY KEY(`id`), ADD CONSTRAINT `un_orders_name` UNIQUE(`string`), DROP COLUMN `id`, DROP COLUMN `name`, DROP CONSTRAINT `ck_users_number`, DROP CONSTRAINT `fk_users_orders`, DROP CONSTRAINT `pk_users_id`, DROP CONSTRAINT `un_users_name`
@@ -73,39 +73,39 @@ ALTER TABLE `users` RENAME TO `new_users`
 ALTER TABLE `users` MODIFY COLUMN `id` UUID, ALTER COLUMN `string` SET DEFAULT '_', MODIFY COLUMN `date` NOT NULL
 ```
 ```text
-// Not supported
+Not supported
 ```
 **Output MsSQL:**
 ```text
-// Not supported
+Not supported
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```sql
 ALTER TABLE [users] ADD COLUMN [string] NVARCHAR, ADD COLUMN [date] DATE, ADD CONSTRAINT [ck_orders_number] CHECK([o].[number] > @p1), ADD CONSTRAINT [pk_orders_id] PRIMARY KEY([id]), ADD CONSTRAINT [un_orders_name] UNIQUE([string]), DROP COLUMN [id], DROP COLUMN [name], DROP CONSTRAINT [ck_users_number], DROP CONSTRAINT [fk_users_orders], DROP CONSTRAINT [pk_users_id], DROP CONSTRAINT [un_users_name]
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```sql
 ALTER TABLE [users] ALTER COLUMN [id] UNIQUEIDENTIFIER, ADD DEFAULT '_' FOR [string], ALTER COLUMN [date] NOT NULL
 ```
 ```text
-// Not supported
+Not supported
 ```
 **Output MySQL:**
 ```text
-// Not supported
+Not supported
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```sql
 ALTER TABLE `users` ADD COLUMN `string` VARCHAR, ADD COLUMN `date` DATE, ADD CONSTRAINT `ck_orders_number` CHECK(`o`.`number` > ?), ADD CONSTRAINT `pk_orders_id` PRIMARY KEY(`id`), ADD CONSTRAINT `un_orders_name` UNIQUE(`string`), DROP COLUMN `id`, DROP COLUMN `name`, DROP CONSTRAINT `ck_users_number`, DROP CONSTRAINT `fk_users_orders`, DROP CONSTRAINT `pk_users_id`, DROP CONSTRAINT `un_users_name`
@@ -123,7 +123,7 @@ ALTER TABLE `users` RENAME TO `new_users`
 ALTER TABLE `users` MODIFY COLUMN `id` CHAR(36), ALTER COLUMN `string` SET DEFAULT '_', MODIFY COLUMN `date` NOT NULL
 ```
 ```text
-// Not supported
+Not supported
 ```
 **Output PostgreSQL:**
 ```sql
@@ -152,19 +152,19 @@ ALTER VIEW "users_general" RENAME TO "new_name"
 ```
 **Output SQLite:**
 ```text
-// Not supported
+Not supported
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```sql
 ALTER TABLE "users" ADD COLUMN "string" TEXT, ADD COLUMN "date" TEXT
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```sql
 ALTER TABLE "users" RENAME TO "new_users"
@@ -173,7 +173,7 @@ ALTER TABLE "users" RENAME TO "new_users"
 ALTER TABLE "users" ALTER COLUMN "date" NOT NULL
 ```
 ```text
-// Not supported
+Not supported
 ```
 
 ## NewComment
@@ -193,10 +193,10 @@ COMMENT ON TABLE `users` AS `u` IS 'text'
 ```
 **Output MsSQL:**
 ```text
-// Not supported
+Not supported
 ```
 ```text
-// Not supported
+Not supported
 ```
 **Output MySQL:**
 ```sql
@@ -314,7 +314,7 @@ CREATE OR REPLACE VIEW "users_general" AS SELECT "u"."id", "u"."string" FROM "us
 CREATE UNIQUE INDEX IF NOT EXISTS "users_id" ON "users" ("string", "number")
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```sql
 CREATE TABLE IF NOT EXISTS "users" ("id" INTEGER AUTOINCREMENT, "name" TEXT NOT NULL, CONSTRAINT "ck_users_number" CHECK("u"."number" > ?), CONSTRAINT "fk_users_orders" FOREIGN KEY("order_id", "name") REFERENCES "orders"("id", "string") ON DELETE CASCADE ON UPDATE RESTRICT, CONSTRAINT "pk_users_id" PRIMARY KEY("id"), CONSTRAINT "un_users_name" UNIQUE("name"))
@@ -952,20 +952,20 @@ TRUNCATE TABLE `users` RESTART IDENTITY
 TRUNCATE TABLE [users]
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```text
-// Not supported
+Not supported
 ```
 **Output MySQL:**
 ```sql
 TRUNCATE TABLE `users`
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```text
-// Not supported
+Not supported
 ```
 **Output PostgreSQL:**
 ```sql
@@ -982,10 +982,10 @@ TRUNCATE TABLE "users" RESTART IDENTITY
 TRUNCATE TABLE "users"
 ```
 ```text
-// Not supported
+Not supported
 ```
 ```text
-// Not supported
+Not supported
 ```
 
 ## NewUpdate

@@ -81,7 +81,7 @@ query2, _, _ := builder.Build(stmt)
 ```
 **Output Query1:**
 ```text
-// The statement exceeds MaxComparison
+The statement exceeds MaxComparison
 ```
 **Output Query2:**
 ```sql
@@ -146,7 +146,7 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
 **Output Query4:**
 ```text
-// Undefined result — stmt was mutated
+Undefined result — stmt was mutated
 ```
 **Output Query5:**
 ```sql
@@ -154,11 +154,11 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
 **Output Query6:**
 ```text
-// Undefined result — stmt was mutated
+Undefined result — stmt was mutated
 ```
 **Output Query7:**
 ```text
-// Undefined result — stmt was mutated
+Undefined result — stmt was mutated
 ```
 **Output Query8:**
 ```sql

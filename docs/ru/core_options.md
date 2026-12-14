@@ -244,7 +244,7 @@ RIGHT JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
 **Output SQLite:**
 ```text
-// Not supported
+Not supported
 ```
 
 ### RightOuter
@@ -270,7 +270,7 @@ RIGHT OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
 **Output SQLite:**
 ```text
-// Not supported
+Not supported
 ```
 
 ## clauseOrderBy
@@ -370,7 +370,7 @@ RETURNING `u`.`id`, `u`.`string`
 ```
 **Output MySQL:**
 ```text
-// Not support
+Not support
 ```
 **Output PostgreSQL:**
 ```sql
@@ -578,7 +578,7 @@ VALUES (?, ?) ON DUPLICATE KEY UPDATE `string` = ?
 ```
 **Output MsSQL:**
 ```text
-// Not supported
+Not supported
 ```
 **Output MySQL:**
 ```sql
@@ -3030,7 +3030,7 @@ JSON_CONTAINS(`u`.`json`, '{"key":"val"}')
 ```
 **Output MsSQL:**
 ```text
-// Not supported
+Not supported
 ```
 **Output MySQL:**
 ```sql
@@ -3230,7 +3230,7 @@ JSON_TYPE(`u`.`json`)
 ```
 **Output MsSQL:**
 ```text
-// Not supported
+Not supported
 ```
 **Output MySQL:**
 ```sql

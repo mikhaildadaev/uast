@@ -5,7 +5,7 @@ outline: deep
 # API / Core / Methods
 
 ::: info **Info**
-This page documents methods available on expressions: `As` for assigning aliases and `Over` for adding window specifications. Each method is shown with a working code example and expected SQL **Output.
+This page documents methods available on expressions: `As` for assigning aliases and `Over` for adding window specifications. Each method is shown with a working code example and expected SQL output.
 :::
 
 ## exprColumn

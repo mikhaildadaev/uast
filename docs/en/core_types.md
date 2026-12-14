@@ -5,7 +5,7 @@ outline: deep
 # API / Core / Types
 
 ::: info **Info**
-This page covers all 21 data types in `Binary`, `Datetime`, `Numeric`, `String`, `Special` categories. Each type is demonstrated using `Cast` and includes a code example with dialect-specific SQL **Output.
+This page covers all 21 data types in `Binary`, `Datetime`, `Numeric`, `String`, `Special` categories. Each type is demonstrated using `Cast` and includes a code example with dialect-specific SQL output.
 :::
 
 ## Binary

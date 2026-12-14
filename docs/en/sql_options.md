@@ -5,7 +5,7 @@ outline: deep
 # API / SQL / Options
 
 ::: info **Info**
-This page covers SQL builder configuration options: `WithDialect` and `WithMutate` for constructor-time setup, and `SetDialect` and `SetMutate` for runtime modification. Each option is shown with a working code example and expected **Output.
+This page covers SQL builder configuration options: `WithDialect` and `WithMutate` for constructor-time setup, and `SetDialect` and `SetMutate` for runtime modification. Each option is shown with a working code example and expected SQL output.
 :::
 
 ## WithDialect/SetDialect

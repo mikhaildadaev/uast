@@ -3497,7 +3497,7 @@ func init() {
 	Test.Table.Orders.Date = NewColumn[time.Time]("date", Test.Table.Order, TypeDate)
 	Test.Table.Orders.ID = NewColumn[int64]("id", Test.Table.Order, TypeBigInt)
 	Test.Table.Orders.Json = NewColumn[string]("json", Test.Table.Order, TypeJSON)
-	Test.Table.Orders.Name = NewColumn[string]("string", Test.Table.Order, TypeVarChar)
+	Test.Table.Orders.Name = NewColumn[string]("name", Test.Table.Order, TypeVarChar)
 	Test.Table.Orders.Number = NewColumn[int]("number", Test.Table.Order, TypeInt)
 	Test.Table.Orders.String = NewColumn[string]("string", Test.Table.Order, TypeVarChar)
 	Test.Table.Orders.Time = NewColumn[time.Time]("time", Test.Table.Order, TypeTime)

@@ -21,10 +21,34 @@ import (
 	"sync"
 )
 
+// Public structures
+type SupportLimits struct {
+	MaxComparison  int
+	MaxDepth       int
+	MaxField       int
+	MaxFunction    int
+	MaxLengthArray int
+	MaxLengthData  int
+	MaxLengthLimit int
+	MaxSubquery    int
+	MaxUnions      int
+	MaxWith        int
+}
+type SQLBuilder struct {
+	config    *config
+	limits    SupportLimits
+	mutate    bool
+	pool      *sync.Pool
+	processor processor
+	strateger strateger
+}
+type SQLOption func(*SQLBuilder)
+
 // Public constructors
 func NewSQL(options ...SQLOption) *SQLBuilder {
 	sqlBuilder := &SQLBuilder{
 		config: DialectDefault.config,
+		limits: defaultLimits,
 		mutate: false,
 		pool: &sync.Pool{
 			New: func() any {
@@ -50,6 +74,12 @@ func WithDialect(dialect *SupportDialect) SQLOption {
 		}
 	}
 }
+func WithLimits(limits SupportLimits) SQLOption {
+	limits = normalizeLimits(limits)
+	return func(sqlBuilder *SQLBuilder) {
+		sqlBuilder.limits = limits
+	}
+}
 func WithMutate(mutate bool) SQLOption {
 	return func(sqlBuilder *SQLBuilder) {
 		sqlBuilder.mutate = mutate
@@ -62,6 +92,7 @@ func (sqlBuilder *SQLBuilder) Build(statement statement) (string, []any, error) 
 		return "", nil, ErrInvalidStatement
 	}
 	contexter := sqlBuilder.pool.Get().(*contexter)
+	contexter.limits = sqlBuilder.limits
 	defer func() {
 		contexter.resetAll()
 		sqlBuilder.pool.Put(contexter)
@@ -98,9 +129,15 @@ func (sqlBuilder *SQLBuilder) SetDialect(dialect *SupportDialect) {
 	if sqlBuilder.mutate {
 		return
 	}
-	sqlBuilder.config = dialect.config
-	sqlBuilder.processor = dialect.processor
-	sqlBuilder.strateger = dialect.strateger
+	if dialect != nil {
+		sqlBuilder.config = dialect.config
+		sqlBuilder.processor = dialect.processor
+		sqlBuilder.strateger = dialect.strateger
+	}
+}
+func (sqlBuilder *SQLBuilder) SetLimits(limits SupportLimits) {
+	limits = normalizeLimits(limits)
+	sqlBuilder.limits = limits
 }
 func (sqlBuilder *SQLBuilder) SetMutate(mutate bool) {
 	sqlBuilder.mutate = mutate
@@ -120,6 +157,20 @@ func (sqlBuilder *SQLBuilder) QueryRow(stmt statement, db *sql.DB) (*sql.Row, er
 	return db.QueryRow(query, args...), nil
 }
 
+// Private variables
+var defaultLimits = SupportLimits{
+	MaxComparison:  48,
+	MaxDepth:       16,
+	MaxField:       128,
+	MaxFunction:    128,
+	MaxLengthArray: 256,
+	MaxLengthData:  256,
+	MaxLengthLimit: 512,
+	MaxSubquery:    32,
+	MaxUnions:      16,
+	MaxWith:        8,
+}
+
 // Private interfaces
 type statement interface {
 	clone() statement
@@ -128,12 +179,26 @@ type statement interface {
 	validate(baseValidator *baseValidator) error
 }
 
-// Private structures
-type SQLBuilder struct {
-	config    *config
-	mutate    bool
-	pool      *sync.Pool
-	processor processor
-	strateger strateger
+// Private functions
+func normalizeLimits(limits SupportLimits) SupportLimits {
+	for _, f := range []struct {
+		ptr *int
+		def int
+	}{
+		{&limits.MaxComparison, defaultLimits.MaxComparison},
+		{&limits.MaxDepth, defaultLimits.MaxDepth},
+		{&limits.MaxField, defaultLimits.MaxField},
+		{&limits.MaxFunction, defaultLimits.MaxFunction},
+		{&limits.MaxLengthArray, defaultLimits.MaxLengthArray},
+		{&limits.MaxLengthData, defaultLimits.MaxLengthData},
+		{&limits.MaxLengthLimit, defaultLimits.MaxLengthLimit},
+		{&limits.MaxSubquery, defaultLimits.MaxSubquery},
+		{&limits.MaxUnions, defaultLimits.MaxUnions},
+		{&limits.MaxWith, defaultLimits.MaxWith},
+	} {
+		if *f.ptr <= 0 {
+			*f.ptr = f.def
+		}
+	}
+	return limits
 }
-type SQLOption func(*SQLBuilder)

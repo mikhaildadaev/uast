@@ -6,7 +6,7 @@ outline: deep
 
 ::: info **关于**
 此页面涵盖以下语句构造函数：`NewAlter`、`NewComment`、`NewCreate`、`NewDelete`、`NewDrop`、`NewInsert`、`NewSelect`、`NewTruncate`、`NewUpdate`。每个构造函数创建一个新的语句实例，可使用方法进行配置，并通过 `Build()` 编译为 SQL。
-:::**
+:::
 
 ## NewAlter
 创建一个新的 ALTER 语句实例。接受 `Index/Schema/Table/View` 类型的源，并返回一个可以通过 `AddColumns`、`AddConstraints`、`DropColumns`、`DropConstraints`、`RenameTo`、`RenameColumn`、`RenameConstraint`、`SetColumns` 方法进行配置的语句。
@@ -51,58 +51,128 @@ stmtAlterView := uast.NewAlter(uast.NewView("users_general", "ug", uast.NewTable
 	RenameTo("new_name")
 ```
 **Output MariaDB:**
+```text
+// Not supported
+```
+```text
+// Not supported
+```
 ```sql
-// Not supported
-// Not supported
 ALTER TABLE `users` ADD COLUMN `string` VARCHAR, ADD COLUMN `date` DATE, ADD CONSTRAINT `ck_orders_number` CHECK(`o`.`number` > ?), ADD CONSTRAINT `pk_orders_id` PRIMARY KEY(`id`), ADD CONSTRAINT `un_orders_name` UNIQUE(`string`), DROP COLUMN `id`, DROP COLUMN `name`, DROP CONSTRAINT `ck_users_number`, DROP CONSTRAINT `fk_users_orders`, DROP CONSTRAINT `pk_users_id`, DROP CONSTRAINT `un_users_name`
+```
+```sql
 ALTER TABLE `users` RENAME COLUMN `id` TO `user_id`
+```
+```sql
 ALTER TABLE `users` RENAME CONSTRAINT `ck_users_number` TO `ck_user_number`
+```
+```sql
 ALTER TABLE `users` RENAME TO `new_users`
+```
+```sql
 ALTER TABLE `users` MODIFY COLUMN `id` UUID, ALTER COLUMN `string` SET DEFAULT '_', MODIFY COLUMN `date` NOT NULL
+```
+```text
 // Not supported
 ```
 **Output MsSQL:**
+```text
+// Not supported
+```
+```text
+// Not supported
+```
 ```sql
-// Not supported
-// Not supported
 ALTER TABLE [users] ADD COLUMN [string] NVARCHAR, ADD COLUMN [date] DATE, ADD CONSTRAINT [ck_orders_number] CHECK([o].[number] > @p1), ADD CONSTRAINT [pk_orders_id] PRIMARY KEY([id]), ADD CONSTRAINT [un_orders_name] UNIQUE([string]), DROP COLUMN [id], DROP COLUMN [name], DROP CONSTRAINT [ck_users_number], DROP CONSTRAINT [fk_users_orders], DROP CONSTRAINT [pk_users_id], DROP CONSTRAINT [un_users_name]
+```
+```text
 // Not supported
+```
+```text
 // Not supported
+```
+```text
 // Not supported
+```
+```sql
 ALTER TABLE [users] ALTER COLUMN [id] UNIQUEIDENTIFIER, ADD DEFAULT '_' FOR [string], ALTER COLUMN [date] NOT NULL
+```
+```text
 // Not supported
 ```
 **Output MySQL:**
+```text
+// Not supported
+```
+```text
+// Not supported
+```
 ```sql
-// Not supported
-// Not supported
 ALTER TABLE `users` ADD COLUMN `string` VARCHAR, ADD COLUMN `date` DATE, ADD CONSTRAINT `ck_orders_number` CHECK(`o`.`number` > ?), ADD CONSTRAINT `pk_orders_id` PRIMARY KEY(`id`), ADD CONSTRAINT `un_orders_name` UNIQUE(`string`), DROP COLUMN `id`, DROP COLUMN `name`, DROP CONSTRAINT `ck_users_number`, DROP CONSTRAINT `fk_users_orders`, DROP CONSTRAINT `pk_users_id`, DROP CONSTRAINT `un_users_name`
+```
+```sql
 ALTER TABLE `users` RENAME COLUMN `id` TO `user_id`
+```
+```sql
 ALTER TABLE `users` RENAME CONSTRAINT `ck_users_number` TO `ck_user_number`
+```
+```sql
 ALTER TABLE `users` RENAME TO `new_users`
+```
+```sql
 ALTER TABLE `users` MODIFY COLUMN `id` CHAR(36), ALTER COLUMN `string` SET DEFAULT '_', MODIFY COLUMN `date` NOT NULL
+```
+```text
 // Not supported
 ```
 **Output PostgreSQL:**
 ```sql
 ALTER INDEX "users_id" RENAME TO "new_name"
+```
+```sql
 ALTER SCHEMA "test" RENAME TO "new_name"
+```
+```sql
 ALTER TABLE "users" ADD COLUMN "string" VARCHAR, ADD COLUMN "date" DATE, ADD CONSTRAINT "ck_orders_number" CHECK("o"."number" > $1), ADD CONSTRAINT "pk_orders_id" PRIMARY KEY("id"), ADD CONSTRAINT "un_orders_name" UNIQUE("string"), DROP COLUMN "id", DROP COLUMN "name", DROP CONSTRAINT "ck_users_number", DROP CONSTRAINT "fk_users_orders", DROP CONSTRAINT "pk_users_id", DROP CONSTRAINT "un_users_name"
+```
+```sql
 ALTER TABLE "users" RENAME COLUMN "id" TO "user_id"
+```
+```sql
 ALTER TABLE "users" RENAME CONSTRAINT "ck_users_number" TO "ck_user_number"
+```
+```sql
 ALTER TABLE "users" RENAME TO "new_users"
+```
+```sql
 ALTER TABLE "users" ALTER COLUMN "id" TYPE UUID, ALTER COLUMN "string" SET DEFAULT '_', ALTER COLUMN "date" SET NOT NULL
+```
+```sql
 ALTER VIEW "users_general" RENAME TO "new_name"
 ```
 **Output SQLite:**
+```text
+// Not supported
+```
+```text
+// Not supported
+```
 ```sql
-// Not supported
-// Not supported
 ALTER TABLE "users" ADD COLUMN "string" TEXT, ADD COLUMN "date" TEXT
+```
+```text
 // Not supported
+```
+```text
 // Not supported
+```
+```sql
 ALTER TABLE "users" RENAME TO "new_users"
+```
+```sql
 ALTER TABLE "users" ALTER COLUMN "date" NOT NULL
+```
+```text
 // Not supported
 ```
 
@@ -117,26 +187,36 @@ stmtCommentTable := uast.NewComment(uast.NewTable("users", "u")).
 **Output MariaDB:**
 ```sql
 COMMENT ON COLUMN `users`.`id` IS 'text'
+```
+```sql
 COMMENT ON TABLE `users` AS `u` IS 'text'
 ```
 **Output MsSQL:**
-```sql
+```text
 // Not supported
+```
+```text
 // Not supported
 ```
 **Output MySQL:**
 ```sql
 COMMENT ON COLUMN `users`.`id` IS 'text'
+```
+```sql
 COMMENT ON TABLE `users` AS `u` IS 'text'
 ```
 **Output PostgreSQL:**
 ```sql
 COMMENT ON COLUMN "users"."id" IS 'text'
+```
+```sql
 COMMENT ON TABLE "users" AS "u" IS 'text'
 ```
 **Output SQLite:**
 ```sql
 COMMENT ON COLUMN "users"."id" IS 'text'
+```
+```sql
 COMMENT ON TABLE "users" AS "u" IS 'text'
 ```
 
@@ -180,36 +260,66 @@ stmtCreateView := uast.NewCreate(uast.NewView("users_general", "ug", uast.NewTab
 **Output MariaDB:**
 ```sql
 CREATE UNIQUE INDEX IF NOT EXISTS `users_id` ON `users` (`string`, `number`)
+```
+```sql
 CREATE SCHEMA IF NOT EXISTS `test`
+```
+```sql
 CREATE TABLE IF NOT EXISTS `users` (`id` SIGNED AUTO_INCREMENT, `name` VARCHAR NOT NULL, CONSTRAINT `ck_users_number` CHECK(`u`.`number` > ?), CONSTRAINT `fk_users_orders` FOREIGN KEY(`order_id`, `name`) REFERENCES `orders`(`id`, `string`) ON DELETE CASCADE ON UPDATE RESTRICT, CONSTRAINT `pk_users_id` PRIMARY KEY(`id`), CONSTRAINT `un_users_name` UNIQUE(`name`))
+```
+```sql
 CREATE OR REPLACE VIEW `users_general` AS SELECT `u`.`id`, `u`.`string` FROM `users` AS `u`
 ```
 **Output MsSQL:**
 ```sql
 CREATE UNIQUE INDEX [users_id] ON [users] ([string], [number])
+```
+```sql
 CREATE SCHEMA IF NOT EXISTS [test]
+```
+```sql
 CREATE TABLE [users] ([id] BIGINT IDENTITY(1,1), [name] NVARCHAR NOT NULL, CONSTRAINT [ck_users_number] CHECK([u].[number] > @p1), CONSTRAINT [fk_users_orders] FOREIGN KEY([order_id], [name]) REFERENCES [orders]([id], [string]) ON DELETE CASCADE ON UPDATE RESTRICT, CONSTRAINT [pk_users_id] PRIMARY KEY([id]), CONSTRAINT [un_users_name] UNIQUE([name]))
+```
+```sql
 CREATE OR REPLACE VIEW [users_general] AS SELECT [u].[id], [u].[string] FROM [users] AS [u]
 ```
 **Output MySQL:**
 ```sql
 CREATE UNIQUE INDEX `users_id` ON `users` (`string`, `number`)
+```
+```sql
 CREATE SCHEMA `test`
+```
+```sql
 CREATE TABLE IF NOT EXISTS `users` (`id` SIGNED AUTO_INCREMENT, `name` VARCHAR NOT NULL, CONSTRAINT `ck_users_number` CHECK(`u`.`number` > ?), CONSTRAINT `fk_users_orders` FOREIGN KEY(`order_id`, `name`) REFERENCES `orders`(`id`, `string`) ON DELETE CASCADE ON UPDATE RESTRICT, CONSTRAINT `pk_users_id` PRIMARY KEY(`id`), CONSTRAINT `un_users_name` UNIQUE(`name`))
+```
+```sql
 CREATE OR REPLACE VIEW `users_general` AS SELECT `u`.`id`, `u`.`string` FROM `users` AS `u`
 ```
 **Output PostgreSQL:**
 ```sql
 CREATE UNIQUE INDEX IF NOT EXISTS "users_id" ON "users" ("string", "number")
+```
+```sql
 CREATE SCHEMA IF NOT EXISTS "test"
+```
+```sql
 CREATE TABLE IF NOT EXISTS "users" ("id" BIGINT GENERATED BY DEFAULT AS IDENTITY, "name" VARCHAR NOT NULL, CONSTRAINT "ck_users_number" CHECK("u"."number" > $1), CONSTRAINT "fk_users_orders" FOREIGN KEY("order_id", "name") REFERENCES "orders"("id", "string") ON DELETE CASCADE ON UPDATE RESTRICT, CONSTRAINT "pk_users_id" PRIMARY KEY("id"), CONSTRAINT "un_users_name" UNIQUE("name"))
+```
+```sql
 CREATE OR REPLACE VIEW "users_general" AS SELECT "u"."id", "u"."string" FROM "users" AS "u"
 ```
 **Output SQLite:**
 ```sql
 CREATE UNIQUE INDEX IF NOT EXISTS "users_id" ON "users" ("string", "number")
+```
+```text
 // Not supported
+```
+```sql
 CREATE TABLE IF NOT EXISTS "users" ("id" INTEGER AUTOINCREMENT, "name" TEXT NOT NULL, CONSTRAINT "ck_users_number" CHECK("u"."number" > ?), CONSTRAINT "fk_users_orders" FOREIGN KEY("order_id", "name") REFERENCES "orders"("id", "string") ON DELETE CASCADE ON UPDATE RESTRICT, CONSTRAINT "pk_users_id" PRIMARY KEY("id"), CONSTRAINT "un_users_name" UNIQUE("name"))
+```
+```sql
 CREATE OR REPLACE VIEW "users_general" AS SELECT "u"."id", "u"."string" FROM "users" AS "u"
 ```
 
@@ -250,36 +360,66 @@ stmtDeleteWith := NewDelete(uast.NewTable("users", "u")).
 **Output MariaDB:**
 ```sql
 DELETE `u` FROM `users` AS `u` INNER JOIN `orders` AS `o` ON `u`.`id` = `o`.`id` WHERE `u`.`string` = ?
+```
+```sql
 DELETE `u` FROM `users` AS `u` WHERE `u`.`string` = ? RETURNING `u`.`id`, `u`.`string`
+```
+```sql
 DELETE `u` FROM `users` AS `u` WHERE `u`.`string` = ?
+```
+```sql
 WITH `old_users` AS (SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` < ?) DELETE `u` FROM `users` AS `u`
 ```
 **Output MsSQL:**
 ```sql
 DELETE [u] FROM [users] AS [u] INNER JOIN [orders] AS [o] ON [u].[id] = [o].[id] WHERE [u].[string] = @p1
+```
+```sql
 DELETE [u] FROM [users] AS [u] **Output [u].[id], [u].[string] WHERE [u].[string] = @p1
+```
+```sql
 DELETE [u] FROM [users] AS [u] WHERE [u].[string] = @p1
+```
+```sql
 WITH [old_users] AS (SELECT [u].[id] FROM [users] AS [u] WHERE [u].[number] < @p1) DELETE [u] FROM [users] AS [u]
 ```
 **Output MySQL:**
 ```sql
 DELETE `u` FROM `users` AS `u` INNER JOIN `orders` AS `o` ON `u`.`id` = `o`.`id` WHERE `u`.`string` = ?
+```
+```sql
 DELETE `u` FROM `users` AS `u` WHERE `u`.`string` = ?
+```
+```sql
 DELETE `u` FROM `users` AS `u` WHERE `u`.`string` = ?
+```
+```sql
 WITH `old_users` AS (SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` < ?) DELETE `u` FROM `users` AS `u`
 ```
 **Output PostgreSQL:**
 ```sql
 DELETE FROM "users" AS "u" USING "orders" AS "o" WHERE ("u"."id" = "o"."id" AND "u"."string" = $1)
+```
+```sql
 DELETE FROM "users" AS "u" WHERE "u"."string" = $1 RETURNING "u"."id", "u"."string"
+```
+```sql
 DELETE FROM "users" AS "u" WHERE "u"."string" = $1
+```
+```sql
 WITH "old_users" AS (SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" < $1) DELETE FROM "users" AS "u"
 ```
 **Output SQLite:**
 ```sql
 DELETE FROM "users" AS "u" INNER JOIN "orders" AS "o" ON "u"."id" = "o"."id" WHERE "u"."string" = ?
+```
+```sql
 DELETE FROM "users" AS "u" WHERE "u"."string" = ? RETURNING "u"."id", "u"."string"
+```
+```sql
 DELETE FROM "users" AS "u" WHERE "u"."string" = ?
+```
+```sql
 WITH "old_users" AS (SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" < ?) DELETE FROM "users" AS "u"
 ```
 
@@ -306,56 +446,126 @@ stmtDropIfExistsView := uast.NewDrop(uast.NewView("users_general", "ug", uast.Ne
 **Output MariaDB:**
 ```sql
 DROP INDEX `users_id` CASCADE
+```
+```sql
 DROP SCHEMA `test` CASCADE
+```
+```sql
 DROP TABLE `users`
+```
+```sql
 DROP VIEW `users_general` CASCADE
+```
+```sql
 DROP INDEX IF EXISTS `users_id`
+```
+```sql
 DROP SCHEMA IF EXISTS `test`
+```
+```sql
 DROP TABLE IF EXISTS `users`
+```
+```sql
 DROP VIEW IF EXISTS `users_general`
 ```
 **Output MsSQL:**
 ```sql
 DROP INDEX [users_id]
+```
+```sql
 DROP SCHEMA [test]
+```
+```sql
 DROP TABLE [users]
+```
+```sql
 DROP VIEW [users_general]
+```
+```sql
 DROP INDEX [users_id]
+```
+```sql
 DROP SCHEMA IF EXISTS [test]
+```
+```sql
 DROP TABLE IF EXISTS [users]
+```
+```sql
 DROP VIEW IF EXISTS [users_general]
 ```
 **Output MySQL:**
 ```sql
 DROP INDEX `users_id`
+```
+```sql
 DROP SCHEMA `test`
+```
+```sql
 DROP TABLE `users`
+```
+```sql
 DROP VIEW `users_general`
+```
+```sql
 DROP INDEX IF EXISTS `users_id`
+```
+```sql
 DROP SCHEMA `test`
+```
+```sql
 DROP TABLE IF EXISTS `users`
+```
+```sql
 DROP VIEW IF EXISTS `users_general`
 ```
 **Output PostgreSQL:**
 ```sql
 DROP INDEX "users_id" CASCADE
+```
+```sql
 DROP SCHEMA "test" CASCADE
+```
+```sql
 DROP TABLE "users" CASCADE
+```
+```sql
 DROP VIEW "users_general" CASCADE
+```
+```sql
 DROP INDEX IF EXISTS "users_id"
+```
+```sql
 DROP SCHEMA IF EXISTS "test"
+```
+```sql
 DROP TABLE IF EXISTS "users"
+```
+```sql
 DROP VIEW IF EXISTS "users_general"
 ```
 **Output SQLite:**
 ```sql
 DROP INDEX "users_id"
+```
+```sql
 DROP SCHEMA "test"
+```
+```sql
 DROP TABLE "users"
+```
+```sql
 DROP VIEW "users_general"
+```
+```sql
 DROP INDEX IF EXISTS "users_id"
+```
+```sql
 DROP SCHEMA "test"
+```
+```sql
 DROP TABLE IF EXISTS "users"
+```
+```sql
 DROP VIEW IF EXISTS "users_general"
 ```
 
@@ -408,36 +618,66 @@ stmtInsertWith := NewInsert(uast.NewTable("users", "u")).
 **Output MariaDB:**
 ```sql
 INSERT INTO `users` AS `u` (`string`, `number`) VALUES (?, ?) RETURNING `u`.`id`, `u`.`string`
+```
+```sql
 INSERT INTO `users` AS `u` (`string`, `number`) SELECT `u`.`string`, `u`.`number` FROM `users` AS `u` WHERE `u`.`string` = ?
+```
+```sql
 INSERT INTO `users` AS `u` (`string`, `number`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `string` = ?
+```
+```sql
 WITH `old_users` AS (SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` < ?) INSERT INTO `users` AS `u` (`string`, `number`) VALUES (?, ?)
 ```
 **Output MsSQL:**
 ```sql
 INSERT INTO [users] AS [u] ([string], [number]) **Output [u].[id], [u].[string] VALUES (@p1, @p2)
+```
+```sql
 INSERT INTO [users] AS [u] ([string], [number]) SELECT [u].[string], [u].[number] FROM [users] AS [u] WHERE [u].[string] = @p1
+```
+```sql
 INSERT INTO [users] AS [u] ([string], [number]) VALUES (@p1, @p2)
+```
+```sql
 WITH [old_users] AS (SELECT [u].[id] FROM [users] AS [u] WHERE [u].[number] < @p1) INSERT INTO [users] AS [u] ([string], [number]) VALUES (@p2, @p3)
 ```
 **Output MySQL:**
 ```sql
 INSERT INTO `users` AS `u` (`string`, `number`) VALUES (?, ?)
+```
+```sql
 INSERT INTO `users` AS `u` (`string`, `number`) SELECT `u`.`string`, `u`.`number` FROM `users` AS `u` WHERE `u`.`string` = ?
+```
+```sql
 INSERT INTO `users` AS `u` (`string`, `number`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `string` = ?
+```
+```sql
 WITH `old_users` AS (SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` < ?) INSERT INTO `users` AS `u` (`string`, `number`) VALUES (?, ?)
 ```
 **Output PostgreSQL:**
 ```sql
 INSERT INTO "users" AS "u" ("string", "number") VALUES ($1, $2) RETURNING "u"."id", "u"."string"
+```
+```sql
 INSERT INTO "users" AS "u" ("string", "number") SELECT "u"."string", "u"."number" FROM "users" AS "u" WHERE "u"."string" = $1
+```
+```sql
 INSERT INTO "users" AS "u" ("string", "number") VALUES ($1, $2) ON CONFLICT DO UPDATE SET "string" = $3
+```
+```sql
 WITH "old_users" AS (SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" < $1) INSERT INTO "users" AS "u" ("string", "number") VALUES ($2, $3)
 ```
 **Output SQLite:**
 ```sql
 INSERT INTO "users" AS "u" ("string", "number") VALUES (?, ?) RETURNING "u"."id", "u"."string"
+```
+```sql
 INSERT INTO "users" AS "u" ("string", "number") SELECT "u"."string", "u"."number" FROM "users" AS "u" WHERE "u"."string" = ?
+```
+```sql
 INSERT INTO "users" AS "u" ("string", "number") VALUES (?, ?) ON CONFLICT DO UPDATE SET "string" = ?
+```
+```sql
 WITH "old_users" AS (SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" < ?) INSERT INTO "users" AS "u" ("string", "number") VALUES (?, ?)
 ```
 
@@ -535,66 +775,156 @@ stmtSelectWith := uast.NewSelect(uast.NewCTE("cte_test", "ct")).
 **Output MariaDB:**
 ```sql
 SELECT DISTINCT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` = ?
+```
+```sql
 SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` = ?
+```
+```sql
 SELECT `u`.`string`, COUNT(`u`.`id`) AS `cnt` FROM `users` AS `u` GROUP BY `u`.`string`
+```
+```sql
 SELECT `u`.`string`, COUNT(`u`.`id`) AS `cnt` FROM `users` AS `u` GROUP BY `u`.`string` HAVING COUNT(`u`.`id`) > ?
+```
+```sql
 SELECT `u`.`id`, `o`.`string` FROM `users` AS `u` INNER JOIN `orders` AS `o` ON `u`.`id` = `o`.`id`
+```
+```sql
 SELECT `u`.`id` FROM `users` AS `u` ORDER BY `u`.`number` DESC, `u`.`string` ASC
+```
+```sql
 SELECT `u`.`id` FROM `users` AS `u` LIMIT ? OFFSET ?
+```
+```sql
 SELECT `u`.`string` FROM `users` AS `u` UNION ALL SELECT `o`.`string` FROM `orders` AS `o`
+```
+```sql
 SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` = ?
+```
+```sql
 WITH `cte_test` AS (SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` > ?) SELECT `ct`.`id` FROM `cte_test` AS `ct`
 ```
 **Output MsSQL:**
 ```sql
 SELECT DISTINCT [u].[id] FROM [users] AS [u] WHERE [u].[number] = @p1
+```
+```sql
 SELECT [u].[id] FROM [users] AS [u] WHERE [u].[number] = @p1
+```
+```sql
 SELECT [u].[string], COUNT([u].[id]) AS [cnt] FROM [users] AS [u] GROUP BY [u].[string]
+```
+```sql
 SELECT [u].[string], COUNT([u].[id]) AS [cnt] FROM [users] AS [u] GROUP BY [u].[string] HAVING COUNT([u].[id]) > @p1
+```
+```sql
 SELECT [u].[id], [o].[string] FROM [users] AS [u] INNER JOIN [orders] AS [o] ON [u].[id] = [o].[id]
+```
+```sql
 SELECT [u].[id] FROM [users] AS [u] ORDER BY [u].[number] DESC, [u].[string] ASC
+```
+```sql
 SELECT [u].[id] FROM [users] AS [u] ORDER BY 1 ASC OFFSET @p1 ROWS FETCH NEXT @p2 ROWS ONLY
+```
+```sql
 SELECT [u].[string] FROM [users] AS [u] UNION ALL SELECT [o].[string] FROM [orders] AS [o]
+```
+```sql
 SELECT [u].[id] FROM [users] AS [u] WHERE [u].[number] = @p1
+```
+```sql
 WITH [cte_test] AS (SELECT [u].[id] FROM [users] AS [u] WHERE [u].[number] > @p1) SELECT [ct].[id] FROM [cte_test] AS [ct]
 ```
 **Output MySQL:**
 ```sql
 SELECT DISTINCT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` = ?
+```
+```sql
 SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` = ?
+```
+```sql
 SELECT `u`.`string`, COUNT(`u`.`id`) AS `cnt` FROM `users` AS `u` GROUP BY `u`.`string`
+```
+```sql
 SELECT `u`.`string`, COUNT(`u`.`id`) AS `cnt` FROM `users` AS `u` GROUP BY `u`.`string` HAVING COUNT(`u`.`id`) > ?
+```
+```sql
 SELECT `u`.`id`, `o`.`string` FROM `users` AS `u` INNER JOIN `orders` AS `o` ON `u`.`id` = `o`.`id`
+```
+```sql
 SELECT `u`.`id` FROM `users` AS `u` ORDER BY `u`.`number` DESC, `u`.`string` ASC
+```
+```sql
 SELECT `u`.`id` FROM `users` AS `u` LIMIT ? OFFSET ?
+```
+```sql
 SELECT `u`.`string` FROM `users` AS `u` UNION ALL SELECT `o`.`string` FROM `orders` AS `o`
+```
+```sql
 SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` = ?
+```
+```sql
 WITH `cte_test` AS (SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` > ?) SELECT `ct`.`id` FROM `cte_test` AS `ct`
 ```
 **Output PostgreSQL:**
 ```sql
 SELECT DISTINCT "u"."id" FROM "users" AS "u" WHERE "u"."number" = $1
+```
+```sql
 SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" = $1
+```
+```sql
 SELECT "u"."string", COUNT("u"."id") AS "cnt" FROM "users" AS "u" GROUP BY "u"."string"
+```
+```sql
 SELECT "u"."string", COUNT("u"."id") AS "cnt" FROM "users" AS "u" GROUP BY "u"."string" HAVING COUNT("u"."id") > $1
+```
+```sql
 SELECT "u"."id", "o"."string" FROM "users" AS "u" INNER JOIN "orders" AS "o" ON "u"."id" = "o"."id"
+```
+```sql
 SELECT "u"."id" FROM "users" AS "u" ORDER BY "u"."number" DESC, "u"."string" ASC
+```
+```sql
 SELECT "u"."id" FROM "users" AS "u" LIMIT $1 OFFSET $2
+```
+```sql
 SELECT "u"."string" FROM "users" AS "u" UNION ALL SELECT "o"."string" FROM "orders" AS "o"
+```
+```sql
 SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" = $1
+```
+```sql
 WITH "cte_test" AS (SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" > $1) SELECT "ct"."id" FROM "cte_test" AS "ct"
 ```
 **Output SQLite:**
 ```sql
 SELECT DISTINCT "u"."id" FROM "users" AS "u" WHERE "u"."number" = ?
+```
+```sql
 SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" = ?
+```
+```sql
 SELECT "u"."string", COUNT("u"."id") AS "cnt" FROM "users" AS "u" GROUP BY "u"."string"
+```
+```sql
 SELECT "u"."string", COUNT("u"."id") AS "cnt" FROM "users" AS "u" GROUP BY "u"."string" HAVING COUNT("u"."id") > ?
+```
+```sql
 SELECT "u"."id", "o"."string" FROM "users" AS "u" INNER JOIN "orders" AS "o" ON "u"."id" = "o"."id"
+```
+```sql
 SELECT "u"."id" FROM "users" AS "u" ORDER BY "u"."number" DESC, "u"."string" ASC
+```
+```sql
 SELECT "u"."id" FROM "users" AS "u" LIMIT ? OFFSET ?
+```
+```sql
 SELECT "u"."string" FROM "users" AS "u" UNION ALL SELECT "o"."string" FROM "orders" AS "o"
+```
+```sql
 SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" = ?
+```
+```sql
 WITH "cte_test" AS (SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" > ?) SELECT "ct"."id" FROM "cte_test" AS "ct"
 ```
 
@@ -610,31 +940,51 @@ stmtTruncateRestartIdentity := uast.NewTruncate(uast.NewTable("users", "u")).
 **Output MariaDB:**
 ```sql
 TRUNCATE TABLE `users`
+```
+```sql
 TRUNCATE TABLE `users` CASCADE
+```
+```sql
 TRUNCATE TABLE `users` RESTART IDENTITY
 ```
 **Output MsSQL:**
 ```sql
 TRUNCATE TABLE [users]
+```
+```text
 // Not supported
+```
+```text
 // Not supported
 ```
 **Output MySQL:**
 ```sql
 TRUNCATE TABLE `users`
+```
+```text
 // Not supported
+```
+```text
 // Not supported
 ```
 **Output PostgreSQL:**
 ```sql
 TRUNCATE TABLE "users"
+```
+```sql
 TRUNCATE TABLE "users" CASCADE
+```
+```sql
 TRUNCATE TABLE "users" RESTART IDENTITY
 ```
 **Output SQLite:**
 ```sql
 TRUNCATE TABLE "users"
+```
+```text
 // Not supported
+```
+```text
 // Not supported
 ```
 
@@ -694,40 +1044,80 @@ stmtUpdateWith := NewUpdate(uast.NewTable("users", "u")).
 **Output MariaDB:**
 ```sql
 UPDATE `users` AS `u` INNER JOIN `orders` AS `o` ON `u`.`id` = `o`.`id` SET `u`.`string` = ? WHERE `o`.`string` = ?
+```
+```sql
 UPDATE `users` AS `u` SET `u`.`string` = ? WHERE `u`.`number` = ? RETURNING `u`.`id`, `u`.`string`
+```
+```sql
 UPDATE `users` AS `u` SET `u`.`string` = ? WHERE `u`.`number` = ?
+```
+```sql
 UPDATE `users` AS `u` SET `u`.`string` = ? WHERE `u`.`number` = ?
+```
+```sql
 WITH `old_users` AS (SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` < ?) UPDATE `users` AS `u` SET `u`.`string` = ?
 ```
 **Output MsSQL:**
 ```sql
 UPDATE [users] AS [u] INNER JOIN [orders] AS [o] ON [u].[id] = [o].[id] SET [u].[string] = @p1 WHERE [o].[string] = @p2
+```
+```sql
 UPDATE [users] AS [u] **Output [u].[id], [u].[string] SET [u].[string] = @p1 WHERE [u].[number] = @p2
+```
+```sql
 UPDATE [users] AS [u] SET [u].[string] = @p1 WHERE [u].[number] = @p2
+```
+```sql
 UPDATE [users] AS [u] SET [u].[string] = @p1 WHERE [u].[number] = @p2
+```
+```sql
 WITH [old_users] AS (SELECT [u].[id] FROM [users] AS [u] WHERE [u].[number] < @p1) UPDATE [users] AS [u] SET [u].[string] = @p2
 ```
 **Output MySQL:**
 ```sql
 UPDATE `users` AS `u` INNER JOIN `orders` AS `o` ON `u`.`id` = `o`.`id` SET `u`.`string` = ? WHERE `o`.`string` = ?
+```
+```sql
 UPDATE `users` AS `u` SET `u`.`string` = ? WHERE `u`.`number` = ?
+```
+```sql
 UPDATE `users` AS `u` SET `u`.`string` = ? WHERE `u`.`number` = ?
+```
+```sql
 UPDATE `users` AS `u` SET `u`.`string` = ? WHERE `u`.`number` = ?
+```
+```sql
 WITH `old_users` AS (SELECT `u`.`id` FROM `users` AS `u` WHERE `u`.`number` < ?) UPDATE `users` AS `u` SET `u`.`string` = ?
 ```
 **Output PostgreSQL:**
 ```sql
 UPDATE "users" AS "u" INNER JOIN "orders" AS "o" ON "u"."id" = "o"."id" SET "u"."string" = $1 WHERE "o"."string" = $2
+```
+```sql
 UPDATE "users" AS "u" SET "u"."string" = $1 WHERE "u"."number" = $2 RETURNING "u"."id", "u"."string"
+```
+```sql
 UPDATE "users" AS "u" SET "u"."string" = $1 WHERE "u"."number" = $2
+```
+```sql
 UPDATE "users" AS "u" SET "u"."string" = $1 WHERE "u"."number" = $2
+```
+```sql
 WITH "old_users" AS (SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" < $1) UPDATE "users" AS "u" SET "u"."string" = $2
 ```
 **Output SQLite:**
 ```sql
 UPDATE "users" AS "u" INNER JOIN "orders" AS "o" ON "u"."id" = "o"."id" SET "u"."string" = ? WHERE "o"."string" = ?
+```
+```sql
 UPDATE "users" AS "u" SET "u"."string" = ? WHERE "u"."number" = ? RETURNING "u"."id", "u"."string"
+```
+```sql
 UPDATE "users" AS "u" SET "u"."string" = ? WHERE "u"."number" = ?
+```
+```sql
 UPDATE "users" AS "u" SET "u"."string" = ? WHERE "u"."number" = ?
+```
+```sql
 WITH "old_users" AS (SELECT "u"."id" FROM "users" AS "u" WHERE "u"."number" < ?) UPDATE "users" AS "u" SET "u"."string" = ?
 ```

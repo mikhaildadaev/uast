@@ -1892,7 +1892,211 @@ func Test_SQL(t *testing.T) {
 		})
 	})
 }
-func Test_SQL_Alter(t *testing.T) {
+func Test_SQL_Dialect(t *testing.T) {
+	defaultBuilder := NewSQL()
+	defer defaultBuilder.Close()
+	dialect := &SupportDialect{
+		config:    defaultBuilder.config,
+		processor: defaultBuilder.processor,
+		strateger: defaultBuilder.strateger,
+	}
+	apply := func(builder *SQLBuilder, name string) {
+		t.Run(name, func(t *testing.T) {
+			t.Run("fields are copied from dialect", func(t *testing.T) {
+				if builder.config != dialect.config {
+					t.Errorf("config not applied: got %T, want %T", builder.config, dialect.config)
+				}
+				if builder.processor != dialect.processor {
+					t.Errorf("processor not applied: got %T, want %T", builder.processor, dialect.processor)
+				}
+				if builder.strateger != dialect.strateger {
+					t.Errorf("strateger not applied: got %T, want %T", builder.strateger, dialect.strateger)
+				}
+			})
+			t.Run("nil keeps previous state", func(t *testing.T) {
+				builder.SetDialect(nil)
+
+				if builder.config != dialect.config {
+					t.Fatal("nil dialect reverted the previously applied dialect")
+				}
+				if builder.processor != dialect.processor {
+					t.Fatal("nil dialect reverted the previously applied dialect")
+				}
+			})
+		})
+	}
+	t.Run("SetDialect", func(t *testing.T) {
+		builder := NewSQL()
+		defer builder.Close()
+		builder.SetDialect(dialect)
+		apply(builder, "applies dialect")
+	})
+	t.Run("SetDialect no-op after SetMutate(true)", func(t *testing.T) {
+		builder := NewSQL(WithMutate(true))
+		defer builder.Close()
+		wantConfig, wantProcessor, wantStrateger := builder.config, builder.processor, builder.strateger
+		builder.SetDialect(dialect)
+		if builder.config != wantConfig {
+			t.Fatal("SetDialect changed config in mutate mode")
+		}
+		if builder.processor != wantProcessor {
+			t.Fatal("SetDialect changed processor in mutate mode")
+		}
+		if builder.strateger != wantStrateger {
+			t.Fatal("SetDialect changed strateger in mutate mode")
+		}
+	})
+	t.Run("WithDialect", func(t *testing.T) {
+		apply(NewSQL(WithDialect(dialect)), "applies dialect")
+		apply(NewSQL(WithDialect(dialect), WithDialect(nil)), "nil after real dialect keeps it")
+	})
+}
+
+func Test_SQL_Limits(t *testing.T) {
+	limits := SupportLimits{
+		MaxComparison:  3,
+		MaxDepth:       2,
+		MaxField:       4,
+		MaxFunction:    2,
+		MaxLengthArray: 8,
+		MaxLengthData:  8,
+		MaxLengthLimit: 16,
+		MaxSubquery:    2,
+		MaxUnions:      2,
+		MaxWith:        2,
+	}
+	partial := limits
+	partial.MaxField = 0
+	partial.MaxWith = 0
+	want := limits
+	want.MaxField = defaultLimits.MaxField
+	want.MaxWith = defaultLimits.MaxWith
+	set := func(t *testing.T, builder *SQLBuilder) {
+		if builder.limits != limits {
+			t.Fatalf("limits not applied: got %+v, want %+v", builder.limits, limits)
+		}
+	}
+	t.Run("SetLimits", func(t *testing.T) {
+		t.Run("applies limits", func(t *testing.T) {
+			builder := NewSQL()
+			defer builder.Close()
+			builder.SetLimits(limits)
+			set(t, builder)
+		})
+		t.Run("zero config falls back to defaults", func(t *testing.T) {
+			builder := NewSQL()
+			defer builder.Close()
+			builder.SetLimits(SupportLimits{})
+			if builder.limits != defaultLimits {
+				t.Fatalf("zero config: got %+v, want defaults %+v", builder.limits, defaultLimits)
+			}
+		})
+		t.Run("partial config replaces only zero fields", func(t *testing.T) {
+			builder := NewSQL()
+			defer builder.Close()
+			builder.SetLimits(partial)
+			if builder.limits != want {
+				t.Fatalf("partial config: got %+v, want %+v", builder.limits, want)
+			}
+		})
+		t.Run("replaces previously set limits", func(t *testing.T) {
+			builder := NewSQL(WithLimits(limits))
+			defer builder.Close()
+			other := limits
+			other.MaxDepth = 5
+			builder.SetLimits(other)
+
+			if builder.limits != other {
+				t.Fatalf("limits not replaced: got %+v, want %+v", builder.limits, other)
+			}
+		})
+	})
+	t.Run("WithLimits", func(t *testing.T) {
+		t.Run("applies limits", func(t *testing.T) {
+			builder := NewSQL(WithLimits(limits))
+			defer builder.Close()
+			set(t, builder)
+		})
+		t.Run("zero config falls back to defaults", func(t *testing.T) {
+			builder := NewSQL(WithLimits(SupportLimits{}))
+			defer builder.Close()
+			if builder.limits != defaultLimits {
+				t.Fatalf("zero config: got %+v, want defaults %+v", builder.limits, defaultLimits)
+			}
+		})
+		t.Run("partial config replaces only zero fields", func(t *testing.T) {
+			builder := NewSQL(WithLimits(partial))
+			defer builder.Close()
+			if builder.limits != want {
+				t.Fatalf("partial config: got %+v, want %+v", builder.limits, want)
+			}
+		})
+		t.Run("applies above defaults", func(t *testing.T) {
+			high := limits
+			high.MaxField = 1024
+			builder := NewSQL(WithLimits(high))
+			defer builder.Close()
+			if builder.limits != high {
+				t.Fatalf("limits above defaults not applied: got %+v, want %+v", builder.limits, high)
+			}
+		})
+	})
+	t.Run("default limits", func(t *testing.T) {
+		builder := NewSQL()
+		defer builder.Close()
+		if builder.limits != defaultLimits {
+			t.Fatalf("default limits not applied: got %+v, want %+v", builder.limits, defaultLimits)
+		}
+	})
+}
+func Test_SQL_Mutate(t *testing.T) {
+	set := func(t *testing.T, builder *SQLBuilder, want bool) {
+		t.Helper()
+		if builder.mutate != want {
+			t.Fatalf("mutate not applied: got %v, want %v", builder.mutate, want)
+		}
+	}
+	t.Run("SetMutate", func(t *testing.T) {
+		t.Run("applies true", func(t *testing.T) {
+			builder := NewSQL()
+			defer builder.Close()
+			builder.SetMutate(true)
+			set(t, builder, true)
+		})
+		t.Run("applies false", func(t *testing.T) {
+			builder := NewSQL()
+			defer builder.Close()
+			builder.SetMutate(false)
+			set(t, builder, false)
+		})
+		t.Run("replaces previously set value", func(t *testing.T) {
+			builder := NewSQL(WithMutate(true))
+			defer builder.Close()
+			builder.SetMutate(false)
+			set(t, builder, false)
+		})
+	})
+	t.Run("WithMutate", func(t *testing.T) {
+		t.Run("applies true", func(t *testing.T) {
+			builder := NewSQL(WithMutate(true))
+			defer builder.Close()
+			set(t, builder, true)
+		})
+		t.Run("applies false", func(t *testing.T) {
+			builder := NewSQL(WithMutate(false))
+			defer builder.Close()
+			set(t, builder, false)
+		})
+	})
+	t.Run("default value", func(t *testing.T) {
+		builder := NewSQL()
+		defer builder.Close()
+		if builder.mutate != false {
+			t.Fatalf("default mutate: got %v, want false", builder.mutate)
+		}
+	})
+}
+func Test_SQL_Statement_Alter(t *testing.T) {
 	t.Run("Index_RenameTo", func(t *testing.T) {
 		testAllDialects(t, func(t *testing.T, supportDialect *SupportDialect) {
 			sql := NewSQL(WithDialect(supportDialect))
@@ -2092,7 +2296,7 @@ func Test_SQL_Alter(t *testing.T) {
 		})
 	})
 }
-func Test_SQL_Comment(t *testing.T) {
+func Test_SQL_Statement_Comment(t *testing.T) {
 	t.Run("Column", func(t *testing.T) {
 		testAllDialects(t, func(t *testing.T, supportDialect *SupportDialect) {
 			sql := NewSQL(
@@ -2143,7 +2347,7 @@ func Test_SQL_Comment(t *testing.T) {
 		})
 	})
 }
-func Test_SQL_Create(t *testing.T) {
+func Test_SQL_Statement_Create(t *testing.T) {
 	t.Run("Index", func(t *testing.T) {
 		testAllDialects(t, func(t *testing.T, supportDialect *SupportDialect) {
 			sql := NewSQL(WithDialect(supportDialect))
@@ -2255,7 +2459,7 @@ func Test_SQL_Create(t *testing.T) {
 		})
 	})
 }
-func Test_SQL_Delete(t *testing.T) {
+func Test_SQL_Statement_Delete(t *testing.T) {
 	t.Run("Join", func(t *testing.T) {
 		testAllDialects(t, func(t *testing.T, supportDialect *SupportDialect) {
 			sql := NewSQL(WithDialect(supportDialect))
@@ -2369,7 +2573,7 @@ func Test_SQL_Delete(t *testing.T) {
 		})
 	})
 }
-func Test_SQL_Drop(t *testing.T) {
+func Test_SQL_Statement_Drop(t *testing.T) {
 	t.Run("CascadeIndex", func(t *testing.T) {
 		testAllDialects(t, func(t *testing.T, supportDialect *SupportDialect) {
 			sql := NewSQL(
@@ -2555,7 +2759,7 @@ func Test_SQL_Drop(t *testing.T) {
 		})
 	})
 }
-func Test_SQL_Insert(t *testing.T) {
+func Test_SQL_Statement_Insert(t *testing.T) {
 	t.Run("Returning", func(t *testing.T) {
 		testAllDialects(t, func(t *testing.T, supportDialect *SupportDialect) {
 			sql := NewSQL(WithDialect(supportDialect))
@@ -2681,7 +2885,7 @@ func Test_SQL_Insert(t *testing.T) {
 		})
 	})
 }
-func Test_SQL_Select(t *testing.T) {
+func Test_SQL_Statement_Select(t *testing.T) {
 	t.Run("Distinct", func(t *testing.T) {
 		testAllDialects(t, func(t *testing.T, supportDialect *SupportDialect) {
 			sql := NewSQL(
@@ -2976,7 +3180,7 @@ func Test_SQL_Select(t *testing.T) {
 		})
 	})
 }
-func Test_SQL_Truncate(t *testing.T) {
+func Test_SQL_Statement_Truncate(t *testing.T) {
 	t.Run("Default", func(t *testing.T) {
 		testAllDialects(t, func(t *testing.T, supportDialect *SupportDialect) {
 			sql := NewSQL(
@@ -3049,7 +3253,7 @@ func Test_SQL_Truncate(t *testing.T) {
 		})
 	})
 }
-func Test_SQL_Update(t *testing.T) {
+func Test_SQL_Statement_Update(t *testing.T) {
 	t.Run("Join", func(t *testing.T) {
 		testAllDialects(t, func(t *testing.T, supportDialect *SupportDialect) {
 			sql := NewSQL(WithDialect(supportDialect))

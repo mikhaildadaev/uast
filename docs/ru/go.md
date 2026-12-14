@@ -11,7 +11,7 @@ go get github.com/mikhaildadaev/uast
 Последняя стабильная версия `uast` — **v1.26.12**.
 :::
 
-## Run Test 
+## Run Tests
 ```bash
 go test ./...
 go test -bench=. ./...

@@ -58,8 +58,8 @@ func (validator *baseValidator) validateAlias(value string) error {
 	return ErrUnsupportIdentAlias
 }
 func (validator *baseValidator) validateArray(value int) error {
-	if value > uastLenghtArray {
-		return ErrExcessLenghtArray
+	if value > validator.contexter.limits.MaxLengthArray {
+		return ErrExcessLengthArray
 	}
 	return nil
 }
@@ -223,8 +223,8 @@ func (validator *baseValidator) validateLiteral(value any) error {
 		if length == 0 {
 			return ErrInvalidLiteral
 		}
-		if length > uastLenghtData {
-			return ErrExcessLenghtData
+		if length > validator.contexter.limits.MaxLengthData {
+			return ErrExcessLengthData
 		}
 		if !isSecureString(v, uastFormatLiteral) {
 			return ErrUnsupportSymbol
@@ -558,8 +558,8 @@ func (validator *baseValidator) validatePagination(pagination *clausePagination)
 	if pagination == nil {
 		return nil
 	}
-	if pagination.valueLimit > uastLenghtLimit {
-		return ErrExcessLenghtLimit
+	if pagination.valueLimit > validator.contexter.limits.MaxLengthLimit {
+		return ErrExcessLengthLimit
 	}
 	if pagination.valueLimit < 0 {
 		return ErrInvalidStatementLimit

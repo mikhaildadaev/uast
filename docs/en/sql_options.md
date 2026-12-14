@@ -53,6 +53,41 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = ?
 ```
 
+## WithLimits/SetLimits
+`WithLimits` sets the statement complexity limits at creation time. `SetLimits` changes the limits of an existing instance at runtime. Limits protect the builder from oversized statements: during `Build()` each counted structure is validated against its limit, and exceeding any of them returns an error instead of a query. Fields left at zero fall back to built-in defaults, so a partially filled `SupportLimits` is valid and means "custom values here, defaults everywhere else".
+```go
+stmt := uast.NewSelect(uast.Field[string]("u", "string")).
+    From(
+        uast.NewTable("users").As("u"),
+    ).
+    Where(
+        uast.And(
+            uast.Equal(uast.Field[int]("u", "id"), uast.Value(1)),
+            uast.Equal(uast.Field[string]("u", "string"), uast.Value("a")),
+            uast.Equal(uast.Field[string]("u", "string"), uast.Value("b")),
+        ),
+    )
+builder := uast.NewSQL(
+    uast.WithLimits(uast.SupportLimits{
+        MaxComparison: 2,
+    }),
+)
+defer builder.Close()
+query1, _, _ := builder.Build(stmt)
+builder.SetLimits(uast.SupportLimits{
+    MaxComparison: 8,
+})
+query2, _, _ := builder.Build(stmt)
+```
+**Output Query1:**
+```text
+// The statement exceeds MaxComparison
+```
+**Output Query2:**
+```sql
+SELECT "u"."string" FROM "users" AS "u" WHERE (("u"."id" = $1) AND ("u"."string" = $2) AND ("u"."string" = $3))
+```
+
 ## WithMutate/SetMutate
 `WithMutate` marks the builder as mutable at creation time. `SetMutate` switches mutation mode on or off at runtime. When mutation is enabled, `Build()` mutates the original statement instead of cloning it, improving performance for single-use statements. When mutation is disabled, `Build()` clones the statement before building, preserving the original for reuse. `SetDialect` is blocked while mutation is enabled.
 ```go
@@ -110,7 +145,7 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
 **Output Query4:**
-```sql
+```text
 // Undefined result — stmt was mutated
 ```
 **Output Query5:**
@@ -118,11 +153,11 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
 **Output Query6:**
-```sql
+```text
 // Undefined result — stmt was mutated
 ```
 **Output Query7:**
-```sql
+```text
 // Undefined result — stmt was mutated
 ```
 **Output Query8:**

@@ -243,7 +243,7 @@ RIGHT JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 RIGHT JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
 **Output SQLite:**
-```sql
+```text
 // Not supported
 ```
 
@@ -269,7 +269,7 @@ RIGHT OUTER JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 RIGHT OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
 **Output SQLite:**
-```sql
+```text
 // Not supported
 ```
 
@@ -369,7 +369,7 @@ RETURNING `u`.`id`, `u`.`string`
 **Output [u].[id], [u].[string]
 ```
 **Output MySQL:**
-```sql
+```text
 // Not support
 ```
 **Output PostgreSQL:**
@@ -577,7 +577,7 @@ Upsert(
 VALUES (?, ?) ON DUPLICATE KEY UPDATE `string` = ?
 ```
 **Output MsSQL:**
-```sql
+```text
 // Not supported
 ```
 **Output MySQL:**
@@ -3029,7 +3029,7 @@ function := uast.JsonContains(
 JSON_CONTAINS(`u`.`json`, '{"key":"val"}')
 ```
 **Output MsSQL:**
-```sql
+```text
 // Not supported
 ```
 **Output MySQL:**
@@ -3229,7 +3229,7 @@ function := uast.JsonType(uast.Field[string]("u", "json"))
 JSON_TYPE(`u`.`json`)
 ```
 **Output MsSQL:**
-```sql
+```text
 // Not supported
 ```
 **Output MySQL:**

@@ -53,6 +53,41 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = ?
 ```
 
+## WithLimits/SetLimits
+`WithLimits` задаёт лимиты сложности запросов при создании. `SetLimits` меняет лимиты у существующего экземпляра во время выполнения. Лимиты защищают билдер от избыточно больших запросов: при `Build()` каждая подсчитываемая структура проверяется на соответствие своему лимиту, и превышение любого из них возвращает ошибку вместо запроса. Поля, оставленные нулевыми, заменяются встроенными значениями по умолчанию, поэтому частично заполненный `SupportLimits` валиден и означает «здесь — свои значения, везде остальном — по умолчанию».
+```go
+stmt := uast.NewSelect(uast.Field[string]("u", "string")).
+    From(
+        uast.NewTable("users").As("u"),
+    ).
+    Where(
+        uast.And(
+            uast.Equal(uast.Field[int]("u", "id"), uast.Value(1)),
+            uast.Equal(uast.Field[string]("u", "string"), uast.Value("a")),
+            uast.Equal(uast.Field[string]("u", "string"), uast.Value("b")),
+        ),
+    )
+builder := uast.NewSQL(
+    uast.WithLimits(uast.SupportLimits{
+        MaxComparison: 2,
+    }),
+)
+defer builder.Close()
+query1, _, _ := builder.Build(stmt)
+builder.SetLimits(uast.SupportLimits{
+    MaxComparison: 8,
+})
+query2, _, _ := builder.Build(stmt)
+```
+**Output Query1:**
+```text
+// The statement exceeds MaxComparison
+```
+**Output Query2:**
+```sql
+SELECT "u"."string" FROM "users" AS "u" WHERE (("u"."id" = $1) AND ("u"."string" = $2) AND ("u"."string" = $3))
+```
+
 ## WithMutate/SetMutate
 `WithMutate`  помечает построитель как мутабельный при создании. `SetMutate` переключает режим мутации включён или выключен во время выполнения. Когда мутация включена, `Build()` изменяет исходный оператор вместо клонирования, повышая производительность для одноразовых запросов. Когда мутация отключена, `Build()` клонирует оператор перед сборкой, сохраняя оригинал для повторного использования. `SetDialect` заблокирован, пока мутация включена.
 ```go
@@ -110,7 +145,7 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
 **Output Query4:**
-```sql
+```text
 // Undefined result — stmt was mutated
 ```
 **Output Query5:**
@@ -118,11 +153,11 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
 **Output Query6:**
-```sql
+```text
 // Undefined result — stmt was mutated
 ```
 **Output Query7:**
-```sql
+```text
 // Undefined result — stmt was mutated
 ```
 **Output Query8:**

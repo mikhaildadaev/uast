@@ -53,6 +53,41 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = ?
 ```
 
+## WithLimits/SetLimits
+`WithLimits` 在创建时设置查询复杂度限制。`SetLimits` 在运行时修改现有实例的限制。这些限制用于防止生成过大的查询语句：在 `Build()` 过程中，每个被计数的结构都会与其对应的限制进行比较，超出任何一个限制都会返回错误而不是查询语句。留为零的字段会回退到内置默认值，因此部分填写的 `SupportLimits` 是合法的，含义为「此处使用自定义值，其余字段使用默认值」。
+```go
+stmt := uast.NewSelect(uast.Field[string]("u", "string")).
+    From(
+        uast.NewTable("users").As("u"),
+    ).
+    Where(
+        uast.And(
+            uast.Equal(uast.Field[int]("u", "id"), uast.Value(1)),
+            uast.Equal(uast.Field[string]("u", "string"), uast.Value("a")),
+            uast.Equal(uast.Field[string]("u", "string"), uast.Value("b")),
+        ),
+    )
+builder := uast.NewSQL(
+    uast.WithLimits(uast.SupportLimits{
+        MaxComparison: 2,
+    }),
+)
+defer builder.Close()
+query1, _, _ := builder.Build(stmt)
+builder.SetLimits(uast.SupportLimits{
+    MaxComparison: 8,
+})
+query2, _, _ := builder.Build(stmt)
+```
+**Output Query1:**
+```text
+// The statement exceeds MaxComparison
+```
+**Output Query2:**
+```sql
+SELECT "u"."string" FROM "users" AS "u" WHERE (("u"."id" = $1) AND ("u"."string" = $2) AND ("u"."string" = $3))
+```
+
 ## WithMutate/SetMutate
 `WithMutate` 在创建时将构建器标记为可变。`SetMutate` 在运行时打开或关闭可变模式。启用可变模式时，`Build()` 直接修改原始语句而不是克隆它，从而提高一次性查询的性能。禁用可变模式时，`Build()` 在构建之前克隆语句，保留原始语句以供重用。可变模式启用时，`SetDialect` 被阻止。
 ```go
@@ -110,7 +145,7 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
 **Output Query4:**
-```sql
+```text
 // Undefined result — stmt was mutated
 ```
 **Output Query5:**
@@ -118,11 +153,11 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
 **Output Query6:**
-```sql
+```text
 // Undefined result — stmt was mutated
 ```
 **Output Query7:**
-```sql
+```text
 // Undefined result — stmt was mutated
 ```
 **Output Query8:**

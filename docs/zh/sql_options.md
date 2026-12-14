@@ -6,7 +6,7 @@ outline: deep
 
 ::: info **关于**
 本页面涵盖 SQL 构建器的配置选项：用于创建时设置的 `WithDialect` 和 `WithMutate`，以及用于运行时修改的 `SetDialect` 和 `SetMutate`。每个选项都配有可运行的代码示例和预期输出。
-:::**
+:::
 
 ## WithDialect/SetDialect
 `WithDialect` 在创建实例时设置方言。 `SetDialect` 在运行时切换现有实例的方言，无需重新创建连接池。

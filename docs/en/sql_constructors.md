@@ -6,7 +6,7 @@ outline: deep
 
 ::: info **Info**
 This page describes how to create a sql instance, configure all the settings, and understand each data type and field constructor.
-:::**
+:::
 
 ## NewSQL
 SQL instance with all configuration options

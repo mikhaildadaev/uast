@@ -6,7 +6,7 @@ outline: deep
 
 ::: info **Info**
 This page covers all configuration options: `clauseGroupBy`, `clauseHaving`, `clauseJoin`, `clauseOrderBy`, `clausePagination`, `clauseReturning`, `clauseSet`, `clauseUnions`, `clauseValues`, `clauseWhere`, `clauseWith`, `exprArray`, `exprBinary`, `exprComparison`, `exprConstant`, `exprField`, `exprFunction`, `exprLiteral`, `exprLogical`, `exprSubquery`, `exprValue`. Each option is shown with a working code example and expected **Output.
-:::**
+:::
 
 ## clauseGroupBy
 Adds a GROUP BY clause to group rows by specified columns or expressions.

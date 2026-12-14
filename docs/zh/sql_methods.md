@@ -6,7 +6,7 @@ outline: deep
 
 ::: info **关于**
 本页面记录了 SQL 构建器实例上可用的快捷方法：`Exec`、`Query` 和 `QueryRow`。这些方法将 `Build()` 与相应的 `database/sql` 方法结合，减少样板代码。每个方法都配有可运行的代码示例和预期行为。
-:::**
+:::
 
 ## sqlBuilder
 ### Build
@@ -24,8 +24,10 @@ query, args, err := builder.Build(stmt)
 ```
 **Output SQL:**
 ```sql
-// Executes: SELECT "u"."id", "u"."name" FROM "users" AS "u" WHERE "u"."status" = $1
-// Returns: [active]
+SELECT "u"."id", "u"."name" FROM "users" AS "u" WHERE "u"."status" = $1
+```
+```text
+[active]
 ```
 
 ### Exec
@@ -47,8 +49,10 @@ rowsAffected, _ := result.RowsAffected()
 ```
 **Output SQL:**
 ```sql
-// Executes: INSERT INTO "users" AS "u" ("string") VALUES ($1)
-// Returns: sql.Result with LastInsertId and RowsAffected
+INSERT INTO "users" AS "u" ("string") VALUES ($1)
+```
+```text
+sql.Result with LastInsertId and RowsAffected
 ```
 
 ### Query
@@ -80,8 +84,10 @@ for rows.Next() {
 ```
 **Output SQL:**
 ```sql
-// Executes: SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = $1
-// Returns: *sql.Rows iterator
+SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = $1
+```
+```text
+*sql.Rows iterator
 ```
 
 ### QueryRow
@@ -113,8 +119,10 @@ fmt.Printf("id: %d, string: %s\n", id, str)
 ```
 **Output SQL:**
 ```sql
-// Executes: SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
-// Returns: *sql.Row, scanned via row.Scan()
+SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
+```
+```text
+*sql.Row, scanned via row.Scan()
 ```
 
 ::: tip 注

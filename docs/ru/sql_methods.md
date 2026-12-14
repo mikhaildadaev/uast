@@ -6,7 +6,7 @@ outline: deep
 
 ::: info **Информация**
 Эта страница документирует сокращённые методы, доступные для экземпляра SQL-построителя: `Exec`, `Query` и `QueryRow`. Эти методы объединяют `Build()` с соответствующими методами `database/sql`, сокращая шаблонный код. Каждый метод показан с рабочим примером кода и ожидаемым поведением.
-:::**
+:::
 
 ## sqlBuilder
 ### Build
@@ -24,8 +24,10 @@ query, args, err := builder.Build(stmt)
 ```
 **Output SQL:**
 ```sql
-// Executes: SELECT "u"."id", "u"."name" FROM "users" AS "u" WHERE "u"."status" = $1
-// Returns: [active]
+SELECT "u"."id", "u"."name" FROM "users" AS "u" WHERE "u"."status" = $1
+```
+```text
+[active]
 ```
 
 ### Exec
@@ -47,8 +49,10 @@ rowsAffected, _ := result.RowsAffected()
 ```
 **Output SQL:**
 ```sql
-// Executes: INSERT INTO "users" AS "u" ("string") VALUES ($1)
-// Returns: sql.Result with LastInsertId and RowsAffected
+INSERT INTO "users" AS "u" ("string") VALUES ($1)
+```
+```text
+sql.Result with LastInsertId and RowsAffected
 ```
 
 ### Query
@@ -80,8 +84,10 @@ for rows.Next() {
 ```
 **Output SQL:**
 ```sql
-// Executes: SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = $1
-// Returns: *sql.Rows iterator
+SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = $1
+```
+```text
+*sql.Rows iterator
 ```
 
 ### QueryRow
@@ -113,8 +119,10 @@ fmt.Printf("id: %d, string: %s\n", id, str)
 ```
 **Output SQL:**
 ```sql
-// Executes: SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
-// Returns: *sql.Row, scanned via row.Scan()
+SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
+```
+```text
+*sql.Row, scanned via row.Scan()
 ```
 
 ::: tip Примечание

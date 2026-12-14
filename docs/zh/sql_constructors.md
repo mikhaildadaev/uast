@@ -34,11 +34,11 @@ if err2 != nil {
     log.Fatal(err2)
 }
 ```
-**Result for MySQL:**
+**Result for query1:**
 ```sql
 SELECT `u`.`id`, `u`.`name` FROM `users` AS `u` WHERE `u`.`status` = ?
 ```
-**Result for PostgreSQL:**
+**Result for query2:**
 ```sql
 SELECT "u"."id", "u"."name" FROM "users" AS "u" WHERE "u"."status" = $1
 ```

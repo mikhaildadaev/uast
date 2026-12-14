@@ -30,7 +30,7 @@ type (
 // Public constants
 const (
 	Author  = "Mikhail Dadaev"
-	Version = "1.26.11"
+	Version = "2.26.12"
 )
 const (
 	ActionCascade    ReferenceAction = "CASCADE"
@@ -71,9 +71,9 @@ const (
 // Public variables
 var (
 	ErrDuplicateCTE                       = errors.New("duplicate cte")
-	ErrExcessLenghtArray                  = errors.New("excess lenght array")
-	ErrExcessLenghtData                   = errors.New("excess lenght data")
-	ErrExcessLenghtLimit                  = errors.New("excess lenght limit")
+	ErrExcessLengthArray                  = errors.New("excess length array")
+	ErrExcessLengthData                   = errors.New("excess length data")
+	ErrExcessLengthLimit                  = errors.New("excess length limit")
 	ErrExcessMaxComparison                = errors.New("excess max comparison")
 	ErrExcessMaxDepth                     = errors.New("excess max depth")
 	ErrExcessMaxField                     = errors.New("excess max field")
@@ -504,7 +504,7 @@ func Field[T typeScalar](tableAlias, name string) *exprField[T] {
 	}
 }
 
-// -- Function [aggregate] -- //
+// -- Function [Aggregate] -- //
 func Avg[T typeNumeric](number ExpressionSafe[T], distinct bool) *exprFunction[T, T, T] {
 	return &exprFunction[T, T, T]{
 		distinct: distinct,
@@ -595,7 +595,7 @@ func Variance[T typeNumeric](number ExpressionSafe[T], distinct bool) *exprFunct
 	}
 }
 
-// -- Function [analytical] -- //
+// -- Function [Analytical] -- //
 func FirstValue[T typeScalar](expr ExpressionSafe[T]) *exprFunction[T, string, T] {
 	return &exprFunction[T, string, T]{
 		left:    expr,
@@ -641,7 +641,7 @@ func NthValue[T typeScalar](expr ExpressionSafe[T], n int) *exprFunction[T, int,
 	}
 }
 
-// -- Function [condition] -- //
+// -- Function [Condition] -- //
 func Case[OutT typeScalar](pairs []casePair[OutT], else_ ...ExpressionSafe[OutT]) *exprFunction[string, string, OutT] {
 	valueArray := make([]ExpressionBase, 0, len(pairs)*2+1)
 	for _, pair := range pairs {
@@ -700,7 +700,7 @@ func NullIf[T typeScalar](expressionFirst, expressionSecond ExpressionSafe[T]) *
 	}
 }
 
-// -- Function [convert] -- //
+// -- Function [Conversion] -- //
 func Cast[T typeScalar](value ExpressionSafe[T], valueType ValueType) *exprFunction[T, string, string] {
 	return &exprFunction[T, string, string]{
 		left:      value,
@@ -763,7 +763,7 @@ func Radians[T typeNumeric](angle ExpressionSafe[T]) *exprFunction[T, T, T] {
 	}
 }
 
-// -- Function [date and time] -- //
+// -- Function [Datetime] -- //
 func CurDate() *exprFunction[string, time.Time, time.Time] {
 	return &exprFunction[string, time.Time, time.Time]{
 		process: uastProcessEmpty,
@@ -915,7 +915,7 @@ func Year(datetime ExpressionSafe[time.Time]) *exprFunction[time.Time, string, i
 	}
 }
 
-// -- Function [json] -- //
+// -- Function [Exchange] -- //
 func JsonArray[InLT typeScalar](data ExpressionSafe[InLT], values ...ExpressionBase) *exprFunction[InLT, string, string] {
 	return &exprFunction[InLT, string, string]{
 		json: []*exprJson{
@@ -1011,7 +1011,7 @@ func JsonType[InLT typeScalar](data ExpressionSafe[InLT]) *exprFunction[InLT, st
 	}
 }
 
-// -- Function [math] -- //
+// -- Function [Mathematical] -- //
 func Abs[T typeNumeric](numeric ExpressionSafe[T]) *exprFunction[T, T, T] {
 	return &exprFunction[T, T, T]{
 		left:    numeric,
@@ -1174,7 +1174,7 @@ func Trunc[T typeNumeric](numeric ExpressionSafe[T], places ExpressionSafe[T]) *
 	}
 }
 
-// -- Function [ranking] -- //
+// -- Function [Ranking] -- //
 func CumeDist() *exprFunction[string, string, float64] {
 	return &exprFunction[string, string, float64]{
 		service: uastFunctionCumeDist,
@@ -1215,7 +1215,7 @@ func RowNumber() *exprFunction[string, string, int64] {
 	}
 }
 
-// -- Function [string] -- //
+// -- Function [String] -- //
 func Concat(strs ...ExpressionSafe[string]) *exprFunction[string, string, string] {
 	return &exprFunction[string, string, string]{
 		left: &exprComposite[string]{

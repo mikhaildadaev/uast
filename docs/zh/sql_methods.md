@@ -33,7 +33,7 @@ SELECT "u"."id", "u"."name" FROM "users" AS "u" WHERE "u"."status" = $1
 ### Exec
 构建语句并通过 `db.Exec()` 执行。返回 `sql.Result` 和错误。适用于不返回行的 INSERT、UPDATE、DELETE 语句。
 ```go
-stmt := uast.NewInsert(uast.NewTable("users").As("u")).
+stmt := uast.NewInsert(uast.NewTable("users", "u")).
     Values(
         uast.Pair(uast.Field[string]("u", "string"), uast.Value("ivan")),
     )
@@ -58,7 +58,7 @@ sql.Result with LastInsertId and RowsAffected
 ### Query
 构建语句并通过 `db.Query()` 执行。返回 `*sql.Rows` 和错误。适用于返回多行的 SELECT 语句。
 ```go
-stmt := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[int64]("u", "id"),
         uast.Field[string]("u", "string"),
@@ -93,7 +93,7 @@ SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = $1
 ### QueryRow
 构建语句并通过 `db.QueryRow()` 执行。返回 `*sql.Row` 和来自 `Build()` 的错误。适用于返回单行的 SELECT 语句。
 ```go
-stmt := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[int64]("u", "id"),
         uast.Field[string]("u", "string"),

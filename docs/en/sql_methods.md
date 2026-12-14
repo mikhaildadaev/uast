@@ -33,7 +33,7 @@ SELECT "u"."id", "u"."name" FROM "users" AS "u" WHERE "u"."status" = $1
 ### Exec
 Builds the statement and executes it via `db.Exec()`. Returns `sql.Result` and any error. Suitable for INSERT, UPDATE, DELETE statements that do not return rows.
 ```go
-stmt := uast.NewInsert(uast.NewTable("users").As("u")).
+stmt := uast.NewInsert(uast.NewTable("users", "u")).
     Values(
         uast.Pair(uast.Field[string]("u", "string"), uast.Value("ivan")),
     )
@@ -58,7 +58,7 @@ sql.Result with LastInsertId and RowsAffected
 ### Query
 Builds the statement and executes it via `db.Query()`. Returns `*sql.Rows` and any error. Suitable for SELECT statements that return multiple rows.
 ```go
-stmt := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[int64]("u", "id"),
         uast.Field[string]("u", "string"),
@@ -93,7 +93,7 @@ SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = $1
 ### QueryRow
 Builds the statement and executes it via `db.QueryRow()`. Returns `*sql.Row` and any error from `Build()`. Suitable for SELECT statements that return a single row.
 ```go
-stmt := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[int64]("u", "id"),
         uast.Field[string]("u", "string"),

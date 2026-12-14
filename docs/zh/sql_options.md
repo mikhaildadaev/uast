@@ -13,7 +13,7 @@ outline: deep
 ```go
 stmt := uast.NewSelect(uast.Field[string]("u", "string")).
     From(
-        uast.NewTable("users").As("u"),
+        uast.NewTable("users", "u"),
     ).
     Where(
         uast.Equal(uast.Field[int]("u", "id"), uast.Value(1)),
@@ -58,7 +58,7 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = ?
 ```go
 stmt := uast.NewSelect(uast.Field[string]("u", "string")).
     From(
-        uast.NewTable("users").As("u"),
+        uast.NewTable("users", "u"),
     ).
     Where(
         uast.And(
@@ -91,7 +91,7 @@ SELECT "u"."string" FROM "users" AS "u" WHERE (("u"."id" = $1) AND ("u"."string"
 ## WithMutate/SetMutate
 `WithMutate` 在创建时将构建器标记为可变。`SetMutate` 在运行时打开或关闭可变模式。启用可变模式时，`Build()` 直接修改原始语句而不是克隆它，从而提高一次性查询的性能。禁用可变模式时，`Build()` 在构建之前克隆语句，保留原始语句以供重用。可变模式启用时，`SetDialect` 被阻止。
 ```go
-stmt1 := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt1 := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ).
@@ -107,14 +107,14 @@ query2, _, _ := immutableBuilder.Build(stmt1)
 immutableBuilder.SetMutate(true)
 query3, _, _ := immutableBuilder.Build(stmt1)
 query4, _, _ := immutableBuilder.Build(stmt1)
-stmt2 := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt2 := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ).
     Where(
         uast.Equal(uast.Field[int]("u", "id"), uast.Value(1)),
     )
-stmt3 := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt3 := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ).

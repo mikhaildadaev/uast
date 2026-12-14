@@ -68,7 +68,7 @@ HAVING COUNT("u"."id") > ?
 ### Cross
 向语句添加 CROSS JOIN。返回两个表的笛卡尔积。
 ```go
-join := uast.Cross(uast.NewTable("users").As("u"))
+join := uast.Cross(uast.NewTable("users", "u"))
 ```
 **Result for MariaDB:**
 ```sql
@@ -94,7 +94,7 @@ CROSS JOIN "users" AS "u"
 ### Full
 向语句添加 FULL JOIN。返回两个表中的所有行，不匹配处为 NULL。
 ```go
-join := uast.Full(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.Full(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -120,7 +120,7 @@ FULL JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ### FullOuter
 向语句添加 FULL OUTER JOIN。返回两个表中的所有行，不匹配处为 NULL。
 ```go
-join := uast.FullOuter(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.FullOuter(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -146,7 +146,7 @@ FULL OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ### Inner
 向语句添加 INNER JOIN。返回两个表中具有匹配值的行。
 ```go
-join := uast.Inner(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.Inner(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -172,7 +172,7 @@ INNER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ### Left
 向语句添加 LEFT JOIN。返回左表中的所有行以及右表中的匹配行。
 ```go
-join := uast.Left(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.Left(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -198,7 +198,7 @@ LEFT JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ### LeftOuter
 向语句添加 LEFT OUTER JOIN。返回左表中的所有行以及右表中的匹配行。
 ```go
-join := uast.LeftOuter(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.LeftOuter(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -224,7 +224,7 @@ LEFT OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ### Right
 向语句添加 RIGHT JOIN。返回右表中的所有行以及左表中的匹配行。SQLite 不支持。
 ```go
-join := uast.Right(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.Right(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -250,7 +250,7 @@ Not supported
 ### RightOuter
 向语句添加 RIGHT OUTER JOIN。返回右表中的所有行以及左表中的匹配行。SQLite 不支持。
 ```go
-join := uast.RightOuter(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.RightOuter(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -414,7 +414,7 @@ UPDATE "users" AS "u" SET "u"."string" = ?
 ### Union
 合并多个 SELECT 语句的结果。UNION 返回不重复的行。
 ```go
-unions := uast.Union(uast.NewSelect(uast.NewTable("users").As("u")).
+unions := uast.Union(uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ),
@@ -444,7 +444,7 @@ UNION SELECT "u"."string" FROM "users" AS "u"
 ### UnionAll
 合并多个 SELECT 语句的结果。UNION ALL 返回所有行，包括重复行。
 ```go
-unions := uast.UnionAll(uast.NewSelect(uast.NewTable("users").As("u")).
+unions := uast.UnionAll(uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ),
@@ -474,7 +474,7 @@ UNION ALL SELECT "u"."string" FROM "users" AS "u"
 ### UnionExcept
 合并多个 SELECT 语句的结果。EXCEPT 返回第一个查询中存在但第二个查询中不存在的不同行。
 ```go
-unions := uast.UnionExcept(uast.NewSelect(uast.NewTable("users").As("u")).
+unions := uast.UnionExcept(uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ),
@@ -504,7 +504,7 @@ EXCEPT SELECT "u"."string" FROM "users" AS "u"
 ### UnionIntersect
 合并多个 SELECT 语句的结果。INTERSECT 返回两个查询共有的不同行。
 ```go
-unions := uast.UnionIntersect(uast.NewSelect(uast.NewTable("users").As("u")).
+unions := uast.UnionIntersect(uast.NewSelect(uast.NewTable("users", "u")).
 	Field(
 		uast.Field[string]("u", "string"),
 	),
@@ -625,7 +625,7 @@ WHERE "u"."string" = ?
 ### Norecursive
 使用 `WithN` 向语句添加非递归公共表表达式（CTE）。列通过可变字符串参数别名化。
 ```go
-with := WithN("cte_norecursive", NewSelect(uast.NewTable("users").As("u")).
+with := WithN("cte_norecursive", NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[int64]("u", "id"),
         uast.Field[string]("u", "string"),
@@ -660,7 +660,7 @@ WITH "cte_norecursive" ("id", "string") AS (SELECT "u"."id", "u"."string" FROM "
 ### Recursive
 使用 `WithR` 向语句添加递归公共表表达式（CTE）。需要带有 `UnionAll` 的 `Unions` 子句来定义递归步骤。
 ```go
-with := WithR("cte_recursive", NewSelect(uast.NewTable("users").As("u")).
+with := WithR("cte_recursive", NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[int64]("u", "id"),
         uast.Field[string]("u", "string"),
@@ -669,7 +669,7 @@ with := WithR("cte_recursive", NewSelect(uast.NewTable("users").As("u")).
         uast.Equal(uast.Field[string]("u", "string"), uast.Value("active")),
     ).
     Unions(
-        uast.UnionAll(uast.NewSelect(uast.NewTable("users").As("u")).
+        uast.UnionAll(uast.NewSelect(uast.NewTable("users", "u")).
             Field(
                 uast.Field[int64]("u", "id"),
                 uast.Field[string]("u", "string"),
@@ -1047,7 +1047,7 @@ comparison := uast.Equal(uast.Field[int]("u", "number"), uast.Value(2))
 ### Exists
 检查子查询是否返回任何行。如果至少存在一行则返回 `true`。
 ```go
-comparison := uast.Exists(uast.Subquery[int](uast.NewSelect(uast.ConstIntOne()).From(uast.NewTable("users").As("u"))))
+comparison := uast.Exists(uast.Subquery[int](uast.NewSelect(uast.ConstIntOne()).From(uast.NewTable("users", "u"))))
 ```
 **Result for MariaDB:**
 ```sql
@@ -1359,7 +1359,7 @@ comparison := uast.NotEqual(uast.Field[int]("u", "number"), uast.Value(2))
 ### NotExists
 检查子查询是否不返回任何行。如果子查询结果为空则返回 `true`。
 ```go
-comparison := uast.NotExists(uast.Subquery[int](uast.NewSelect(uast.ConstIntOne()).From(uast.NewTable("users").As("u"))))
+comparison := uast.NotExists(uast.Subquery[int](uast.NewSelect(uast.ConstIntOne()).From(uast.NewTable("users", "u"))))
 ```
 **Result for MariaDB:**
 ```sql
@@ -4441,7 +4441,7 @@ logical := uast.Or(
 ### Subquery
 将 `SELECT` 语句包装为类型化表达式，可用于比较（`In`、`Exists`、`Equal` 等）或作为 `SELECT` 子句中的列。泛型参数 `u` 指定子查询返回的单个列的标量类型。
 ```go
-subquery := uast.Subquery[int64](uast.NewSelect(uast.Field[int64]("u", "id")).From(uast.NewTable("users").As("u")))
+subquery := uast.Subquery[int64](uast.NewSelect(uast.Field[int64]("u", "id")).From(uast.NewTable("users", "u")))
 ```
 **Result for MariaDB:**
 ```sql

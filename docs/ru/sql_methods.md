@@ -33,7 +33,7 @@ SELECT "u"."id", "u"."name" FROM "users" AS "u" WHERE "u"."status" = $1
 ### Exec
 Собирает оператор и выполняет его через `db.Exec()`. Возвращает `sql.Result` и ошибку. Подходит для операторов INSERT, UPDATE, DELETE, которые не возвращают строки.
 ```go
-stmt := uast.NewInsert(uast.NewTable("users").As("u")).
+stmt := uast.NewInsert(uast.NewTable("users", "u")).
     Values(
         uast.Pair(uast.Field[string]("u", "string"), uast.Value("ivan")),
     )
@@ -58,7 +58,7 @@ sql.Result with LastInsertId and RowsAffected
 ### Query
 Собирает оператор и выполняет его через `db.Query()`. Возвращает `*sql.Rows` и ошибку. Подходит для операторов SELECT, которые возвращают несколько строк.
 ```go
-stmt := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[int64]("u", "id"),
         uast.Field[string]("u", "string"),
@@ -93,7 +93,7 @@ SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = $1
 ### QueryRow
 Собирает оператор и выполняет его через `db.QueryRow()`. Возвращает `*sql.Row` и ошибку от `Build()`. Подходит для операторов SELECT, которые возвращают одну строку.
 ```go
-stmt := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[int64]("u", "id"),
         uast.Field[string]("u", "string"),

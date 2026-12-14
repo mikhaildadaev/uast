@@ -68,7 +68,7 @@ HAVING COUNT("u"."id") > ?
 ### Cross
 Добавляет CROSS JOIN к запросу. Возвращает декартово произведение обеих таблиц.
 ```go
-join := uast.Cross(uast.NewTable("users").As("u"))
+join := uast.Cross(uast.NewTable("users", "u"))
 ```
 **Result for MariaDB:**
 ```sql
@@ -94,7 +94,7 @@ CROSS JOIN "users" AS "u"
 ### Full
 Добавляет FULL JOIN к запросу. Возвращает все строки из обеих таблиц, с NULL там, где нет совпадений.
 ```go
-join := uast.Full(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.Full(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -120,7 +120,7 @@ FULL JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ### FullOuter
 Добавляет FULL OUTER JOIN к запросу. Возвращает все строки из обеих таблиц, с NULL там, где нет совпадений.
 ```go
-join := uast.FullOuter(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.FullOuter(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -146,7 +146,7 @@ FULL OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ### Inner
 Добавляет INNER JOIN к запросу. Возвращает строки, имеющие совпадающие значения в обеих таблицах.
 ```go
-join := uast.Inner(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.Inner(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -172,7 +172,7 @@ INNER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ### Left
 Добавляет LEFT JOIN к запросу. Возвращает все строки из левой таблицы и совпадающие строки из правой таблицы.
 ```go
-join := uast.Left(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.Left(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -198,7 +198,7 @@ LEFT JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ### LeftOuter
 Добавляет LEFT OUTER JOIN к запросу. Возвращает все строки из левой таблицы и совпадающие строки из правой таблицы.
 ```go
-join := uast.LeftOuter(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.LeftOuter(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -224,7 +224,7 @@ LEFT OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ### Right
 Добавляет RIGHT JOIN к запросу. Возвращает все строки из правой таблицы и совпадающие строки из левой таблицы. Не поддерживается SQLite.
 ```go
-join := uast.Right(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.Right(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -250,7 +250,7 @@ Not supported
 ### RightOuter
 Добавляет RIGHT OUTER JOIN к запросу. Возвращает все строки из правой таблицы и совпадающие строки из левой таблицы. Не поддерживается SQLite.
 ```go
-join := uast.RightOuter(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
+join := uast.RightOuter(uast.NewTable("users", "u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
 **Result for MariaDB:**
 ```sql
@@ -414,7 +414,7 @@ UPDATE "users" AS "u" SET "u"."string" = ?
 ### Union
 Объединяет результаты нескольких операторов SELECT. UNION возвращает уникальные строки.
 ```go
-unions := uast.Union(uast.NewSelect(uast.NewTable("users").As("u")).
+unions := uast.Union(uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ),
@@ -444,7 +444,7 @@ UNION SELECT "u"."string" FROM "users" AS "u"
 ### UnionAll
 Объединяет результаты нескольких операторов SELECT. UNION ALL возвращает все строки, включая дубликаты.
 ```go
-unions := uast.UnionAll(uast.NewSelect(uast.NewTable("users").As("u")).
+unions := uast.UnionAll(uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ),
@@ -474,7 +474,7 @@ UNION ALL SELECT "u"."string" FROM "users" AS "u"
 ### UnionExcept
 Объединяет результаты нескольких операторов SELECT. EXCEPT возвращает уникальные строки из первого запроса, которых нет во втором.
 ```go
-unions := uast.UnionExcept(uast.NewSelect(uast.NewTable("users").As("u")).
+unions := uast.UnionExcept(uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ),
@@ -504,7 +504,7 @@ EXCEPT SELECT "u"."string" FROM "users" AS "u"
 ### UnionIntersect
 Объединяет результаты нескольких операторов SELECT. INTERSECT возвращает уникальные строки, общие для обоих запросов.
 ```go
-unions := uast.UnionIntersect(uast.NewSelect(uast.NewTable("users").As("u")).
+unions := uast.UnionIntersect(uast.NewSelect(uast.NewTable("users", "u")).
 	Field(
 		uast.Field[string]("u", "string"),
 	),
@@ -625,7 +625,7 @@ WHERE "u"."string" = ?
 ### Norecursive
 Добавляет нерекурсивное общее табличное выражение (CTE) к запросу с помощью `WithN`. Колонки получают псевдонимы через вариативные строковые аргументы.
 ```go
-with := WithN("cte_norecursive", NewSelect(uast.NewTable("users").As("u")).
+with := WithN("cte_norecursive", NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[int64]("u", "id"),
         uast.Field[string]("u", "string"),
@@ -660,7 +660,7 @@ WITH "cte_norecursive" ("id", "string") AS (SELECT "u"."id", "u"."string" FROM "
 ### Recursive
 Добавляет рекурсивное общее табличное выражение (CTE) к запросу с помощью `WithR`. Требует оператор `Unions` с `UnionAll` для определения рекурсивного шага.
 ```go
-with := WithR("cte_recursive", NewSelect(uast.NewTable("users").As("u")).
+with := WithR("cte_recursive", NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[int64]("u", "id"),
         uast.Field[string]("u", "string"),
@@ -669,7 +669,7 @@ with := WithR("cte_recursive", NewSelect(uast.NewTable("users").As("u")).
         uast.Equal(uast.Field[string]("u", "string"), uast.Value("active")),
     ).
     Unions(
-        uast.UnionAll(uast.NewSelect(uast.NewTable("users").As("u")).
+        uast.UnionAll(uast.NewSelect(uast.NewTable("users", "u")).
             Field(
                 uast.Field[int64]("u", "id"),
                 uast.Field[string]("u", "string"),
@@ -1038,7 +1038,7 @@ comparison := uast.Equal(uast.Field[int]("u", "number"), uast.Value(2))
 ### Exists
 Проверяет, возвращает ли подзапрос какие-либо строки. Возвращает `true` если существует хотя бы одна строка.
 ```go
-comparison := uast.Exists(uast.Subquery[int](uast.NewSelect(uast.ConstIntOne()).From(uast.NewTable("users").As("u"))))
+comparison := uast.Exists(uast.Subquery[int](uast.NewSelect(uast.ConstIntOne()).From(uast.NewTable("users", "u"))))
 ```
 **Result for MariaDB:**
 ```sql
@@ -1350,7 +1350,7 @@ comparison := uast.NotEqual(uast.Field[int]("u", "number"), uast.Value(2))
 ### NotExists
 Проверяет, что подзапрос не возвращает строк. Возвращает `true` если результат подзапроса пуст.
 ```go
-comparison := uast.NotExists(uast.Subquery[int](uast.NewSelect(uast.ConstIntOne()).From(uast.NewTable("users").As("u"))))
+comparison := uast.NotExists(uast.Subquery[int](uast.NewSelect(uast.ConstIntOne()).From(uast.NewTable("users", "u"))))
 ```
 **Result for MariaDB:**
 ```sql
@@ -4432,7 +4432,7 @@ logical := uast.Or(
 ### Subquery
 Оборачивает оператор `SELECT` как типизированное выражение, которое может использоваться в сравнениях (`In`, `Exists`, `Equal` и т.д.) или как колонка в операторе `SELECT`. Обобщённый параметр `u` указывает скалярный тип единственной колонки, возвращаемой подзапросом.
 ```go
-subquery := uast.Subquery[int64](uast.NewSelect(uast.Field[int64]("u", "id")).From(uast.NewTable("users").As("u")))
+subquery := uast.Subquery[int64](uast.NewSelect(uast.Field[int64]("u", "id")).From(uast.NewTable("users", "u")))
 ```
 **Result for MariaDB:**
 ```sql

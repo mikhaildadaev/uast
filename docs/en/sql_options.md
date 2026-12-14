@@ -13,7 +13,7 @@ This page covers SQL builder configuration options: `WithDialect` and `WithMutat
 ```go
 stmt := uast.NewSelect(uast.Field[string]("u", "string")).
     From(
-        uast.NewTable("users").As("u"),
+        uast.NewTable("users", "u"),
     ).
     Where(
         uast.Equal(uast.Field[int]("u", "id"), uast.Value(1)),
@@ -58,7 +58,7 @@ SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = ?
 ```go
 stmt := uast.NewSelect(uast.Field[string]("u", "string")).
     From(
-        uast.NewTable("users").As("u"),
+        uast.NewTable("users", "u"),
     ).
     Where(
         uast.And(
@@ -91,7 +91,7 @@ SELECT "u"."string" FROM "users" AS "u" WHERE (("u"."id" = $1) AND ("u"."string"
 ## WithMutate/SetMutate
 `WithMutate` marks the builder as mutable at creation time. `SetMutate` switches mutation mode on or off at runtime. When mutation is enabled, `Build()` mutates the original statement instead of cloning it, improving performance for single-use statements. When mutation is disabled, `Build()` clones the statement before building, preserving the original for reuse. `SetDialect` is blocked while mutation is enabled.
 ```go
-stmt1 := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt1 := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ).
@@ -107,14 +107,14 @@ query2, _, _ := immutableBuilder.Build(stmt1)
 immutableBuilder.SetMutate(true)
 query3, _, _ := immutableBuilder.Build(stmt1)
 query4, _, _ := immutableBuilder.Build(stmt1)
-stmt2 := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt2 := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ).
     Where(
         uast.Equal(uast.Field[int]("u", "id"), uast.Value(1)),
     )
-stmt3 := uast.NewSelect(uast.NewTable("users").As("u")).
+stmt3 := uast.NewSelect(uast.NewTable("users", "u")).
     Field(
         uast.Field[string]("u", "string"),
     ).

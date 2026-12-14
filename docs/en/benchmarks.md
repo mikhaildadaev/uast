@@ -12,35 +12,68 @@ I recommend that you test `uast` alongside other libraries and choose the tool t
 ## Core Performance
 These benchmarks measure the cost of building SQL queries with an immutable AST, which guarantees zero mutations and allows safe reuse across multiple dialects. 
 
-#### MultiThread
-| Query   | Dialect    | Operations | Time (ns/op) | Memory (B/op) | Allocs |
-|---------|------------|------------|--------------|---------------|--------|
-| Complex | MariaDB    |       383K |        2,965 |         4,502 |     66 |
-| Complex | MsSQL      |       371K |        3,136 |         4,502 |     66 |
-| Complex | MySQL      |       371K |        3,136 |         4,502 |     66 |
-| Complex | PostgreSQL |       380K |        3,299 |         4,502 |     66 |
-| Complex | SQLite     |       376K |        3,399 |         4,518 |     67 |
-| Simple  | MariaDB    |       3.2M |        431.9 |           824 |     12 |
-| Simple  | MsSQL      |       3.0M |        416.9 |           824 |     12 |
-| Simple  | MySQL      |       2.8M |        427.1 |           825 |     12 |
-| Simple  | PostgreSQL |       2.8M |        434.0 |           825 |     12 |
-| Simple  | SQLite     |       2.6M |        433.2 |           824 |     12 |
+#### Immutable MultiThread
 
-#### SingleThread
+| Query   | Dialect    | Operations | Time (ns/op) | Memory (B/op) | Allocs |
+|---------|------------|-----------:|-------------:|--------------:|-------:|
+| Simple  | MariaDB    | 2.6M       | 531.9        | 824           | 12     |
+| Simple  | MsSQL      | 2.4M       | 530.3        | 825           | 12     |
+| Simple  | MySQL      | 2.0M       | 513.1        | 824           | 12     |
+| Simple  | PostgreSQL | 2.6M       | 454.4        | 825           | 12     |
+| Simple  | SQLite     | 2.6M       | 459.1        | 824           | 12     |
+| Complex | MariaDB    | 321K       | 4,463        | 4,502         | 66     |
+| Complex | MsSQL      | 298K       | 4,770        | 4,502         | 66     |
+| Complex | MySQL      | 355K       | 3,593        | 4,502         | 66     |
+| Complex | PostgreSQL | 355K       | 3,411        | 4,502         | 66     |
+| Complex | SQLite     | 361K       | 3,479        | 4,518         | 67     |
+
+#### Immutable SingleThread
+
+| Query   | Dialect    | Operations | Time (ns/op) | Memory (B/op) | Allocs |
+|---------|------------|-----------:|-------------:|--------------:|-------:|
+| Simple  | MariaDB    | 991K       | 1,134        | 824           | 12     |
+| Simple  | MsSQL      | 1.0M       | 1,140        | 824           | 12     |
+| Simple  | MySQL      | 986K       | 1,104        | 824           | 12     |
+| Simple  | PostgreSQL | 1.0M       | 1,092        | 824           | 12     |
+| Simple  | SQLite     | 1.1M       | 1,119        | 824           | 12     |
+| Complex | MariaDB    | 122K       | 8,233        | 4,499         | 66     |
+| Complex | MsSQL      | 120K       | 8,390        | 4,499         | 66     |
+| Complex | MySQL      | 148K       | 8,230        | 4,499         | 66     |
+| Complex | PostgreSQL | 121K       | 8,369        | 4,499         | 66     |
+| Complex | SQLite     | 138K       | 8,301        | 4,515         | 67     |
+
+#### Mutable MultiThread
 | Query   | Dialect    | Operations | Time (ns/op) | Memory (B/op) | Allocs |
 |---------|------------|------------|--------------|---------------|--------|
-| Complex | MariaDB    |       169K |        6,722 |         4,499 |     66 |
-| Complex | MsSQL      |       171K |        6,819 |         4,499 |     66 |
-| Complex | MySQL      |       175K |        6,707 |         4,499 |     66 |
-| Complex | PostgreSQL |       177K |        6,680 |         4,499 |     66 |
-| Complex | SQLite     |       168K |        6,727 |         4,499 |     67 |
-| Simple  | MariaDB    |       1.3M |        944.3 |           824 |     12 |
-| Simple  | MsSQL      |       1.3M |        941.9 |           824 |     12 |
-| Simple  | MySQL      |       1.3M |        936.4 |           824 |     12 |
-| Simple  | PostgreSQL |       1.3M |        931.3 |           824 |     12 |
-| Simple  | SQLite     |       1.3M |        937.2 |           824 |     12 |
+| Simple  | MariaDB    | 4.8M       | 219.5        | 368           | 5      |
+| Simple  | MsSQL      | 4.8M       | 226.1        | 368           | 5      |
+| Simple  | MySQL      | 5.1M       | 235.5        | 368           | 5      |
+| Simple  | PostgreSQL | 5.1M       | 235.0        | 368           | 5      |
+| Simple  | SQLite     | 4.4M       | 237.7        | 368           | 5      |
+| Complex | MariaDB    | 758K       | 1,917        | 2,226         | 20     |
+| Complex | MsSQL      | 628K       | 1,803        | 2,226         | 20     |
+| Complex | MySQL      | 715K       | 2,116        | 2,226         | 20     |
+| Complex | PostgreSQL | 755K       | 2,174        | 2,226         | 20     |
+| Complex | SQLite     | 627K       | 1,882        | 2,242         | 21     |
+
+
+#### Mutable SingleThread
+| Query   | Dialect    | Operations | Time (ns/op) | Memory (B/op) | Allocs |
+|---------|------------|------------|--------------|---------------|--------|
+| Simple  | MariaDB    | 1.4M       | 722.8        | 368           | 5      |
+| Simple  | MsSQL      | 1.7M       | 646.1        | 368           | 5      |
+| Simple  | MySQL      | 1.9M       | 644.5        | 368           | 5      |
+| Simple  | PostgreSQL | 1.9M       | 640.5        | 368           | 5      |
+| Simple  | SQLite     | 1.9M       | 642.1        | 368           | 5      |
+| Complex | MariaDB    | 217K       | 5,884        | 2,225         | 20     |
+| Complex | MsSQL      | 222K       | 4,911        | 2,225         | 20     |
+| Complex | MySQL      | 237K       | 4,737        | 2,225         | 20     |
+| Complex | PostgreSQL | 234K       | 4,658        | 2,225         | 20     |
+| Complex | SQLite     | 251K       | 4,751        | 2,241         | 21     |
 
 ::: tip **Note** 
+Mutable benchmarks reuse the same statement per iteration; see WithMutate for the safety trade-off. Run-to-run variance on laptop CPUs can exceed ±20% for short benchmarks.
+
 In Multi mode `sync.Pool` reuses `contexter` buffers, reducing allocations and GC pressure.
 
 *Benchmarked on Intel Core i9-9880H (2.30 GHz).*

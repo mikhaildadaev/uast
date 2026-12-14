@@ -145,7 +145,7 @@ func main() {
         uast.WithMutate(false),
     )
     defer builder.Close()
-    stmt := uast.NewSelect(uast.NewTable("users").As("u")).
+    stmt := uast.NewSelect(uast.NewTable("users", "u")).
         Fields(
             uast.Field[int64]("u", "id"),
             uast.Field[string]("u", "name"),

@@ -8,7 +8,7 @@ go get github.com/mikhaildadaev/uast
 ```
 
 ::: info **Info**
-The latest stable version of `uast` is **v2.26.12**.
+The latest stable version of `uast` is **v1.26.12**.
 :::
 
 ## Run Test 

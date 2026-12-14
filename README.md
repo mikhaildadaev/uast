@@ -17,7 +17,7 @@ go get github.com/mikhaildadaev/uast
 >
 > The latest stable version of uast is v1.26.12.
 
-### Run Test 
+### Run Tests
 ```bash
 go test ./...
 go test -bench=. ./...

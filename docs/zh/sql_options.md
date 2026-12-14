@@ -32,23 +32,23 @@ postgresqlQuery, postgresqlArgs, _ := builder.Build(stmt)
 builder.SetDialect(uast.DialectSQLite)
 sqliteQuery, sqliteArgs, _ := builder.Build(stmt)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 SELECT `u`.`string` FROM `users` AS `u` WHERE `u`.`id` = ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 SELECT [u].[string] FROM [users] AS [u] WHERE [u].[id] = @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 SELECT `u`.`string` FROM `users` AS `u` WHERE `u`.`id` = ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = ?
 ```
@@ -79,11 +79,11 @@ builder.SetLimits(uast.SupportLimits{
 })
 query2, _, _ := builder.Build(stmt)
 ```
-**Output Query1:**
+**Result for Query1:**
 ```text
 The statement exceeds MaxComparison
 ```
-**Output Query2:**
+**Result for Query2:**
 ```sql
 SELECT "u"."string" FROM "users" AS "u" WHERE (("u"."id" = $1) AND ("u"."string" = $2) AND ("u"."string" = $3))
 ```
@@ -132,35 +132,35 @@ mutableBuilder.SetMutate(false)
 query7, _, _ := mutableBuilder.Build(stmt2)
 query8, _, _ := mutableBuilder.Build(stmt3)
 ```
-**Output Query1:**
+**Result for Query1:**
 ```sql
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
-**Output Query2:**
+**Result for Query2:**
 ```sql
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
-**Output Query3:**
+**Result for Query3:**
 ```sql
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
-**Output Query4:**
+**Result for Query4:**
 ```text
 Undefined result — stmt was mutated
 ```
-**Output Query5:**
+**Result for Query5:**
 ```sql
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```
-**Output Query6:**
+**Result for Query6:**
 ```text
 Undefined result — stmt was mutated
 ```
-**Output Query7:**
+**Result for Query7:**
 ```text
 Undefined result — stmt was mutated
 ```
-**Output Query8:**
+**Result for Query8:**
 ```sql
 SELECT "u"."string" FROM "users" AS "u" WHERE "u"."id" = $1
 ```

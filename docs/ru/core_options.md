@@ -15,23 +15,23 @@ groupBy := GroupBy(
 	uast.Field[string]("u", "string"),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 GROUP BY `u`.`string`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 GROUP BY [u].[string]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 GROUP BY `u`.`string`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 GROUP BY "u"."string"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 GROUP BY "u"."string"
 ```
@@ -43,23 +43,23 @@ having := Having(
 	uast.Greater(uast.Count(uast.Field[int64]("u", "id"), false), uast.Value[int64](2)),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 HAVING COUNT(`u`.`id`) > ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 HAVING COUNT([u].[id]) > @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 HAVING COUNT(`u`.`id`) > ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 HAVING COUNT("u"."id") > $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 HAVING COUNT("u"."id") > ?
 ```
@@ -70,23 +70,23 @@ HAVING COUNT("u"."id") > ?
 ```go
 join := uast.Cross(uast.NewTable("users").As("u"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CROSS JOIN `users` AS `u`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CROSS JOIN [users] AS [u]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CROSS JOIN `users` AS `u`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CROSS JOIN "users" AS "u"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CROSS JOIN "users" AS "u"
 ```
@@ -96,23 +96,23 @@ CROSS JOIN "users" AS "u"
 ```go
 join := uast.Full(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 FULL JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 FULL JOIN [users] AS [u] ON [u].[id] = [t1].[id]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 FULL JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 FULL JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 FULL JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
@@ -122,23 +122,23 @@ FULL JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```go
 join := uast.FullOuter(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 FULL OUTER JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 FULL OUTER JOIN [users] AS [u] ON [u].[id] = [t1].[id]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 FULL OUTER JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 FULL OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 FULL OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
@@ -148,23 +148,23 @@ FULL OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```go
 join := uast.Inner(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 INNER JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 INNER JOIN [users] AS [u] ON [u].[id] = [t1].[id]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 INNER JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 INNER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 INNER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
@@ -174,23 +174,23 @@ INNER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```go
 join := uast.Left(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LEFT JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LEFT JOIN [users] AS [u] ON [u].[id] = [t1].[id]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LEFT JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LEFT JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LEFT JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
@@ -200,23 +200,23 @@ LEFT JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```go
 join := uast.LeftOuter(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LEFT OUTER JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LEFT OUTER JOIN [users] AS [u] ON [u].[id] = [t1].[id]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LEFT OUTER JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LEFT OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LEFT OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
@@ -226,23 +226,23 @@ LEFT OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```go
 join := uast.Right(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 RIGHT JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 RIGHT JOIN [users] AS [u] ON [u].[id] = [t1].[id]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 RIGHT JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 RIGHT JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```text
 Not supported
 ```
@@ -252,23 +252,23 @@ Not supported
 ```go
 join := uast.RightOuter(uast.NewTable("users").As("u"), uast.Equal(uast.Field[int64]("u", "id"), uast.Field[int64]("t1", "id")))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 RIGHT OUTER JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 RIGHT OUTER JOIN [users] AS [u] ON [u].[id] = [t1].[id]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 RIGHT OUTER JOIN `users` AS `u` ON `u`.`id` = `t1`.`id`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 RIGHT OUTER JOIN "users" AS "u" ON "u"."id" = "t1"."id"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```text
 Not supported
 ```
@@ -279,23 +279,23 @@ Not supported
 ```go
 orderBy := uast.Asc(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`string` ASC
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[string] ASC
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`string` ASC
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string" ASC
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."string" ASC
 ```
@@ -305,23 +305,23 @@ orderBy := uast.Asc(uast.Field[string]("u", "string"))
 ```go
 orderBy := uast.Desc(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`string` DESC
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[string] DESC
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`string` DESC
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string" DESC
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."string" DESC
 ```
@@ -331,23 +331,23 @@ orderBy := uast.Desc(uast.Field[string]("u", "string"))
 ```go
 pagination := Pagination(10,0)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LIMIT ? OFFSET ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 OFFSET @p1 ROWS FETCH NEXT @p2 ROWS ONLY
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LIMIT ? OFFSET ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LIMIT $1 OFFSET $2
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LIMIT ? OFFSET ?
 ```
@@ -360,23 +360,23 @@ returning = Returning(
     uast.Field[string]("u", "string"),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 RETURNING `u`.`id`, `u`.`string`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
-**Output [u].[id], [u].[string]
+**Result for [u].[id], [u].[string]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```text
 Not support
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 RETURNING "u"."id", "u"."string"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 RETURNING "u"."id", "u"."string"
 ```
@@ -389,23 +389,23 @@ set := Set(
 	uast.Assign(uast.Field[string]("u", "string"), uast.Value("active")),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 UPDATE `users` AS `u` SET `u`.`string` = ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 UPDATE [users] AS [u] SET [u].[string] = @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 UPDATE `users` AS `u` SET `u`.`string` = ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 UPDATE "users" AS "u" SET "u"."string" = $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 UPDATE "users" AS "u" SET "u"."string" = ?
 ```
@@ -420,23 +420,23 @@ unions := uast.Union(uast.NewSelect(uast.NewTable("users").As("u")).
     ),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 UNION SELECT `u`.`string` FROM `users` AS `u` 
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 UNION SELECT [u].[string] FROM [users] AS [u]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 UNION SELECT `u`.`string` FROM `users` AS `u`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 UNION SELECT "u"."string" FROM "users" AS "u"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 UNION SELECT "u"."string" FROM "users" AS "u"
 ```
@@ -450,23 +450,23 @@ unions := uast.UnionAll(uast.NewSelect(uast.NewTable("users").As("u")).
     ),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 UNION ALL SELECT `u`.`string` FROM `users` AS `u`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 UNION ALL SELECT [u].[string] FROM [users] AS [u]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 UNION ALL SELECT `u`.`string` FROM `users` AS `u`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 UNION ALL SELECT "u"."string" FROM "users" AS "u"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 UNION ALL SELECT "u"."string" FROM "users" AS "u"
 ```
@@ -480,23 +480,23 @@ unions := uast.UnionExcept(uast.NewSelect(uast.NewTable("users").As("u")).
     ),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 EXCEPT SELECT `u`.`string` FROM `users` AS `u`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 EXCEPT SELECT [u].[string] FROM [users] AS [u]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 EXCEPT SELECT `u`.`string` FROM `users` AS `u`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 EXCEPT SELECT "u"."string" FROM "users" AS "u"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 EXCEPT SELECT "u"."string" FROM "users" AS "u"
 ```
@@ -510,23 +510,23 @@ unions := uast.UnionIntersect(uast.NewSelect(uast.NewTable("users").As("u")).
 	),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 INTERSECT SELECT `u`.`string` FROM `users` AS `u`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 INTERSECT SELECT [u].[string] FROM [users] AS [u]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 INTERSECT SELECT `u`.`string` FROM `users` AS `u`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 INTERSECT SELECT "u"."string" FROM "users" AS "u"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 INTERSECT SELECT "u"."string" FROM "users" AS "u"
 ```
@@ -540,23 +540,23 @@ values := Values(
 	uast.Pair(uast.Field[int]("u", "number"), uast.Value(2)),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 VALUES (?, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 VALUES (@p1, @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 VALUES (?, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 VALUES ($1, $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 VALUES (?, ?)
 ```
@@ -572,23 +572,23 @@ Upsert(
     uast.Pair(uast.Field[string]("u", "string"), uast.Value("updated")),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 VALUES (?, ?) ON DUPLICATE KEY UPDATE `string` = ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```text
 Not supported
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 VALUES (?, ?) ON DUPLICATE KEY UPDATE `string` = ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 VALUES ($1, $2) ON CONFLICT DO UPDATE SET "string" = $3
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 VALUES (?, ?) ON CONFLICT DO UPDATE SET "string" = ?
 ```
@@ -600,23 +600,23 @@ where = Where(
 	uast.Equal(uast.Field[string]("u", "string"), uast.Value("active")),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 WHERE `u`.`string` = ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 WHERE [u].[string] = @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 WHERE `u`.`string` = ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 WHERE "u"."string" = $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 WHERE "u"."string" = ?
 ```
@@ -636,23 +636,23 @@ with := WithN("cte_norecursive", NewSelect(uast.NewTable("users").As("u")).
     "id", "string",
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 WITH `cte_norecursive` (`id`, `string`) AS (SELECT `u`.`id`, `u`.`string` FROM `users` AS `u` WHERE `u`.`string` = ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 WITH [cte_norecursive] ([id], [string]) AS (SELECT [u].[id], [u].[string] FROM [users] AS [u] WHERE [u].[string] = @p1)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 WITH `cte_norecursive` (`id`, `string`) AS (SELECT `u`.`id`, `u`.`string` FROM `users` AS `u` WHERE `u`.`string` = ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 WITH "cte_norecursive" ("id", "string") AS (SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = $1)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 WITH "cte_norecursive" ("id", "string") AS (SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = ?)
 ```
@@ -682,23 +682,23 @@ with := WithR("cte_recursive", NewSelect(uast.NewTable("users").As("u")).
     "id", "string",
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 WITH RECURSIVE `cte_recursive` (`id`, `string`) AS (SELECT `u`.`id`, `u`.`string` FROM `users` AS `u` WHERE `u`.`string` = ? UNION ALL SELECT `u`.`id`, `u`.`string` FROM `users` AS `u` INNER JOIN `cte_recursive` AS `rec` ON `u`.`id` = `rec`.`id`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 WITH RECURSIVE [cte_recursive] ([id], [string]) AS (SELECT [u].[id], [u].[string] FROM [users] AS [u] WHERE [u].[string] = @p1 UNION ALL SELECT [u].[id], [u].[string] FROM [users] AS [u] INNER JOIN [cte_recursive] AS [rec] ON [u].[id] = [rec].[id])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 WITH RECURSIVE `cte_recursive` (`id`, `string`) AS (SELECT `u`.`id`, `u`.`string` FROM `users` AS `u` WHERE `u`.`string` = ? UNION ALL SELECT `u`.`id`, `u`.`string` FROM `users` AS `u` INNER JOIN `cte_recursive` AS `rec` ON `u`.`id` = `rec`.`id`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 WITH RECURSIVE "cte_recursive" ("id", "string") AS (SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = $1 UNION ALL SELECT "u"."id", "u"."string" FROM "users" AS "u" INNER JOIN "cte_recursive" AS "rec" ON "u"."id" = "rec"."id")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 WITH RECURSIVE "cte_recursive" ("id", "string") AS (SELECT "u"."id", "u"."string" FROM "users" AS "u" WHERE "u"."string" = ? UNION ALL SELECT "u"."id", "u"."string" FROM "users" AS "u" INNER JOIN "cte_recursive" AS "rec" ON "u"."id" = "rec"."id")
 ```
@@ -709,23 +709,23 @@ WITH RECURSIVE "cte_recursive" ("id", "string") AS (SELECT "u"."id", "u"."string
 ```go
 array := uast.Array(0, 1, 2)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 ARRAY[?, ?, ?]
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 ARRAY[@p1, @p2, @p3]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 ARRAY[?, ?, ?]
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ARRAY[$1, $2, $3]
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ARRAY[?, ?, ?]
 
@@ -735,15 +735,15 @@ ARRAY[?, ?, ?]
 ```go
 binary := uast.BitwiseAnd(uast.Field[int]("u", "number"), uast.Value(0b0010))
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] & @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` & ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" & $1
 ```
@@ -753,23 +753,23 @@ binary := uast.BitwiseAnd(uast.Field[int]("u", "number"), uast.Value(0b0010))
 ```go
 binary := uast.BitwiseOr(uast.Field[int]("u", "number"), uast.Value(0b0010))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` | ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] | @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` | ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" | $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" | ?
 ```
@@ -779,23 +779,23 @@ binary := uast.BitwiseOr(uast.Field[int]("u", "number"), uast.Value(0b0010))
 ```go
 binary := uast.BitwiseXor(uast.Field[int]("u", "number"), uast.Value(0b0010))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` ^ ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] ^ @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` ^ ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" ^ $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" ^ ?
 ```
@@ -805,23 +805,23 @@ binary := uast.BitwiseXor(uast.Field[int]("u", "number"), uast.Value(0b0010))
 ```go
 binary := uast.Divide(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` / ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] / @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` / ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" / $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" / ?
 ```
@@ -831,23 +831,23 @@ binary := uast.Divide(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 binary := uast.Minus(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` - ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] - @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` - ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" - $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" - ?
 ```
@@ -857,23 +857,23 @@ binary := uast.Minus(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 binary := uast.Modulo(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` % ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] % @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` % ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" % $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" % ?
 ```
@@ -883,23 +883,23 @@ binary := uast.Modulo(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 binary := uast.Multiply(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` * ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] * @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` * ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" * $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" * ?
 ```
@@ -909,23 +909,23 @@ binary := uast.Multiply(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 binary := uast.Plus(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` + ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] + @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` + ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" + $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" + ?
 ```
@@ -935,23 +935,23 @@ binary := uast.Plus(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 binary := uast.ShiftLeft(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` << ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] << @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` << ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" << $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" << ?
 ```
@@ -961,23 +961,23 @@ binary := uast.ShiftLeft(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 binary := uast.ShiftRight(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` >> ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] >> @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` >> ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" >> $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" >> ?
 ```
@@ -988,23 +988,23 @@ binary := uast.ShiftRight(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 comparison := uast.Between(uast.Field[int]("u", "number"), uast.Value(0), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` BETWEEN ? AND ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] BETWEEN @p1 AND @p2
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` BETWEEN ? AND ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" BETWEEN $1 AND $2
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" BETWEEN ? AND ?
 ```
@@ -1014,23 +1014,23 @@ comparison := uast.Between(uast.Field[int]("u", "number"), uast.Value(0), uast.V
 ```go
 comparison := uast.Equal(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` = ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] = @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` = ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" = $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" = ?
 ```
@@ -1040,23 +1040,23 @@ comparison := uast.Equal(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 comparison := uast.Exists(uast.Subquery[int](uast.NewSelect(uast.ConstIntOne()).From(uast.NewTable("users").As("u"))))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 EXISTS (SELECT 1 FROM `users` AS `u`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 EXISTS (SELECT 1 FROM [users] AS [u])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 EXISTS (SELECT 1 FROM `users` AS `u`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 EXISTS (SELECT 1 FROM "users" AS "u")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 EXISTS (SELECT 1 FROM "users" AS "u")
 ```
@@ -1066,23 +1066,23 @@ EXISTS (SELECT 1 FROM "users" AS "u")
 ```go
 comparison := uast.Greater(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` > ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] > @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` > ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" > $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" > ?
 ```
@@ -1092,23 +1092,23 @@ comparison := uast.Greater(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 comparison := uast.GreaterEqual(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` >= ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] >= @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` >= ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" >= $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" >= ?
 ```
@@ -1118,23 +1118,23 @@ comparison := uast.GreaterEqual(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 comparison := uast.ILike(uast.Field[string]("u", "string"), uast.Value("%ivan%"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LOWER(`u`.`string`) LIKE LOWER(?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LOWER([u].[string]) LIKE LOWER(@p1)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LOWER(`u`.`string`) LIKE LOWER(?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string" ILIKE $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LOWER("u"."string") LIKE LOWER(?)
 ```
@@ -1144,23 +1144,23 @@ LOWER("u"."string") LIKE LOWER(?)
 ```go
 comparison := uast.In(uast.Field[string]("u", "string"), uast.Array("active", "pending"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`string` IN (?, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[string] IN (@p1, @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`string` IN (?, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string" IN ($1, $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."string" IN (?, ?)
 ```
@@ -1170,23 +1170,23 @@ comparison := uast.In(uast.Field[string]("u", "string"), uast.Array("active", "p
 ```go
 comparison := uast.IsNotNull(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`string` IS NOT NULL
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[string] IS NOT NULL
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`string` IS NOT NULL
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string" IS NOT NULL
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."string" IS NOT NULL
 ```
@@ -1196,23 +1196,23 @@ comparison := uast.IsNotNull(uast.Field[string]("u", "string"))
 ```go
 comparison := uast.IsNull(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`string` IS NULL
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[string] IS NULL
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`string` IS NULL
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string" IS NULL
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."string" IS NULL
 ```
@@ -1222,23 +1222,23 @@ comparison := uast.IsNull(uast.Field[string]("u", "string"))
 ```go
 comparison := uast.Less(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` < ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] < @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` < ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" < $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" < ?
 ```
@@ -1248,23 +1248,23 @@ comparison := uast.Less(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 comparison := uast.LessEqual(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` <= ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] <= @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` <= ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" <= $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" <= ?
 ```
@@ -1274,23 +1274,23 @@ comparison := uast.LessEqual(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 comparison := uast.Like(uast.Field[string]("u", "string"), uast.Value("%ivan%"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`string` LIKE ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] LIKE @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`string` LIKE ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string" LIKE $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."string" LIKE ?
 ```
@@ -1300,23 +1300,23 @@ comparison := uast.Like(uast.Field[string]("u", "string"), uast.Value("%ivan%"))
 ```go
 comparison := uast.NotBetween(uast.Field[int]("u", "number"), uast.Value(0), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` NOT BETWEEN ? AND ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] NOT BETWEEN @p1 AND @p2
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` NOT BETWEEN ? AND ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" NOT BETWEEN $1 AND $2
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" NOT BETWEEN ? AND ?
 ```
@@ -1326,23 +1326,23 @@ comparison := uast.NotBetween(uast.Field[int]("u", "number"), uast.Value(0), uas
 ```go
 comparison := uast.NotEqual(uast.Field[int]("u", "number"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`number` != ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[number] != @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`number` != ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."number" != $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."number" != ?
 ```
@@ -1352,23 +1352,23 @@ comparison := uast.NotEqual(uast.Field[int]("u", "number"), uast.Value(2))
 ```go
 comparison := uast.NotExists(uast.Subquery[int](uast.NewSelect(uast.ConstIntOne()).From(uast.NewTable("users").As("u"))))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 NOT EXISTS (SELECT 1 FROM `users` AS `u`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 NOT EXISTS (SELECT 1 FROM [users] AS [u])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 NOT EXISTS (SELECT 1 FROM `users` AS `u`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 NOT EXISTS (SELECT 1 FROM "users" AS "u")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 NOT EXISTS (SELECT 1 FROM "users" AS "u")
 ```
@@ -1378,23 +1378,23 @@ NOT EXISTS (SELECT 1 FROM "users" AS "u")
 ```go
 comparison := uast.NotILike(uast.Field[string]("u", "string"), uast.Value("%ivan%"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LOWER(`u`.`string`) NOT LIKE LOWER(?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LOWER([u].[string]) NOT LIKE LOWER(@p1)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LOWER(`u`.`string`) NOT LIKE LOWER(?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string" NOT ILIKE $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LOWER("u"."string") NOT LIKE LOWER(?)
 ```
@@ -1404,23 +1404,23 @@ LOWER("u"."string") NOT LIKE LOWER(?)
 ```go
 comparison := uast.NotIn(uast.Field[string]("u", "string"), uast.Array("active", "pending"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`string` NOT IN (?, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[string] NOT IN (@p1, @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`string` NOT IN (?, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string" NOT IN ($1, $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."string" NOT IN (?, ?)
 ```
@@ -1430,23 +1430,23 @@ comparison := uast.NotIn(uast.Field[string]("u", "string"), uast.Array("active",
 ```go
 comparison := uast.NotLike(uast.Field[string]("u", "string"), uast.Value("%ivan%"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`string` NOT LIKE ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[string] NOT LIKE @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`string` NOT LIKE ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string" NOT LIKE $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."string" NOT LIKE ?
 ```
@@ -1457,7 +1457,7 @@ comparison := uast.NotLike(uast.Field[string]("u", "string"), uast.Value("%ivan%
 ```go
 constant := uast.ConstBoolFalse()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 FALSE
 ```
@@ -1467,7 +1467,7 @@ FALSE
 ```go
 constant := uast.ConstBoolTrue()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 TRUE
 ```
@@ -1477,7 +1477,7 @@ TRUE
 ```go
 constant := uast.ConstFloat32One()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1.0
 ```
@@ -1487,7 +1487,7 @@ constant := uast.ConstFloat32One()
 ```go
 constant := uast.ConstFloat64One()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1.000000
 ```
@@ -1497,7 +1497,7 @@ constant := uast.ConstFloat64One()
 ```go
 constant := uast.ConstIntOne()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1
 ```
@@ -1507,7 +1507,7 @@ constant := uast.ConstIntOne()
 ```go
 constant := uast.ConstInt8One()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1
 ```
@@ -1517,7 +1517,7 @@ constant := uast.ConstInt8One()
 ```go
 constant := uast.ConstInt16One()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1
 ```
@@ -1527,7 +1527,7 @@ constant := uast.ConstInt16One()
 ```go
 constant := uast.ConstInt32One()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1
 ```
@@ -1537,7 +1537,7 @@ constant := uast.ConstInt32One()
 ```go
 constant := uast.ConstInt64One()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1
 ```
@@ -1547,7 +1547,7 @@ constant := uast.ConstInt64One()
 ```go
 constant := uast.ConstStringDefault()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 DEFAULT
 ```
@@ -1557,7 +1557,7 @@ DEFAULT
 ```go
 constant := uast.ConstStringNull()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 NULL
 ```
@@ -1567,7 +1567,7 @@ NULL
 ```go
 constant := uast.ConstUintOne()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1
 ```
@@ -1577,7 +1577,7 @@ constant := uast.ConstUintOne()
 ```go
 constant := uast.ConstUint8One()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1
 ```
@@ -1587,7 +1587,7 @@ constant := uast.ConstUint8One()
 ```go
 constant := uast.ConstUint16One()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1
 ```
@@ -1597,7 +1597,7 @@ constant := uast.ConstUint16One()
 ```go
 constant := uast.ConstUint32One()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1
 ```
@@ -1607,7 +1607,7 @@ constant := uast.ConstUint32One()
 ```go
 constant := uast.ConstUint64One()
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 1
 ```
@@ -1618,23 +1618,23 @@ constant := uast.ConstUint64One()
 ```go
 field := uast.Field[string]("u", "string")
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`string`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[string]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`string`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."string"
 ```
@@ -1647,27 +1647,27 @@ field := uast.Field[string]("u", "string")
 function := uast.Avg(uast.Field[int]("u", "number"), false)
 functionWithDistinct := uast.Avg(uast.Field[int]("u", "number"), true)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 AVG(`u`.`number`)
 AVG(DISTINCT `u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 AVG([u].[number])
 AVG(DISTINCT [u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 AVG(`u`.`number`)
 AVG(DISTINCT `u`.`number`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 AVG("u"."number")
 AVG(DISTINCT "u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 AVG("u"."number")
 AVG(DISTINCT "u"."number")
@@ -1679,27 +1679,27 @@ AVG(DISTINCT "u"."number")
 function := uast.BitAnd(uast.Field[int]("u", "number"), false)
 functionWithDistinct := uast.BitAnd(uast.Field[int]("u", "number"), true)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 BIT_AND(`u`.`number`)
 BIT_AND(DISTINCT `u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 BIT_AND([u].[number])
 BIT_AND(DISTINCT [u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 BIT_AND(`u`.`number`)
 BIT_AND(DISTINCT `u`.`number`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 BIT_AND("u"."number")
 BIT_AND(DISTINCT "u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 BIT_AND("u"."number")
 BIT_AND(DISTINCT "u"."number")
@@ -1711,27 +1711,27 @@ BIT_AND(DISTINCT "u"."number")
 function := uast.BitOr(uast.Field[int]("u", "number"), false)
 functionWithDistinct := uast.BitOr(uast.Field[int]("u", "number"), true)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 BIT_OR(`u`.`number`)
 BIT_OR(DISTINCT `u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 BIT_OR([u].[number])
 BIT_OR(DISTINCT [u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 BIT_OR(`u`.`number`)
 BIT_OR(DISTINCT `u`.`number`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 BIT_OR("u"."number")
 BIT_OR(DISTINCT "u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 BIT_OR("u"."number")
 BIT_OR(DISTINCT "u"."number")
@@ -1743,27 +1743,27 @@ BIT_OR(DISTINCT "u"."number")
 function := uast.BitXor(uast.Field[int]("u", "number"), false)
 functionWithDistinct := uast.BitXor(uast.Field[int]("u", "number"), true)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 BIT_XOR(`u`.`number`)
 BIT_XOR(DISTINCT `u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 BIT_XOR([u].[number])
 BIT_XOR(DISTINCT [u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 BIT_XOR(`u`.`number`)
 BIT_XOR(DISTINCT `u`.`number`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 BIT_XOR("u"."number")
 BIT_XOR(DISTINCT "u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 BIT_XOR("u"."number")
 BIT_XOR(DISTINCT "u"."number")
@@ -1775,27 +1775,27 @@ BIT_XOR(DISTINCT "u"."number")
 function := uast.Count(uast.Field[string]("u", "string"), false)
 functionWithDistinct := uast.Count(uast.Field[string]("u", "string"), true)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 COUNT(`u`.`string`)
 COUNT(DISTINCT `u`.`string`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 COUNT([u].[string])
 COUNT(DISTINCT [u].[string])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 COUNT(`u`.`string`)
 COUNT(DISTINCT `u`.`string`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 COUNT("u"."string")
 COUNT(DISTINCT "u"."string")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 COUNT("u"."string")
 COUNT(DISTINCT "u"."string")
@@ -1807,27 +1807,27 @@ COUNT(DISTINCT "u"."string")
 function := uast.GroupConcat(uast.Field[string]("u", "string"), false)
 functionWithDistinct := uast.GroupConcat(uast.Field[string]("u", "string"), true)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 GROUP_CONCAT(`u`.`string` SEPARATOR ',')
 GROUP_CONCAT(DISTINCT `u`.`string` SEPARATOR ',')
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 GROUP_CONCAT([u].[string], ',')
 GROUP_CONCAT(DISTINCT [u].[string], ',')
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 GROUP_CONCAT(`u`.`string` SEPARATOR ',')
 GROUP_CONCAT(DISTINCT `u`.`string` SEPARATOR ',')
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 STRING_AGG("u"."string", ',')
 STRING_AGG(DISTINCT "u"."string", ',')
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 GROUP_CONCAT("u"."string" SEPARATOR ',')
 GROUP_CONCAT(DISTINCT "u"."string" SEPARATOR ',')
@@ -1839,27 +1839,27 @@ GROUP_CONCAT(DISTINCT "u"."string" SEPARATOR ',')
 function := uast.Max(uast.Field[int]("u", "number"), false)
 functionWithDistinct := uast.Max(uast.Field[int]("u", "number"), true)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 MAX(`u`.`number`)
 MAX(DISTINCT `u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 MAX([u].[number])
 MAX(DISTINCT [u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 MAX(`u`.`number`)
 MAX(DISTINCT `u`.`number`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 MAX("u"."number")
 MAX(DISTINCT "u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 MAX("u"."number")
 MAX(DISTINCT "u"."number")
@@ -1871,27 +1871,27 @@ MAX(DISTINCT "u"."number")
 function := uast.Min(uast.Field[int]("u", "number"), false)
 functionWithDistinct := uast.Min(uast.Field[int]("u", "number"), true)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 MIN(`u`.`number`)
 MIN(DISTINCT `u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 MIN([u].[number])
 MIN(DISTINCT [u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 MIN(`u`.`number`)
 MIN(DISTINCT `u`.`number`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 MIN("u"."number")
 MIN(DISTINCT "u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 MIN("u"."number")
 MIN(DISTINCT "u"."number")
@@ -1903,27 +1903,27 @@ MIN(DISTINCT "u"."number")
 function := uast.StdDev(uast.Field[int]("u", "number"), false)
 functionWithDistinct := uast.StdDev(uast.Field[int]("u", "number"), true)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 STDDEV(`u`.`number`)
 STDDEV(DISTINCT `u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 STDEV([u].[number])
 STDEV(DISTINCT [u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 STDDEV(`u`.`number`)
 STDDEV(DISTINCT `u`.`number`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 STDDEV_SAMP("u"."number")
 STDDEV_SAMP(DISTINCT "u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 STDEV("u"."number")
 STDEV(DISTINCT "u"."number")
@@ -1935,27 +1935,27 @@ STDEV(DISTINCT "u"."number")
 function := uast.Sum(uast.Field[int]("u", "number"), false)
 functionWithDistinct := uast.Sum(uast.Field[int]("u", "number"), true)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 SUM(`u`.`number`)
 SUM(DISTINCT `u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 SUM([u].[number])
 SUM(DISTINCT [u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 SUM(`u`.`number`)
 SUM(DISTINCT `u`.`number`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 SUM("u"."number")
 SUM(DISTINCT "u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 SUM("u"."number")
 SUM(DISTINCT "u"."number")
@@ -1967,27 +1967,27 @@ SUM(DISTINCT "u"."number")
 function := uast.Variance(uast.Field[int]("u", "number"), false)
 functionWithDistinct := uast.Variance(uast.Field[int]("u", "number"), true)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 VARIANCE(`u`.`number`)
 VARIANCE(DISTINCT `u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 VAR([u].[number])
 VAR(DISTINCT [u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 VARIANCE(`u`.`number`)
 VARIANCE(DISTINCT "u"."number")
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 VAR_SAMP("u"."number")
 VAR_SAMP(DISTINCT "u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 VARIANCE("u"."number")
 VARIANCE(DISTINCT "u"."number")
@@ -2002,23 +2002,23 @@ function := uast.FirstValue(uast.Field[string]("u", "string")).Over(
     uast.OrderBy(uast.Desc(uast.Field[int]("u", "number"))),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 FIRST_VALUE(`u`.`string`) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 FIRST_VALUE([u].[string]) OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 FIRST_VALUE(`u`.`string`) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 FIRST_VALUE("u"."string") OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 FIRST_VALUE("u"."string") OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
@@ -2031,23 +2031,23 @@ function := uast.Lag(uast.Field[int]("u", "number"), 2).Over(
     uast.OrderBy(uast.Asc(uast.Field[time.Time]("u", "date"))),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LAG(`u`.`number`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`date` ASC)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LAG([u].[number], 2) OVER (PARTITION BY [u].[id] ORDER BY [u].[date] ASC)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LAG(`u`.`number`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`date` ASC)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LAG("u"."number", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."date" ASC)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LAG("u"."number", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."date" ASC)
 ```
@@ -2061,23 +2061,23 @@ function := uast.LastValue(uast.Field[string]("u", "string")).Over(
     uast.RowsBetween("CURRENT ROW", "UNBOUNDED FOLLOWING"),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LAST_VALUE(`u`.`string`) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` ASC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LAST_VALUE([u].[string]) OVER (PARTITION BY [u].[id] ORDER BY [u].[number] ASC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LAST_VALUE(`u`.`string`) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` ASC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LAST_VALUE("u"."string") OVER (PARTITION BY "u"."id" ORDER BY "u"."number" ASC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LAST_VALUE("u"."string") OVER (PARTITION BY "u"."id" ORDER BY "u"."number" ASC ROWS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING)
 ```
@@ -2090,23 +2090,23 @@ function := uast.Lead(uast.Field[int]("u", "number"), 2).Over(
     uast.OrderBy(uast.Asc(uast.Field[time.Time]("u", "date"))),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LEAD(`u`.`number`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`date` ASC)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LEAD([u].[number], 2) OVER (PARTITION BY [u].[id] ORDER BY [u].[date] ASC)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LEAD(`u`.`number`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`date` ASC)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LEAD("u"."number", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."date" ASC)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LEAD("u"."number", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."date" ASC)
 ```
@@ -2120,23 +2120,23 @@ function := uast.NthValue(uast.Field[string]("u", "string"), 2).Over(
     uast.RowsBetween("UNBOUNDED PRECEDING", "CURRENT ROW"),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 NTH_VALUE(`u`.`string`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 NTH_VALUE([u].[string], 2) OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 NTH_VALUE(`u`.`string`, 2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 NTH_VALUE("u"."string", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 NTH_VALUE("u"."string", 2) OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
 ```
@@ -2154,23 +2154,23 @@ pairs := uast.CaseIf(
 elseExpr := uast.CaseElse(uast.Value("new"))
 function := uast.Case(pairs, elseExpr)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CASE WHEN `u`.`number` < ? THEN ? ELSE ? END
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CASE WHEN [u].[number] < @p1 THEN @p2 ELSE @p3 END
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CASE WHEN `u`.`number` < ? THEN ? ELSE ? END
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CASE WHEN "u"."number" < $1 THEN $2 ELSE $3 END
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CASE WHEN "u"."number" < ? THEN ? ELSE ? END
 ```
@@ -2180,23 +2180,23 @@ CASE WHEN "u"."number" < ? THEN ? ELSE ? END
 ```go
 function := uast.Coalesce(uast.Field[time.Time]("u", "createat"), uast.Field[time.Time]("u", "updateat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 COALESCE(`u`.`createat`, `u`.`updateat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 COALESCE([u].[createat], [u].[updateat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 COALESCE(`u`.`createat`, `u`.`updateat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 COALESCE("u"."createat", "u"."updateat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 COALESCE("u"."createat", "u"."updateat")
 ```
@@ -2206,23 +2206,23 @@ COALESCE("u"."createat", "u"."updateat")
 ```go
 function := uast.Greatest(uast.Field[time.Time]("u", "createat"), uast.Field[time.Time]("u", "updateat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 GREATEST(`u`.`createat`, `u`.`updateat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 GREATEST([u].[createat], [u].[updateat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 GREATEST(`u`.`createat`, `u`.`updateat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 GREATEST("u"."createat", "u"."updateat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 GREATEST("u"."createat", "u"."updateat")
 ```
@@ -2232,23 +2232,23 @@ GREATEST("u"."createat", "u"."updateat")
 ```go
 function := uast.Least(uast.Field[time.Time]("u", "createat"), uast.Field[time.Time]("u", "updateat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LEAST(`u`.`createat`, `u`.`updateat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LEAST([u].[createat], [u].[updateat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LEAST(`u`.`createat`, `u`.`updateat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LEAST("u"."createat", "u"."updateat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LEAST("u"."createat", "u"."updateat")
 ```
@@ -2258,23 +2258,23 @@ LEAST("u"."createat", "u"."updateat")
 ```go
 function := uast.NullIf(uast.Field[time.Time]("u", "createat"), uast.Field[time.Time]("u", "updateat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 NULLIF(`u`.`createat`, `u`.`updateat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 NULLIF([u].[createat], [u].[updateat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 NULLIF(`u`.`createat`, `u`.`updateat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 NULLIF("u"."createat", "u"."updateat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 NULLIF("u"."createat", "u"."updateat")
 ```
@@ -2285,23 +2285,23 @@ NULLIF("u"."createat", "u"."updateat")
 ```go
 function := uast.Cast(uast.Field[int]("u", "number"), uast.TypeString)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`u`.`number` AS CHAR)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([u].[number] AS NVARCHAR)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`u`.`number` AS CHAR)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("u"."number" AS VARCHAR)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("u"."number" AS TEXT)
 ```
@@ -2311,23 +2311,23 @@ CAST("u"."number" AS TEXT)
 ```go
 function := uast.CharLength(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CHAR_LENGTH(`u`.`string`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CHAR_LENGTH([u].[string])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CHAR_LENGTH(`u`.`string`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CHAR_LENGTH("u"."string")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CHAR_LENGTH("u"."string")
 ```
@@ -2337,23 +2337,23 @@ CHAR_LENGTH("u"."string")
 ```go
 function := uast.DateFormat(uast.Field[time.Time]("u", "createat"), uast.Value("%Y-%m-%d"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 DATE_FORMAT(`u`.`createat`, '%Y-%m-%d')
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 FORMAT([u].[createat], '%Y-%m-%d')
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 DATE_FORMAT(`u`.`createat`, '%Y-%m-%d')
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 TO_CHAR("u"."createat", '%Y-%m-%d')
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 STRFTIME("u"."createat", '%Y-%m-%d')
 ```
@@ -2363,23 +2363,23 @@ STRFTIME("u"."createat", '%Y-%m-%d')
 ```go
 function := uast.Degrees(uast.Field[int]("u", "number"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 DEGREES(`u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DEGREES([u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 DEGREES(`u`.`number`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 DEGREES("u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 DEGREES("u"."number")
 ```
@@ -2389,23 +2389,23 @@ DEGREES("u"."number")
 ```go
 function := uast.Length(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LENGTH(`u`.`string`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LEN([u].[string])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LENGTH(`u`.`string`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LENGTH("u"."string")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LENGTH("u"."string")
 ```
@@ -2415,23 +2415,23 @@ LENGTH("u"."string")
 ```go
 function := uast.Position(uast.Field[string]("u", "string"), uast.Value("old"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 POSITION(? IN `u`.`string`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CHARINDEX(@p1, [u].[string])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 POSITION(? IN `u`.`string`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 POSITION($1 IN "u"."string")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 POSITION(? IN "u"."string")
 ```
@@ -2441,23 +2441,23 @@ POSITION(? IN "u"."string")
 ```go
 function := uast.Radians(uast.Field[int]("u", "number"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 RADIANS(`u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 RADIANS([u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 RADIANS(`u`.`number`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 RADIANS("u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 RADIANS("u"."number")
 ```
@@ -2468,23 +2468,23 @@ RADIANS("u"."number")
 ```go
 function := uast.CurDate()
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CURDATE()
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST(GETDATE() AS DATE)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CURDATE()
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CURRENT_DATE
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 DATE('now')
 ```
@@ -2494,23 +2494,23 @@ DATE('now')
 ```go
 function := uast.CurTime()
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CURTIME()
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST(GETDATE() AS TIME)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CURTIME()
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CURRENT_TIME
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 TIME('now')
 ```
@@ -2520,23 +2520,23 @@ TIME('now')
 ```go
 function := uast.DateAdd(uast.Field[time.Time]("u", "createat"), uast.Value("2 DAY"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 DATE_ADD(`u`.`createat`, INTERVAL 2 DAY)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATEADD(DAY, 2, [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 DATE_ADD(`u`.`createat`, INTERVAL 2 DAY)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ("u"."createat" + INTERVAL '2 DAY')
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 DATETIME("u"."createat", '+2 DAY')
 ```
@@ -2546,23 +2546,23 @@ DATETIME("u"."createat", '+2 DAY')
 ```go
 function := uast.DateDiff(uast.Field[time.Time]("u", "updateat"), uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 DATEDIFF(`u`.`updateat`, `u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATEDIFF([u].[updateat], [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 DATEDIFF(`u`.`updateat`, `u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 DATE_PART('day', "u"."updateat" - "u"."createat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 DATEDIFF("u"."updateat", "u"."createat")
 ```
@@ -2572,23 +2572,23 @@ DATEDIFF("u"."updateat", "u"."createat")
 ```go
 function := uast.DateSub(uast.Field[time.Time]("u", "createat"), uast.Value("2 DAY"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 DATE_SUB(`u`.`createat`, INTERVAL 2 DAY)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATEADD(DAY, -2, [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 DATE_SUB(`u`.`createat`, INTERVAL 2 DAY)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ("u"."createat" - INTERVAL '2 DAY')
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 DATETIME("u"."createat", '-2 DAY')
 ```
@@ -2598,23 +2598,23 @@ DATETIME("u"."createat", '-2 DAY')
 ```go
 function := uast.Day(uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 DAY(`u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DAY([u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 DAY(`u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 EXTRACT(DAY FROM "u"."createat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 DAY("u"."createat")
 ```
@@ -2624,23 +2624,23 @@ DAY("u"."createat")
 ```go
 function := uast.DayName(uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 DAYNAME(`u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATENAME(WEEKDAY, [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 DAYNAME(`u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 TO_CHAR("u"."createat", 'Day')
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 STRFTIME('%w', "u"."createat")
 ```
@@ -2650,23 +2650,23 @@ STRFTIME('%w', "u"."createat")
 ```go
 function := uast.Hour(uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 HOUR(`u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATEPART(HOUR, [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 HOUR(`u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 EXTRACT(HOUR FROM "u"."createat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 HOUR("u"."createat")
 ```
@@ -2676,23 +2676,23 @@ HOUR("u"."createat")
 ```go
 function := uast.Minute(uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 MINUTE(`u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATEPART(MINUTE, [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 MINUTE(`u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 EXTRACT(MINUTE FROM "u"."createat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 MINUTE("u"."createat")
 ```
@@ -2702,23 +2702,23 @@ MINUTE("u"."createat")
 ```go
 function := uast.Month(uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 MONTH(`u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 MONTH([u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 MONTH(`u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 EXTRACT(MONTH FROM "u"."createat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 MONTH("u"."createat")
 ```
@@ -2728,23 +2728,23 @@ MONTH("u"."createat")
 ```go
 function := uast.MonthName(uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 MONTHNAME(`u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATENAME(MONTH, [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 MONTHNAME(`u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 TO_CHAR("u"."createat", 'Month')
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 STRFTIME('%m', "u"."createat")
 ```
@@ -2754,23 +2754,23 @@ STRFTIME('%m', "u"."createat")
 ```go
 function := uast.Now()
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 NOW()
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 GETDATE()
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 NOW()
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CURRENT_TIMESTAMP
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 DATETIME('now')
 ```
@@ -2780,23 +2780,23 @@ DATETIME('now')
 ```go
 function := uast.Quarter(uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 QUARTER(`u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATEPART(QUARTER, [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 QUARTER(`u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 EXTRACT(QUARTER FROM "u"."createat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 QUARTER("u"."createat")
 ```
@@ -2806,23 +2806,23 @@ QUARTER("u"."createat")
 ```go
 function := uast.Second(uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 SECOND(`u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATEPART(SECOND, [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 SECOND(`u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 EXTRACT(SECOND FROM "u"."createat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 SECOND("u"."createat")
 ```
@@ -2832,23 +2832,23 @@ SECOND("u"."createat")
 ```go
 function := uast.TimeAdd(uast.Field[time.Time]("u", "createat"), uast.Value("2 HOUR"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 TIME_ADD(`u`.`createat`, '2 HOUR')
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATEADD(HOUR, 2, [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 TIME_ADD(`u`.`createat`, '2 HOUR')
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ("u"."createat" + INTERVAL '2 HOUR')
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 TIME("u"."createat", '+2 HOUR')
 ```
@@ -2858,23 +2858,23 @@ TIME("u"."createat", '+2 HOUR')
 ```go
 function := uast.TimeDiff(uast.Field[time.Time]("u", "updateat"), uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 TIMEDIFF(`u`.`updateat`, `u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 TIMEDIFF([u].[updateat], [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 TIMEDIFF(`u`.`updateat`, `u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 DATE_PART('time', "u"."updateat" - "u"."createat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 TIMEDIFF("u"."updateat", "u"."createat")
 ```
@@ -2884,23 +2884,23 @@ TIMEDIFF("u"."updateat", "u"."createat")
 ```go
 function := uast.TimeSub(uast.Field[time.Time]("u", "createat"), uast.Value("2 HOUR"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 TIME_SUB(`u`.`createat`, '2 HOUR')
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATEADD(HOUR, -2, [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 TIME_SUB(`u`.`createat`, '2 HOUR')
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ("u"."createat" - INTERVAL '2 HOUR')
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 TIME("u"."createat", '-2 HOUR')
 ```
@@ -2910,23 +2910,23 @@ TIME("u"."createat", '-2 HOUR')
 ```go
 function := uast.Week(uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 WEEK(`u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DATEPART(WEEK, [u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 WEEK(`u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 EXTRACT(WEEK FROM "u"."createat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 WEEK("u"."createat")
 ```
@@ -2936,23 +2936,23 @@ WEEK("u"."createat")
 ```go
 function := uast.Year(uast.Field[time.Time]("u", "createat"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 YEAR(`u`.`createat`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 YEAR([u].[createat])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 YEAR(`u`.`createat`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 EXTRACT(YEAR FROM "u"."createat")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 YEAR("u"."createat")
 ```
@@ -2967,23 +2967,23 @@ function := uast.JsonArray(
     uast.Value("val2"),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 JSON_ARRAY(`u`.`json`, ?, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 JSON_ARRAY([u].[json], @p1, @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 JSON_ARRAY(`u`.`json`, ?, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 JSON_ARRAY("u"."json", $1, $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 JSON_ARRAY("u"."json", ?, ?)
 ```
@@ -2995,23 +2995,23 @@ function := uast.JsonArrayAgg(
     uast.Field[string]("u", "json"),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 JSON_ARRAYAGG(`u`.`json`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 JSON_ARRAYAGG([u].[json])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 JSON_ARRAYAGG(`u`.`json`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 JSON_AGG("u"."json")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 JSON_GROUP_ARRAY("u"."json")
 ```
@@ -3024,23 +3024,23 @@ function := uast.JsonContains(
     uast.Value(`{"key":"val"}`),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 JSON_CONTAINS(`u`.`json`, '{"key":"val"}')
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```text
 Not supported
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 JSON_CONTAINS(`u`.`json`, '{"key":"val"}')
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ("u"."json" @> '{"key":"val"}')
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 JSON_CONTAINS("u"."json", '{"key":"val"}')
 ```
@@ -3060,23 +3060,23 @@ function := JsonExtract(
     uast.TypeString,
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 (`u`.`json` ->> '$.parent[0].child')
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 JSON_VALUE([u].[json], '$.parent[0].child')
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 (`u`.`json` ->> '$.parent[0].child')
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ("u"."json" #>> '{parent,0,child}')
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ("u"."json" ->> '$.parent[0].child')
 ```
@@ -3091,23 +3091,23 @@ function := uast.JsonObject(
     ),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 JSON_OBJECT('key', COUNT(`u`.`json`))
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 JSON_OBJECT('key', COUNT([u].[json]))
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 JSON_OBJECT('key', COUNT(`u`.`json`))
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 JSON_BUILD_OBJECT('key', COUNT("u"."json"))
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 JSON_OBJECT('key', COUNT("u"."json"))
 ```
@@ -3120,23 +3120,23 @@ function := uast.JsonObjectAgg(
     uast.Field[int]("u", "number"),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 JSON_OBJECTAGG(`u`.`json`, `u`.`number`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 JSON_OBJECTAGG([u].[json], [u].[number])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 JSON_OBJECTAGG(`u`.`json`, `u`.`number`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 JSON_OBJECT_AGG("u"."json", "u"."number")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 JSON_GROUP_OBJECT("u"."json", "u"."number")
 ```
@@ -3158,23 +3158,23 @@ function := uast.JsonRemove(
     ),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 JSON_REMOVE(`u`.`json`, '$.key1', '$.key2')
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 JSON_MODIFY(JSON_MODIFY([u].[json], '$.key1', NULL), '$.key2', NULL)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 JSON_REMOVE(`u`.`json`, '$.key1', '$.key2')
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ("u"."json" - '{key1}' - '{key2}')
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 JSON_REMOVE("u"."json", '$.key1', '$.key2')
 ```
@@ -3198,23 +3198,23 @@ function := uast.JsonSet(
     ),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 JSON_SET(`u`.`json`, '$.key1', ?, '$.key2', ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 JSON_MODIFY(JSON_MODIFY([u].[json], '$.key1', @p1), '$.key2', @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 JSON_SET(`u`.`json`, '$.key1', ?, '$.key2', ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 jsonb_set(jsonb_set("u"."json", '{key1}', $1), '{key2}', $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 JSON_SET("u"."json", '$.key1', ?, '$.key2', ?)
 ```
@@ -3224,23 +3224,23 @@ JSON_SET("u"."json", '$.key1', ?, '$.key2', ?)
 ```go
 function := uast.JsonType(uast.Field[string]("u", "json"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 JSON_TYPE(`u`.`json`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```text
 Not supported
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 JSON_TYPE(`u`.`json`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 jsonb_typeof("u"."json")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 JSON_TYPE("u"."json")
 ```
@@ -3251,23 +3251,23 @@ JSON_TYPE("u"."json")
 ```go
 function := uast.Abs(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 ABS(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 ABS([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 ABS(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ABS("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ABS("u"."x")
 ```
@@ -3277,23 +3277,23 @@ ABS("u"."x")
 ```go
 function := uast.ACos(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 ACOS(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 ACOS([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 ACOS(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ACOS("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ACOS("u"."x")
 ```
@@ -3303,23 +3303,23 @@ ACOS("u"."x")
 ```go
 function := uast.ASin(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 ASIN(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 ASIN([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 ASIN(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ASIN("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ASIN("u"."x")
 ```
@@ -3329,23 +3329,23 @@ ASIN("u"."x")
 ```go
 function := uast.ATan(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 ATAN(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 ATAN([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 ATAN(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ATAN("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ATAN("u"."x")
 ```
@@ -3355,23 +3355,23 @@ ATAN("u"."x")
 ```go
 function := uast.ATan2(uast.Field[int]("u", "y"), uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 ATAN2(`u`.`y`, `u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 ATAN2([u].[y], [u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 ATAN2(`u`.`y`, `u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ATAN2("u"."y", "u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ATAN2("u"."y", "u"."x")
 ```
@@ -3381,23 +3381,23 @@ ATAN2("u"."y", "u"."x")
 ```go
 function := uast.Cbrt(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CBRT(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CBRT([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CBRT(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CBRT("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CBRT("u"."x")
 ```
@@ -3407,23 +3407,23 @@ CBRT("u"."x")
 ```go
 function := uast.Ceil(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CEILING(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CEILING([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CEILING(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CEIL("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CEIL("u"."x")
 ```
@@ -3433,23 +3433,23 @@ CEIL("u"."x")
 ```go
 function := uast.Cos(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 COS(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 COS([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 COS(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 COS("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 COS("u"."x")
 ```
@@ -3459,23 +3459,23 @@ COS("u"."x")
 ```go
 function := uast.Exp(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 EXP(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 EXP([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 EXP(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 EXP("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 EXP("u"."x")
 ```
@@ -3485,23 +3485,23 @@ EXP("u"."x")
 ```go
 function := uast.Floor(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 FLOOR(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 FLOOR([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 FLOOR(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 FLOOR("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 FLOOR("u"."x")
 ```
@@ -3511,23 +3511,23 @@ FLOOR("u"."x")
 ```go
 function := uast.Ln(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LN(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LN([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LN(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LN("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LN("u"."x")
 ```
@@ -3537,23 +3537,23 @@ LN("u"."x")
 ```go
 function := uast.Log(uast.Field[int]("u", "x"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LOG(`u`.`x`, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LOG([u].[x], @p1)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LOG(`u`.`x`, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LOG("u"."x", $1)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LOG("u"."x", ?)
 ```
@@ -3563,23 +3563,23 @@ LOG("u"."x", ?)
 ```go
 function := uast.Mod(uast.Field[int]("u", "x"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 MOD(`u`.`x`, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 MOD([u].[x], @p1)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 MOD(`u`.`x`, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 MOD("u"."x", $1)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 MOD("u"."x", ?)
 ```
@@ -3589,23 +3589,23 @@ MOD("u"."x", ?)
 ```go
 function := uast.Pi()
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 PI()
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 PI()
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 PI()
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 PI()
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 PI()
 ```
@@ -3615,23 +3615,23 @@ PI()
 ```go
 function := uast.Power(uast.Field[int]("u", "x"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 POWER(`u`.`x`, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 POWER([u].[x], @p1)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 POWER(`u`.`x`, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 POWER("u"."x", $1)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 POWER("u"."x", ?)
 ```
@@ -3641,23 +3641,23 @@ POWER("u"."x", ?)
 ```go
 function := uast.Rand()
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 RAND()
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 RAND()
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 RAND()
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 RANDOM()
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 RANDOM()
 ```
@@ -3667,23 +3667,23 @@ RANDOM()
 ```go
 function := uast.Round(uast.Field[int]("u", "x"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 ROUND(`u`.`x`, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 ROUND([u].[x], @p1)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 ROUND(`u`.`x`, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ROUND("u"."x", $1)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ROUND("u"."x", ?)
 ```
@@ -3693,23 +3693,23 @@ ROUND("u"."x", ?)
 ```go
 function := uast.Sin(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 SIN(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 SIN([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 SIN(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 SIN("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 SIN("u"."x")
 ```
@@ -3719,23 +3719,23 @@ SIN("u"."x")
 ```go
 function := uast.Sqrt(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 SQRT(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 SQRT([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 SQRT(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 SQRT("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 SQRT("u"."x")
 ```
@@ -3745,23 +3745,23 @@ SQRT("u"."x")
 ```go
 function := uast.Tan(uast.Field[int]("u", "x"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 TAN(`u`.`x`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 TAN([u].[x])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 TAN(`u`.`x`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 TAN("u"."x")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 TAN("u"."x")
 ```
@@ -3771,23 +3771,23 @@ TAN("u"."x")
 ```go
 function := uast.Trunc(uast.Field[int]("u", "x"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 TRUNCATE(`u`.`x`, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 ROUND([u].[x], @p1, 1)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 TRUNCATE(`u`.`x`, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 TRUNC("u"."x", $1)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 TRUNC("u"."x", ?)
 ```
@@ -3801,23 +3801,23 @@ function := uast.CumeDist().Over(
     uast.OrderBy(uast.Desc(uast.Field[int]("u", "number"))),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CUME_DIST() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CUME_DIST() OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CUME_DIST() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CUME_DIST() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CUME_DIST() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
@@ -3830,23 +3830,23 @@ function := uast.DenseRank().Over(
     uast.OrderBy(uast.Desc(uast.Field[int]("u", "number"))),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 DENSE_RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 DENSE_RANK() OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 DENSE_RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 DENSE_RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 DENSE_RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
@@ -3859,23 +3859,23 @@ function := uast.NTile(2).Over(
     uast.OrderBy(uast.Desc(uast.Field[int]("u", "number"))),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 NTILE(2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 NTILE(2) OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 NTILE(2) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 NTILE(2) OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 NTILE(2) OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
@@ -3888,23 +3888,23 @@ function := uast.PercentRank().Over(
     uast.OrderBy(uast.Desc(uast.Field[int]("u", "number"))),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 PERCENT_RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 PERCENT_RANK() OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 PERCENT_RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 PERCENT_RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 PERCENT_RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
@@ -3917,23 +3917,23 @@ function := uast.Rank().Over(
     uast.OrderBy(uast.Desc(uast.Field[int]("u", "number"))),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 RANK() OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 RANK() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 RANK() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
@@ -3946,23 +3946,23 @@ function := uast.RowNumber().Over(
     uast.OrderBy(uast.Desc(uast.Field[int]("u", "number"))),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 ROW_NUMBER() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 ROW_NUMBER() OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 ROW_NUMBER() OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ROW_NUMBER() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ROW_NUMBER() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
@@ -3973,23 +3973,23 @@ ROW_NUMBER() OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```go
 function := uast.Concat(uast.Field[string]("u", "string"), uast.Value("old"), uast.Value("new"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CONCAT(`u`.`string`, ?, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CONCAT([u].[string], @p1, @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CONCAT(`u`.`string`, ?, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CONCAT("u"."string", $1, $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CONCAT("u"."string", ?, ?)
 ```
@@ -3999,23 +3999,23 @@ CONCAT("u"."string", ?, ?)
 ```go
 function := uast.ConcatWs(uast.Value("_"), uast.Field[string]("u", "string"), uast.Value("old"),uast.Value("new"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CONCAT_WS(?, `u`.`string`, ?, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CONCAT_WS(@p1, [u].[string], @p2, @p3)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CONCAT_WS(?, `u`.`string`, ?, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CONCAT_WS($1, "u"."string", $2, $3)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CONCAT_WS(?, "u"."string", ?, ?)
 ```
@@ -4025,23 +4025,23 @@ CONCAT_WS(?, "u"."string", ?, ?)
 ```go
 function := uast.LeftString(uast.Field[string]("u", "string"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LEFT(`u`.`string`, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LEFT([u].[string], @p1)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LEFT(`u`.`string`, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LEFT("u"."string", $1)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LEFT("u"."string", ?)
 ```
@@ -4051,23 +4051,23 @@ LEFT("u"."string", ?)
 ```go
 function := uast.Lower(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LOWER(`u`.`string`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LOWER([u].[string])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LOWER(`u`.`string`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LOWER("u"."string")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LOWER("u"."string")
 ```
@@ -4077,23 +4077,23 @@ LOWER("u"."string")
 ```go
 function := uast.LPad(uast.Field[string]("u", "string"), uast.Value(2), uast.Value(","))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LPAD(`u`.`string`, ?, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LPAD([u].[string], @p1, @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LPAD(`u`.`string`, ?, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LPAD("u"."string", $1, $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LPAD("u"."string", ?, ?)
 ```
@@ -4103,23 +4103,23 @@ LPAD("u"."string", ?, ?)
 ```go
 function := uast.LTrim(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 LTRIM(`u`.`string`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 LTRIM([u].[string])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 LTRIM(`u`.`string`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 LTRIM("u"."string")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 LTRIM("u"."string")
 ```
@@ -4129,23 +4129,23 @@ LTRIM("u"."string")
 ```go
 function := uast.Repeat(uast.Field[string]("u", "string"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 REPEAT(`u`.`string`, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 REPEAT([u].[string], @p1)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 REPEAT(`u`.`string`, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 REPEAT("u"."string", $1)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 REPEAT("u"."string", ?)
 ```
@@ -4155,23 +4155,23 @@ REPEAT("u"."string", ?)
 ```go
 function := uast.Replace(uast.Field[string]("u", "string"), uast.Value("old"), uast.Value("new"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 REPLACE(`u`.`string`, ?, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 REPLACE([u].[string], @p1, @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 REPLACE(`u`.`string`, ?, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 REPLACE("u"."string", $1, $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 REPLACE("u"."string", ?, ?)
 ```
@@ -4181,23 +4181,23 @@ REPLACE("u"."string", ?, ?)
 ```go
 function := uast.Reverse(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 REVERSE(`u`.`string`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 REVERSE([u].[string])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 REVERSE(`u`.`string`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 REVERSE("u"."string")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 REVERSE("u"."string")
 ```
@@ -4207,23 +4207,23 @@ REVERSE("u"."string")
 ```go
 function := uast.RightString(uast.Field[string]("u", "string"), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 RIGHT(`u`.`string`, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 RIGHT([u].[string], @p1)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 RIGHT(`u`.`string`, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 RIGHT("u"."string", $1)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 RIGHT("u"."string", ?)
 ```
@@ -4233,23 +4233,23 @@ RIGHT("u"."string", ?)
 ```go
 function := uast.RPad(uast.Field[string]("u", "string"), uast.Value(2), uast.Value(","))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 RPAD(`u`.`string`, ?, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 RPAD([u].[string], @p1, @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 RPAD(`u`.`string`, ?, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 RPAD("u"."string", $1, $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 RPAD("u"."string", ?, ?)
 ```
@@ -4259,23 +4259,23 @@ RPAD("u"."string", ?, ?)
 ```go
 function := uast.RTrim(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 RTRIM(`u`.`string`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 RTRIM([u].[string])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 RTRIM(`u`.`string`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 RTRIM("u"."string")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 RTRIM("u"."string")
 ```
@@ -4285,23 +4285,23 @@ RTRIM("u"."string")
 ```go
 function := uast.SubString(uast.Field[string]("u", "string"), uast.Value(0), uast.Value(2))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 SUBSTRING(`u`.`string`, ?, ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 SUBSTRING([u].[string], @p1, @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 SUBSTRING(`u`.`string`, ?, ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 SUBSTRING("u"."string", $1, $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 SUBSTRING("u"."string", ?, ?)
 ```
@@ -4311,23 +4311,23 @@ SUBSTRING("u"."string", ?, ?)
 ```go
 function := uast.Trim(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 TRIM(`u`.`string`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 TRIM([u].[string])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 TRIM(`u`.`string`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 TRIM("u"."string")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 TRIM("u"."string")
 ```
@@ -4337,23 +4337,23 @@ TRIM("u"."string")
 ```go
 function := uast.Upper(uast.Field[string]("u", "string"))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 UPPER(`u`.`string`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 UPPER([u].[string])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 UPPER(`u`.`string`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 UPPER("u"."string")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 UPPER("u"."string")
 ```
@@ -4364,7 +4364,7 @@ UPPER("u"."string")
 ```go
 literal := uast.Literal("%Y-%m-%d")
 ```
-**Output SQL:**
+**Result for SQL:**
 ```sql
 '%Y-%m-%d'
 ```
@@ -4378,23 +4378,23 @@ logical := uast.And(
     uast.Greater(uast.Field[int]("u", "number"), uast.Value(2)),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 (`u`.`string` = ? AND `u`.`number` > ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 ([u].[string] = @p1 AND [u].[number] > @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 (`u`.`string` = ? AND `u`.`number` > ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ("u"."string" = $1 AND "u"."number" > $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ("u"."string" = ? AND "u"."number" > ?)
 ```
@@ -4407,23 +4407,23 @@ logical := uast.Or(
     uast.Greater(uast.Field[int]("u", "number"), uast.Value(2)),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 (`u`.`string` = ? OR `u`.`number` > ?)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 ([u].[string] = @p1 OR [u].[number] > @p2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 (`u`.`string` = ? OR `u`.`number` > ?)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 ("u"."string" = $1 OR "u"."number" > $2)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ("u"."string" = ? OR "u"."number" > ?)
 ```
@@ -4434,23 +4434,23 @@ logical := uast.Or(
 ```go
 subquery := uast.Subquery[int64](uast.NewSelect(uast.Field[int64]("u", "id")).From(uast.NewTable("users").As("u")))
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 (SELECT `u`.`id` FROM `users` AS `u`)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 (SELECT [u].[id] FROM [users] AS [u])
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 (SELECT `u`.`id` FROM `users` AS `u`)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 (SELECT "u"."id" FROM "users" AS "u")
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 (SELECT "u"."id" FROM "users" AS "u")
 ```
@@ -4462,23 +4462,23 @@ subquery := uast.Subquery[int64](uast.NewSelect(uast.Field[int64]("u", "id")).Fr
 var data string = "ivan"
 value := uast.Value(data)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 ?
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 @p1
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 ?
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 $1
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 ?
 ```

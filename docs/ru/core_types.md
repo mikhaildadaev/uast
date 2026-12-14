@@ -14,23 +14,23 @@ outline: deep
 ```go
 binary := uast.Cast(uast.Field[int]("t", "number"), uast.TypeBinary)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS BINARY)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS BINARY)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS BINARY)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS BYTEA)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS BLOB)
 ```
@@ -40,23 +40,23 @@ CAST("t"."number" AS BLOB)
 ```go
 binary := uast.Cast(uast.Field[int]("t", "number"), uast.TypeVarBinary)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS VARBINARY)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS VARBINARY)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS VARBINARY)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS BYTEA)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS BLOB)
 ```
@@ -67,23 +67,23 @@ CAST("t"."number" AS BLOB)
 ```go
 datetime := uast.Cast(uast.Field[int]("t", "number"), uast.TypeDate)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS DATE)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS DATE)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS DATE)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS DATE)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
@@ -93,23 +93,23 @@ CAST("t"."number" AS TEXT)
 ```go
 datetime := uast.Cast(uast.Field[int]("t", "number"), uast.TypeDateTime)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS DATETIME)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS DATETIME2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS DATETIME)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS TIMESTAMP)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
@@ -119,23 +119,23 @@ CAST("t"."number" AS TEXT)
 ```go
 datetime := uast.Cast(uast.Field[int]("t", "number"), uast.TypeTime)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS TIME)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS TIME)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS TIME)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS TIME)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
@@ -145,23 +145,23 @@ CAST("t"."number" AS TEXT)
 ```go
 datetime := uast.Cast(uast.Field[int]("t", "number"), uast.TypeTimestamp)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS TIMESTAMP)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS DATETIME2)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS TIMESTAMP)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS TIMESTAMPTZ)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
@@ -172,23 +172,23 @@ CAST("t"."number" AS TEXT)
 ```go
 math := uast.Cast(uast.Field[int]("t", "number"), uast.TypeBigInt)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS SIGNED)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS BIGINT)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS SIGNED)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS BIGINT)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS INTEGER)
 ```
@@ -198,23 +198,23 @@ CAST("t"."number" AS INTEGER)
 ```go
 math := uast.Cast(uast.Field[int]("t", "number"), uast.TypeDecimal)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS DECIMAL)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS DECIMAL)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS DECIMAL)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS DECIMAL)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS REAL)
 ```
@@ -224,23 +224,23 @@ CAST("t"."number" AS REAL)
 ```go
 math := uast.Cast(uast.Field[int]("t", "number"), uast.TypeDouble)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS DECIMAL)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS FLOAT)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS DECIMAL)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS DOUBLE PRECISION)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS REAL)
 ```
@@ -250,23 +250,23 @@ CAST("t"."number" AS REAL)
 ```go
 math := uast.Cast(uast.Field[int]("t", "number"), uast.TypeFloat)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS DECIMAL)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS REAL)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS DECIMAL)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS REAL)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS REAL)
 ```
@@ -276,23 +276,23 @@ CAST("t"."number" AS REAL)
 ```go
 math := uast.Cast(uast.Field[int]("t", "number"), uast.TypeInt)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS SIGNED)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS INT)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS SIGNED)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS INTEGER)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS INTEGER)
 ```
@@ -302,23 +302,23 @@ CAST("t"."number" AS INTEGER)
 ```go
 math := uast.Cast(uast.Field[int]("t", "number"), uast.TypeSmallInt)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS SIGNED)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS SMALLINT)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS SIGNED)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS SMALLINT)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS INTEGER)
 ```
@@ -329,23 +329,23 @@ CAST("t"."number" AS INTEGER)
 ```go
 str := uast.Cast(uast.Field[int]("t", "number"), uast.TypeChar)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS CHAR)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS CHAR)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS CHAR)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS CHAR)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
@@ -355,23 +355,23 @@ CAST("t"."number" AS TEXT)
 ```go
 str := uast.Cast(uast.Field[int]("t", "number"), uast.TypeString)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS VARCHAR)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS NVARCHAR)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS VARCHAR)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS VARCHAR)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
@@ -381,23 +381,23 @@ CAST("t"."number" AS TEXT)
 ```go
 str := uast.Cast(uast.Field[int]("t", "number"), uast.TypeText)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS TEXT)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS NVARCHAR(MAX))
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS TEXT)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
@@ -407,23 +407,23 @@ CAST("t"."number" AS TEXT)
 ```go
 str := uast.Cast(uast.Field[int]("t", "number"), uast.TypeVarChar)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS VARCHAR)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS NVARCHAR)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS VARCHAR)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS VARCHAR)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
@@ -434,23 +434,23 @@ CAST("t"."number" AS TEXT)
 ```go
 special := uast.Cast(uast.Field[int]("t", "number"), uast.TypeArray)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS JSON)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS NVARCHAR(MAX))
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS JSON)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS ARRAY)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
@@ -460,23 +460,23 @@ CAST("t"."number" AS TEXT)
 ```go
 special := uast.Cast(uast.Field[int]("t", "number"), uast.TypeBoolean)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS TINYINT(1))
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS BIT)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS TINYINT(1))
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS BOOLEAN)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS INTEGER)
 ```
@@ -486,23 +486,23 @@ CAST("t"."number" AS INTEGER)
 ```go
 special := uast.Cast(uast.Field[int]("t", "number"), uast.TypeJSON)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS JSON)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS NVARCHAR(MAX))
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS JSON)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS JSONB)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
@@ -512,23 +512,23 @@ CAST("t"."number" AS TEXT)
 ```go
 special := uast.Cast(uast.Field[int]("t", "number"), uast.TypeUUID)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS UUID)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS UNIQUEIDENTIFIER)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS CHAR(36))
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS UUID)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```
@@ -538,23 +538,23 @@ CAST("t"."number" AS TEXT)
 ```go
 special := uast.Cast(uast.Field[int]("t", "number"), uast.TypeXML)
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 CAST(`t`.`number` AS TEXT)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 CAST([t].[number] AS XML)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 CAST(`t`.`number` AS TEXT)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 CAST("t"."number" AS XML)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 CAST("t"."number" AS TEXT)
 ```

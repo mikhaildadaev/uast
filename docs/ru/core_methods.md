@@ -14,23 +14,23 @@ outline: deep
 ```go
 column := uast.Field[string]("u", "string").As("alias")
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 `u`.`string` AS `alias`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 [u].[string] AS [alias]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 `u`.`string` AS `alias`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 "u"."string" AS "alias"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 "u"."string" AS "alias"
 ```
@@ -41,23 +41,23 @@ column := uast.Field[string]("u", "string").As("alias")
 ```go
 function := uast.Avg(uast.Field[int]("u", "number"), false).As("alias")
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 AVG(`u`.`number`) AS `alias`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 AVG([u].[number]) AS [alias]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 AVG(`u`.`number`) AS `alias`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 AVG("u"."number") AS "alias"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 AVG("u"."number") AS "alias"
 ```
@@ -70,23 +70,23 @@ function := uast.Avg(uast.Field[int]("u", "number"), false).Over(
     uast.OrderBy(uast.Desc(uast.Field[int]("u", "number"))),
 )
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 AVG(`u`.`number`) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 AVG([u].[number]) OVER (PARTITION BY [u].[id] ORDER BY [u].[number] DESC)
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 AVG(`u`.`number`) OVER (PARTITION BY `u`.`id` ORDER BY `u`.`number` DESC)
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 AVG("u"."number") OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 AVG("u"."number") OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```
@@ -97,23 +97,23 @@ AVG("u"."number") OVER (PARTITION BY "u"."id" ORDER BY "u"."number" DESC)
 ```go
 subquery := uast.Subquery[int64](uast.NewSelect(uast.Field[int64]("u", "id")).From(uast.NewTable("users", "u"))).As("alias")
 ```
-**Output MariaDB:**
+**Result for MariaDB:**
 ```sql
 (SELECT `u`.`id` FROM `users` AS `u`) AS `alias`
 ```
-**Output MsSQL:**
+**Result for MsSQL:**
 ```sql
 (SELECT [u].[id] FROM [users] AS [u]) AS [alias]
 ```
-**Output MySQL:**
+**Result for MySQL:**
 ```sql
 (SELECT `u`.`id` FROM `users` AS `u`) AS `alias`
 ```
-**Output PostgreSQL:**
+**Result for PostgreSQL:**
 ```sql
 (SELECT "u"."id" FROM "users" AS "u") AS "alias"
 ```
-**Output SQLite:**
+**Result for SQLite:**
 ```sql
 (SELECT "u"."id" FROM "users" AS "u") AS "alias"
 ```

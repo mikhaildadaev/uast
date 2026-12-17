@@ -8,7 +8,7 @@ go get github.com/mikhaildadaev/uast/v2
 ```
 
 ::: info **关于**
-`uast` 的最新稳定版本是 **v2.0.0**.
+`uast` 的最新稳定版本是 **v2.0.1**
 :::
 
 ## Run Tests

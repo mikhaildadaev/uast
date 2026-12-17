@@ -8,7 +8,7 @@ go get github.com/mikhaildadaev/uast/v2
 ```
 
 ::: info **Информация**
-Последняя стабильная версия `uast` — **v2.0.0**.
+Последняя стабильная версия `uast` — **v2.0.1**
 :::
 
 ## Run Tests

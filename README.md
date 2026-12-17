@@ -1,6 +1,6 @@
 [![License](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://github.com/mikhaildadaev/uast/blob/main/LICENSE.md)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/mikhaildadaev/uast)](https://github.com/mikhaildadaev/uast)
-[![Go Reference](https://pkg.go.dev/badge/github.com/mikhaildadaev/uast.svg)](https://pkg.go.dev/github.com/mikhaildadaev/uast)
+[![Go Reference](https://pkg.go.dev/badge/github.com/mikhaildadaev/uast/v2.svg)](https://pkg.go.dev/github.com/mikhaildadaev/uast/v2)
 [![CI](https://github.com/mikhaildadaev/uast/actions/workflows/ci.yml/badge.svg)](https://github.com/mikhaildadaev/uast/actions/workflows/ci.yml)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-6E56CF)](https://deepwiki.com/mikhaildadaev/uast)
 
@@ -10,12 +10,12 @@ A high-performance, zero-dependency type‑safe query builder.
 
 ## Go
 ```bash
-go get github.com/mikhaildadaev/uast
+go get github.com/mikhaildadaev/uast/v2
 ```
 
 > **Info**
 >
-> The latest stable version of uast is v1.26.12.
+> The latest stable version of uast is v2.0.0.
 
 ### Run Tests
 ```bash
@@ -135,7 +135,7 @@ These benchmarks measure the cost of building SQL queries with an immutable AST,
 import (
     "fmt"
     "log"
-    "github.com/mikhaildadaev/uast"
+    "github.com/mikhaildadaev/uast/v2"
 )
 func main() {
     builder := uast.NewSQL(

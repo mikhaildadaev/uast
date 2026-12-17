@@ -2,9 +2,18 @@
 outline: deep
 ---
 
-# License
+UAST распространяется по двойному лицензированию — на ваш выбор:
 
-- **Open Source**: AGPLv3
-- **Commercial**: Для коммерческого использования требуется отдельная лицензия.
+- **Open Source**: [AGPL-3.0-only](https://github.com/mikhaildadaev/uast/blob/main/LICENSE.md) —
+  бесплатно, при соблюдении условий лицензии, включая требование раскрывать
+  исходный код производных работ и изменённых версий, развёрнутых как сетевые
+  сервисы. Полный текст — в файле
+  [LICENSE](https://github.com/mikhaildadaev/uast/blob/main/LICENSE.md).
+- **Commercial**: отдельная лицензия для проприетарного и закрытого использования,
+  распространения в составе коммерческих продуктов, профессиональной поддержки
+  с SLA, а также юридической гарантии и возмещения убытков. Коммерческая лицензия
+  предоставляется только по подписанному соглашению. Подробности — в
+  [LICENSE-COMMERCIAL](https://github.com/mikhaildadaev/uast/blob/main/LICENSE-COMMERCIAL.md)
+  или у автора.
 
-Полные условия указаны в файле [LICENSE](https://github.com/mikhaildadaev/uast/blob/main/LICENSE.md) в репозитории.
+Для использования UAST по AGPL-3.0-only не нужно связываться с автором.

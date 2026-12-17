@@ -22,7 +22,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/mikhaildadaev/uast"
+	"github.com/mikhaildadaev/uast/v2"
 )
 
 func ExampleNewSQL() {

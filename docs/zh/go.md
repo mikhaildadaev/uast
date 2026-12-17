@@ -4,11 +4,11 @@ outline: deep
 
 # Go
 ```bash
-go get github.com/mikhaildadaev/uast
+go get github.com/mikhaildadaev/uast/v2
 ```
 
 ::: info **关于**
-`uast` 的最新稳定版本是 **v1.26.12**.
+`uast` 的最新稳定版本是 **v2.0.0**.
 :::
 
 ## Run Tests

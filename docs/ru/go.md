@@ -4,11 +4,11 @@ outline: deep
 
 # Go
 ```bash
-go get github.com/mikhaildadaev/uast
+go get github.com/mikhaildadaev/uast/v2
 ```
 
 ::: info **Информация**
-Последняя стабильная версия `uast` — **v1.26.12**.
+Последняя стабильная версия `uast` — **v2.0.0**.
 :::
 
 ## Run Tests

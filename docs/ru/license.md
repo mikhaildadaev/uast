@@ -4,7 +4,7 @@ outline: deep
 
 UAST распространяется по двойному лицензированию — на ваш выбор:
 
-- **Open Source**: [AGPL-3.0-only](https://github.com/mikhaildadaev/uast/blob/main/LICENSE.md) —
+- **Open Source**: [AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html) —
   бесплатно, при соблюдении условий лицензии, включая требование раскрывать
   исходный код производных работ и изменённых версий, развёрнутых как сетевые
   сервисы. Полный текст — в файле

@@ -20,6 +20,7 @@ package uast
 
 import (
 	"errors"
+	"fmt"
 	"time"
 )
 
@@ -170,6 +171,17 @@ var (
 )
 
 // Public functions
+func GetAuthor() string {
+	return Author
+}
+func GetCopyright() string {
+	return fmt.Sprintf("Copyright © 2026-%d %s. Dual-licensed under AGPL-3.0-only or commercial license.", time.Now().Year(), Author)
+}
+func GetVersion() string {
+	return Version
+}
+
+// -- Additional -- //
 func CaseIf[OutT typeScalar](pairs ...casePair[OutT]) []casePair[OutT] {
 	return pairs
 }

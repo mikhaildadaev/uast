@@ -11,7 +11,7 @@ Universal Abstract Syntax Tree - a high-performance, zero-dependency type‑safe
 
 UAST is dual-licensed, at your option:
 
-- **Open Source**: [AGPL-3.0-only](https://github.com/mikhaildadaev/uast/blob/main/LICENSE.md) —
+- **Open Source**: [AGPL-3.0-only](https://spdx.org/licenses/AGPL-3.0-only.html) —
  free of charge, subject to the obligations of that license, including the
  requirement to release the source code of derivative works and of modified
  versions deployed as a network service. See the

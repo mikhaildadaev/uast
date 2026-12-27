@@ -7,7 +7,7 @@
 # UAST
 Universal Abstract Syntax Tree - a high-performance, zero-dependency type‑safe query builder.
 
-# License
+## License
 
 UAST is dual-licensed, at your option:
 

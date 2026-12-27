@@ -32,10 +32,10 @@ type (
 
 // Public constants
 const (
-	Author   string = "Mikhail Dadaev"
-	Language string = "go"
-	Name     string = "ulog"
-	Version  string = "2.0.1"
+	UastAuthor   string = "Mikhail Dadaev"
+	UastLanguage string = "go"
+	UastName     string = "ulog"
+	UastVersion  string = "2.0.1"
 )
 const (
 	ActionCascade    ReferenceAction = "CASCADE"
@@ -174,13 +174,13 @@ var (
 
 // Public functions
 func GetAuthor() string {
-	return Author
+	return UastAuthor
 }
 func GetCopyright() string {
-	return fmt.Sprintf("Copyright © 2026-%d %s. Dual-licensed under AGPL-3.0-only or commercial license.", time.Now().Year(), Author)
+	return fmt.Sprintf("Copyright © 2026-%d %s. Dual-licensed under AGPL-3.0-only or commercial license.", time.Now().Year(), UastAuthor)
 }
 func GetVersion() string {
-	return Version
+	return UastVersion
 }
 
 // -- Additional -- //

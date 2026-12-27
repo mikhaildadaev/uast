@@ -32,8 +32,10 @@ type (
 
 // Public constants
 const (
-	Author  = "Mikhail Dadaev"
-	Version = "2.0.1"
+	Author   string = "Mikhail Dadaev"
+	Language string = "go"
+	Name     string = "ulog"
+	Version  string = "2.0.1"
 )
 const (
 	ActionCascade    ReferenceAction = "CASCADE"
